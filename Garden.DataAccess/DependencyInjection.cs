@@ -12,6 +12,9 @@ public static class DependencyInjection
 
         // Add data acces objects
         services.AddScoped<IPlantTypeDao, PlantTypeDao>();
+        services.AddScoped<IGardenPlotDao, GardenPlotDao>();
+        services.AddScoped<ISubsectionDao, SubsectionDao>();
+        services.AddScoped<ISubsectionTypeDao, SubsectionTypeDao>();
         
         return services;
     }

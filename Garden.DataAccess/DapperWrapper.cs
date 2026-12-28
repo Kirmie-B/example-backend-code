@@ -26,4 +26,29 @@ public class DapperWrapper : IDapperWrapper
     {
         return connection.QueryAsync<T>(sql, param, dbTransaction, commandTimeout, commandType);
     }
+
+    /// <summary>
+    /// Executes a pass through to <see cref="IDbConnection.QueryFirstOrDefaultAsync{T}"/> so that it can be properly mocked.
+    /// </summary>
+    /// <typeparam name="T">The type of data returned by the query.</typeparam>
+    /// <param name="connection">The database connection to use for the query</param>
+    /// <param name="sql">The SQL query to execute.</param>
+    /// <param name="param">The optional parameters to pass into the query. Defaults to null.</param>
+    /// <returns>A task that can run the query and return the first result or null.</returns>
+    public Task<T?> QueryFirstOrDefaultAsync<T>(IDbConnection connection, string sql, object? param = null)
+    {
+        return connection.QueryFirstOrDefaultAsync<T>(sql, param);
+    }
+
+    /// <summary>
+    /// Executes an INSERT/UPDATE/DELETE query and returns the number of rows affected.
+    /// </summary>
+    /// <param name="connection">The database connection to use for the command.</param>
+    /// <param name="sql">The SQL command to execute.</param>
+    /// <param name="param">The optional parameters to pass into the command. Defaults to null.</param>
+    /// <returns>A task that can run the command and return the number of rows affected.</returns>
+    public async Task<int> ExecuteAwaitAsync(IDbConnection connection, string sql, object? param = null)
+    {
+        return await connection.ExecuteAsync(sql, param);
+    }
 }

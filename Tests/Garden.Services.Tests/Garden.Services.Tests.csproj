@@ -20,6 +20,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\Garden.DataAccess\Garden.DataAccess.csproj" />
     <ProjectReference Include="..\..\Garden.Models\Garden.Models.csproj" />
+    <ProjectReference Include="..\..\Garden.Repositories\Garden.Repositories.csproj" />
     <ProjectReference Include="..\..\Garden.Services\Garden.Services.csproj" />
   </ItemGroup>
 

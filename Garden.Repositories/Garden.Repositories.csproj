@@ -6,4 +6,9 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\Garden.DataAccess\Garden.DataAccess.csproj" />
+    <ProjectReference Include="..\Garden.Models\Garden.Models.csproj" />
+  </ItemGroup>
+
 </Project>

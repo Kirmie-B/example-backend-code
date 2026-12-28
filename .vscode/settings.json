@@ -1,0 +1,6 @@
+{
+	"chat.permissions.default": "autoApprove",
+	"chat.tools.global.autoApprove": true,
+	"chat.tools.terminal.enableAutoApprove": true,
+	"chat.agent.maxRequests": 250
+}
