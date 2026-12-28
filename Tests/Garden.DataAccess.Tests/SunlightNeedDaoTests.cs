@@ -4,7 +4,6 @@ using Garden.Models;
 using Moq;
 using Moq.Dapper;
 using System.Data;
-using System.Data.Common;
 
 namespace Garden.DataAccess.Tests;
 
@@ -18,7 +17,7 @@ public class SunlightNeedDaoTests
 
     private readonly Mock<IDapperWrapper> _dapperWrapperMock;
     private readonly Mock<IDbTransaction> _dbTransactionMock;
-    private readonly Mock<DbConnection> _dbConnectionMock;
+    private readonly Mock<IDbConnection> _dbConnectionMock;
 
     /// <summary>
     /// Only constructor.
@@ -27,7 +26,7 @@ public class SunlightNeedDaoTests
     {
         _dapperWrapperMock = new Mock<IDapperWrapper>(MockBehavior.Strict);
         _dbTransactionMock = new Mock<IDbTransaction>(MockBehavior.Strict);
-        _dbConnectionMock = new Mock<DbConnection>(MockBehavior.Strict);
+        _dbConnectionMock = new Mock<IDbConnection>(MockBehavior.Strict);
 
         _dbTransactionMock.Setup(mock => mock.Connection).Returns(_dbConnectionMock.Object);
 
