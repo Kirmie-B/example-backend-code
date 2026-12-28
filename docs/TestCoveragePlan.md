@@ -46,7 +46,7 @@ The DAO tests compare the exact SQL text, so they currently pass on SQL that sho
 - `lat` and `lng` should be `latitude` and `longitude`.
 - `RETURNING *` will not fill properties such as `TotalAreaSqFt`, because the column names do not match. Return named columns instead.
 
-### 5. Add: `SubsectionRepositoryTests` and `SubsectionTypeRepositoryTests`
+### 5. Add: `SubsectionRepositoryTests` and `SubsectionTypeRepositoryTests` (done)
 
 - Every function, including the not found results.
 - `GetByIdGardenPlotTypeAsync` for both the found (list of one) and not found (empty list) cases. This is the only repository function with its own logic.

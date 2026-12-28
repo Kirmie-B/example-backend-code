@@ -11,9 +11,10 @@ namespace Garden.Repositories.Tests;
 /// Class containing unit tests for the <see cref="GardenPlotRepository"/> class.
 /// </summary>
 [TestFixture]
+[FixtureLifeCycle(LifeCycle.InstancePerTestCase)]
 public class GardenPlotRepositoryTests
 {
-    private GardenPlotRepository _gardenPlotRepository;
+    private readonly GardenPlotRepository _gardenPlotRepository;
 
     private readonly Mock<IGardenPlotDao> _gardenPlotDaoMock;
     private readonly Mock<IDbTransaction> _dbTransactionMock;
@@ -300,22 +301,15 @@ public class GardenPlotRepositoryTests
     {
         #region Setup
 
-        var newGardenPlot = new GardenPlot
-        {
-            Id = Guid.NewGuid(),
-            Name = "New Garden Plot",
-            TotalAreaSqFt = 1000m,
-            NorthDegrees = 45m,
-            Latitude = 40.7200m,
-            Longitude = -74.0100m,
-            Notes = "Notes for new plot",
-            Description = "New garden plot description",
-            Created = DateTime.UtcNow,
-            Updated = DateTime.UtcNow,
-        };
+        var id = Guid.NewGuid();
+        var name = "New Garden Plot";
+        var totalAreaSqFt = 1000m;
+
+        var newGardenPlot = new GardenPlot { Name = name, TotalAreaSqFt = totalAreaSqFt };
+        var createdGardenPlot = new GardenPlot { Id = id, Name = name, TotalAreaSqFt = totalAreaSqFt };
 
         _gardenPlotDaoMock.Setup(mock => mock.CreateAsync(newGardenPlot, _dbTransactionMock.Object))
-            .ReturnsAsync(newGardenPlot)
+            .ReturnsAsync(createdGardenPlot)
             .Verifiable(Times.Once);
 
         #endregion Setup
@@ -323,9 +317,13 @@ public class GardenPlotRepositoryTests
         var result = await _gardenPlotRepository.CreateAsync(newGardenPlot, _dbTransactionMock.Object);
 
         Assert.That(result, Is.Not.Null);
-        Assert.That(result.Name, Is.EqualTo("New Garden Plot"));
-        Assert.That(result.TotalAreaSqFt, Is.EqualTo(1000m));
 
+        Assert.Multiple(() =>
+        {
+            Assert.That(result.Id, Is.EqualTo(id));
+            Assert.That(result.Name, Is.EqualTo(name));
+            Assert.That(result.TotalAreaSqFt, Is.EqualTo(totalAreaSqFt));
+        });
     }
 
     #endregion CreateAsync Tests
