@@ -11,6 +11,7 @@ namespace Garden.DataAccess.Tests;
 /// Class containing unit tests for the <see cref="PlantTypeDao"/> class.
 /// </summary>
 [TestFixture]
+[FixtureLifeCycle(LifeCycle.InstancePerTestCase)]
 public class PlantTypeDaoTests
 {
     private PlantTypeDao _plantTypeDao;

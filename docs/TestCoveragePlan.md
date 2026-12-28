@@ -25,12 +25,12 @@ All eight DAO test classes used a strict `Mock<DbConnection>`. `DbConnection` ha
 
 The code was choosing the primary keys of new rows, and callers could supply one for subsections. No insert sends an ID any more, `Id` was removed from `SubsectionRequestDto`, and `V2__CreateGardenPlotTables.sql` now has the database generate `subsection_type.id`. Each new DAO has a create test that fails if an ID is sent. The parameter matcher is now shared in `DapperParameters`.
 
-### 2. Fix and add: `GardenPlotDaoTests`
+### 2. Fix and add: `GardenPlotDaoTests` (done)
 
 - Check the parameters sent to Dapper. The tests currently accept any object that is not null, so swapping latitude and longitude would still pass. Use `DapperParameters.Matching`.
 - Remove `GetByLatLonApproximatelyAsync_ReturnsNullWhenCoordinatesAreNull_SuccessTest`. It says it returns null but asserts that a garden plot is returned. The filtering happens in SQL, which a mock cannot test.
 - Add `Verifiable(Times.Once)` where it is missing and check every property of the returned garden plots.
-- Use new mocks for each test. They are currently shared by the whole class, so one failure makes the tests after it fail too. The other DAO test classes need the same change.
+- Use new mocks for each test. They are currently shared by the whole class, so one failure makes the tests after it fail too. All DAO test classes now do this.
 - Add tests: update (found and not found), delete (found and not found).
 
 ### 3. Fix and add: `SubsectionDaoTests`

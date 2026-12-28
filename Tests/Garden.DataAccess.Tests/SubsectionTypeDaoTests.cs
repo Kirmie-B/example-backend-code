@@ -9,6 +9,7 @@ namespace Garden.DataAccess.Tests;
 /// Class containing unit tests for the <see cref="SubsectionTypeDao"/> class.
 /// </summary>
 [TestFixture]
+[FixtureLifeCycle(LifeCycle.InstancePerTestCase)]
 public class SubsectionTypeDaoTests
 {
     private const string _selectQuery = $@"

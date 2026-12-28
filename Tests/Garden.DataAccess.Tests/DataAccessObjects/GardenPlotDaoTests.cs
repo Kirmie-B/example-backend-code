@@ -1,8 +1,6 @@
-using Dapper;
 using Garden.DataAccess.DataAccessObjects;
 using Garden.Models;
 using Moq;
-using Moq.Dapper;
 using System.Data;
 
 namespace Garden.DataAccess.Tests;
@@ -11,9 +9,47 @@ namespace Garden.DataAccess.Tests;
 /// Class containing unit tests for the <see cref="GardenPlotDao"/> class.
 /// </summary>
 [TestFixture]
+[FixtureLifeCycle(LifeCycle.InstancePerTestCase)]
 public class GardenPlotDaoTests
 {
-    private GardenPlotDao _gardenPlotDao;
+    private const string _selectQuery = $@"
+            SELECT 
+                id AS {nameof(GardenPlot.Id)},
+                name AS {nameof(GardenPlot.Name)},
+                total_area_sqft AS {nameof(GardenPlot.TotalAreaSqFt)},
+                true_north_degrees AS {nameof(GardenPlot.NorthDegrees)},
+                latitude AS {nameof(GardenPlot.Latitude)},
+                longitude AS {nameof(GardenPlot.Longitude)},
+                notes AS {nameof(GardenPlot.Notes)},
+                description AS {nameof(GardenPlot.Description)},
+                created_at AS {nameof(GardenPlot.Created)},
+                updated_at AS {nameof(GardenPlot.Updated)}
+            FROM garden_plot";
+
+    private const string _selectByIdQuery = $@"{_selectQuery}
+            WHERE id = @Id";
+
+    private const string _selectByLatLonQuery = $@"{_selectQuery}
+            WHERE lat IS NOT NULL 
+            AND lng IS NOT NULL 
+            AND abs(lat - @Latitude) < 0.1 
+            AND abs(lng - @Longitude) < 0.1";
+
+    private const string _insertQuery = @"
+            INSERT INTO garden_plot (name, total_area_sqft, true_north_degrees, latitude, longitude, notes, description) 
+            VALUES (@Name, @TotalAreaSqFt, @NorthDegrees, @Latitude, @Longitude, @Notes, @Description) RETURNING *";
+
+    private const string _updateQuery = @"
+            UPDATE garden_plot 
+            SET name = @Name, total_area_sqft = @TotalAreaSqFt, true_north_degrees = @NorthDegrees,
+                latitude = @Latitude, longitude = @Longitude, notes = @Notes, description = @Description, updated_at = NOW()
+            WHERE id = @Id";
+
+    private const string _deleteQuery = @"
+            DELETE FROM garden_plot 
+            WHERE id = @Id";
+
+    private readonly GardenPlotDao _gardenPlotDao;
 
     private readonly Mock<IDapperWrapper> _dapperWrapperMock;
     private readonly Mock<IDbTransaction> _dbTransactionMock;
@@ -41,13 +77,13 @@ public class GardenPlotDaoTests
     {
         _dapperWrapperMock.VerifyAll();
         _dbTransactionMock.VerifyAll();
-        _dbConnectionMock.VerifyAll();        
+        _dbConnectionMock.VerifyAll();
     }
 
     #region GetAllAsync Tests
 
     /// <summary>
-    /// Tests that <see cref="GardenPlotDao.GetAllAsync"/> returns all garden plots successfully when multiple values are returned.
+    /// Tests that <see cref="GardenPlotDao.GetAllAsync"/> returns all garden plots when multiple values are returned.
     /// </summary>
     [Test]
     public async Task GetAllAsync_ReturnsAllGardenPlots_SuccessTest()
@@ -62,22 +98,8 @@ public class GardenPlotDaoTests
         var longitude1 = -74.0060m;
         var notes1 = "Test notes";
         var description1 = "Test description";
-        var createdAt1 = DateTime.UtcNow.AddDays(-10);
-        var updatedAt1 = DateTime.UtcNow;
-
-        var gardenPlot1 = new GardenPlot
-        {
-            Id = id1,
-            Name = name1,
-            TotalAreaSqFt = totalAreaSqFt1,
-            NorthDegrees = northDegrees1,
-            Latitude = latitude1,
-            Longitude = longitude1,
-            Notes = notes1,
-            Description = description1,
-            Created = createdAt1,
-            Updated = updatedAt1,
-        };
+        var created1 = DateTime.UtcNow.AddDays(-10);
+        var updated1 = DateTime.UtcNow.AddDays(-9);
 
         var id2 = Guid.NewGuid();
         var name2 = "Test Garden Plot 2";
@@ -87,64 +109,80 @@ public class GardenPlotDaoTests
         var longitude2 = -74.1060m;
         var notes2 = "Test notes 2";
         var description2 = "Test description 2";
-        var createdAt2 = DateTime.UtcNow.AddDays(-5);
-        var updatedAt2 = DateTime.UtcNow;
+        var created2 = DateTime.UtcNow.AddDays(-5);
+        var updated2 = DateTime.UtcNow.AddDays(-4);
 
-        var gardenPlot2 = new GardenPlot
+        var gardenPlots = new List<GardenPlot>
         {
-            Id = id2,
-            Name = name2,
-            TotalAreaSqFt = totalAreaSqFt2,
-            NorthDegrees = northDegrees2,
-            Latitude = latitude2,
-            Longitude = longitude2,
-            Notes = notes2,
-            Description = description2,
-            Created = createdAt2,
-            Updated = updatedAt2,
+            new GardenPlot
+            {
+                Id = id1,
+                Name = name1,
+                TotalAreaSqFt = totalAreaSqFt1,
+                NorthDegrees = northDegrees1,
+                Latitude = latitude1,
+                Longitude = longitude1,
+                Notes = notes1,
+                Description = description1,
+                Created = created1,
+                Updated = updated1,
+            },
+            new GardenPlot
+            {
+                Id = id2,
+                Name = name2,
+                TotalAreaSqFt = totalAreaSqFt2,
+                NorthDegrees = northDegrees2,
+                Latitude = latitude2,
+                Longitude = longitude2,
+                Notes = notes2,
+                Description = description2,
+                Created = created2,
+                Updated = updated2,
+            },
         };
 
-        var gardenPlots = new List<GardenPlot> { gardenPlot1, gardenPlot2 };
-
-        var sqlQuery = $@"
-            SELECT 
-                id AS {nameof(GardenPlot.Id)},
-                name AS {nameof(GardenPlot.Name)},
-                total_area_sqft AS {nameof(GardenPlot.TotalAreaSqFt)},
-                true_north_degrees AS {nameof(GardenPlot.NorthDegrees)},
-                latitude AS {nameof(GardenPlot.Latitude)},
-                longitude AS {nameof(GardenPlot.Longitude)},
-                notes AS {nameof(GardenPlot.Notes)},
-                description AS {nameof(GardenPlot.Description)},
-                created_at AS {nameof(GardenPlot.Created)},
-                updated_at AS {nameof(GardenPlot.Updated)}
-            FROM garden_plot";
-
-        _dapperWrapperMock.Setup(mock => mock.QueryAsync<GardenPlot>(_dbConnectionMock.Object, sqlQuery)).ReturnsAsync(gardenPlots)
+        _dapperWrapperMock.Setup(mock => mock.QueryAsync<GardenPlot>(_dbConnectionMock.Object, _selectQuery))
+            .ReturnsAsync(gardenPlots)
             .Verifiable(Times.Once);
 
         #endregion Setup
 
         var result = await _gardenPlotDao.GetAllAsync(_dbTransactionMock.Object);
 
-        Assert.That(result, Is.Not.Null);
         Assert.That(result.Count, Is.EqualTo(2));
 
         var gardenPlot1Result = result.SingleOrDefault(gardenPlot => gardenPlot.Id == id1);
-        var gardenPlot2Result = result.SingleOrDefault(gardenPlot => gardenPlot.Id == id2);
-
         Assert.That(gardenPlot1Result, Is.Not.Null);
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(gardenPlot1Result.Name, Is.EqualTo(name1));
+            Assert.That(gardenPlot1Result.TotalAreaSqFt, Is.EqualTo(totalAreaSqFt1));
+            Assert.That(gardenPlot1Result.NorthDegrees, Is.EqualTo(northDegrees1));
+            Assert.That(gardenPlot1Result.Latitude, Is.EqualTo(latitude1));
+            Assert.That(gardenPlot1Result.Longitude, Is.EqualTo(longitude1));
+            Assert.That(gardenPlot1Result.Notes, Is.EqualTo(notes1));
+            Assert.That(gardenPlot1Result.Description, Is.EqualTo(description1));
+            Assert.That(gardenPlot1Result.Created, Is.EqualTo(created1));
+            Assert.That(gardenPlot1Result.Updated, Is.EqualTo(updated1));
+        });
+
+        var gardenPlot2Result = result.SingleOrDefault(gardenPlot => gardenPlot.Id == id2);
         Assert.That(gardenPlot2Result, Is.Not.Null);
 
-        #region Verify
-
-        Assert.That(gardenPlot1Result!.Name, Is.EqualTo(name1));
-        Assert.That(gardenPlot2Result.Name, Is.EqualTo(name2));
-        Assert.That(gardenPlot1Result.TotalAreaSqFt, Is.EqualTo(totalAreaSqFt1));
-        Assert.That(gardenPlot2Result.TotalAreaSqFt, Is.EqualTo(totalAreaSqFt2));
-
-        #endregion Verify
-
+        Assert.Multiple(() =>
+        {
+            Assert.That(gardenPlot2Result.Name, Is.EqualTo(name2));
+            Assert.That(gardenPlot2Result.TotalAreaSqFt, Is.EqualTo(totalAreaSqFt2));
+            Assert.That(gardenPlot2Result.NorthDegrees, Is.EqualTo(northDegrees2));
+            Assert.That(gardenPlot2Result.Latitude, Is.EqualTo(latitude2));
+            Assert.That(gardenPlot2Result.Longitude, Is.EqualTo(longitude2));
+            Assert.That(gardenPlot2Result.Notes, Is.EqualTo(notes2));
+            Assert.That(gardenPlot2Result.Description, Is.EqualTo(description2));
+            Assert.That(gardenPlot2Result.Created, Is.EqualTo(created2));
+            Assert.That(gardenPlot2Result.Updated, Is.EqualTo(updated2));
+        });
     }
 
     /// <summary>
@@ -155,21 +193,7 @@ public class GardenPlotDaoTests
     {
         #region Setup
 
-        var sqlQuery = $@"
-            SELECT 
-                id AS {nameof(GardenPlot.Id)},
-                name AS {nameof(GardenPlot.Name)},
-                total_area_sqft AS {nameof(GardenPlot.TotalAreaSqFt)},
-                true_north_degrees AS {nameof(GardenPlot.NorthDegrees)},
-                latitude AS {nameof(GardenPlot.Latitude)},
-                longitude AS {nameof(GardenPlot.Longitude)},
-                notes AS {nameof(GardenPlot.Notes)},
-                description AS {nameof(GardenPlot.Description)},
-                created_at AS {nameof(GardenPlot.Created)},
-                updated_at AS {nameof(GardenPlot.Updated)}
-            FROM garden_plot";
-
-        _dapperWrapperMock.Setup(mock => mock.QueryAsync<GardenPlot>(_dbConnectionMock.Object, sqlQuery))
+        _dapperWrapperMock.Setup(mock => mock.QueryAsync<GardenPlot>(_dbConnectionMock.Object, _selectQuery))
             .ReturnsAsync(new List<GardenPlot>())
             .Verifiable(Times.Once);
 
@@ -177,9 +201,7 @@ public class GardenPlotDaoTests
 
         var result = await _gardenPlotDao.GetAllAsync(_dbTransactionMock.Object);
 
-        Assert.That(result, Is.Not.Null);
-        Assert.That(result.Count, Is.EqualTo(0));
-
+        Assert.That(result, Is.Empty);
     }
 
     #endregion GetAllAsync Tests
@@ -187,7 +209,7 @@ public class GardenPlotDaoTests
     #region GetByIdAsync Tests
 
     /// <summary>
-    /// Tests that <see cref="GardenPlotDao.GetByIdAsync"/> returns a garden plot successfully when found.
+    /// Tests that <see cref="GardenPlotDao.GetByIdAsync"/> returns the garden plot when found.
     /// </summary>
     [Test]
     public async Task GetByIdAsync_ReturnsGardenPlot_SuccessTest()
@@ -202,8 +224,8 @@ public class GardenPlotDaoTests
         var longitude = -74.0060m;
         var notes = "Test notes";
         var description = "Test description";
-        var createdAt = DateTime.UtcNow.AddDays(-10);
-        var updatedAt = DateTime.UtcNow;
+        var created = DateTime.UtcNow.AddDays(-10);
+        var updated = DateTime.UtcNow;
 
         var gardenPlot = new GardenPlot
         {
@@ -215,73 +237,56 @@ public class GardenPlotDaoTests
             Longitude = longitude,
             Notes = notes,
             Description = description,
-            Created = createdAt,
-            Updated = updatedAt,
+            Created = created,
+            Updated = updated,
         };
 
-        var sqlQuery = $@"
-            SELECT 
-                id AS {nameof(GardenPlot.Id)},
-                name AS {nameof(GardenPlot.Name)},
-                total_area_sqft AS {nameof(GardenPlot.TotalAreaSqFt)},
-                true_north_degrees AS {nameof(GardenPlot.NorthDegrees)},
-                latitude AS {nameof(GardenPlot.Latitude)},
-                longitude AS {nameof(GardenPlot.Longitude)},
-                notes AS {nameof(GardenPlot.Notes)},
-                description AS {nameof(GardenPlot.Description)},
-                created_at AS {nameof(GardenPlot.Created)},
-                updated_at AS {nameof(GardenPlot.Updated)}
-            FROM garden_plot
-            WHERE id = @Id";
-
-        _dapperWrapperMock.Setup(mock => mock.QueryFirstOrDefaultAsync<GardenPlot>(_dbConnectionMock.Object, sqlQuery, It.Is<object>(parameters => parameters != null)))
-            .ReturnsAsync(gardenPlot);
+        _dapperWrapperMock.Setup(mock => mock.QueryFirstOrDefaultAsync<GardenPlot>(_dbConnectionMock.Object, _selectByIdQuery,
+                DapperParameters.Matching(new { Id = id })))
+            .ReturnsAsync(gardenPlot)
+            .Verifiable(Times.Once);
 
         #endregion Setup
 
         var result = await _gardenPlotDao.GetByIdAsync(id, _dbTransactionMock.Object);
 
         Assert.That(result, Is.Not.Null);
-        Assert.That(result!.Id, Is.EqualTo(id));
-        Assert.That(result.Name, Is.EqualTo(name));
-        Assert.That(result.TotalAreaSqFt, Is.EqualTo(totalAreaSqFt));
 
+        Assert.Multiple(() =>
+        {
+            Assert.That(result.Id, Is.EqualTo(id));
+            Assert.That(result.Name, Is.EqualTo(name));
+            Assert.That(result.TotalAreaSqFt, Is.EqualTo(totalAreaSqFt));
+            Assert.That(result.NorthDegrees, Is.EqualTo(northDegrees));
+            Assert.That(result.Latitude, Is.EqualTo(latitude));
+            Assert.That(result.Longitude, Is.EqualTo(longitude));
+            Assert.That(result.Notes, Is.EqualTo(notes));
+            Assert.That(result.Description, Is.EqualTo(description));
+            Assert.That(result.Created, Is.EqualTo(created));
+            Assert.That(result.Updated, Is.EqualTo(updated));
+        });
     }
 
     /// <summary>
-    /// Tests that <see cref="GardenPlotDao.GetByIdAsync"/> returns null when garden plot is not found.
+    /// Tests that <see cref="GardenPlotDao.GetByIdAsync"/> returns null when the garden plot is not found.
     /// </summary>
     [Test]
     public async Task GetByIdAsync_ReturnsNullWhenNotExists_SuccessTest()
     {
         #region Setup
 
-        var id = Guid.NewGuid(); // Non-existent ID
+        var id = Guid.NewGuid();
 
-        var sqlQuery = $@"
-            SELECT 
-                id AS {nameof(GardenPlot.Id)},
-                name AS {nameof(GardenPlot.Name)},
-                total_area_sqft AS {nameof(GardenPlot.TotalAreaSqFt)},
-                true_north_degrees AS {nameof(GardenPlot.NorthDegrees)},
-                latitude AS {nameof(GardenPlot.Latitude)},
-                longitude AS {nameof(GardenPlot.Longitude)},
-                notes AS {nameof(GardenPlot.Notes)},
-                description AS {nameof(GardenPlot.Description)},
-                created_at AS {nameof(GardenPlot.Created)},
-                updated_at AS {nameof(GardenPlot.Updated)}
-            FROM garden_plot
-            WHERE id = @Id";
-
-        _dapperWrapperMock.Setup(mock => mock.QueryFirstOrDefaultAsync<GardenPlot>(_dbConnectionMock.Object, sqlQuery, It.Is<object>(parameters => parameters != null)))
-            .ReturnsAsync((GardenPlot?)null);
+        _dapperWrapperMock.Setup(mock => mock.QueryFirstOrDefaultAsync<GardenPlot>(_dbConnectionMock.Object, _selectByIdQuery,
+                DapperParameters.Matching(new { Id = id })))
+            .ReturnsAsync((GardenPlot?)null)
+            .Verifiable(Times.Once);
 
         #endregion Setup
 
         var result = await _gardenPlotDao.GetByIdAsync(id, _dbTransactionMock.Object);
 
         Assert.That(result, Is.Null);
-
     }
 
     #endregion GetByIdAsync Tests
@@ -289,7 +294,8 @@ public class GardenPlotDaoTests
     #region GetByLatLonApproximatelyAsync Tests
 
     /// <summary>
-    /// Tests that <see cref="GardenPlotDao.GetByLatLonApproximatelyAsync"/> returns a garden plot when found within tolerance.
+    /// Tests that <see cref="GardenPlotDao.GetByLatLonApproximatelyAsync"/> searches with the given coordinates and returns the garden plot
+    /// that is found.
     /// </summary>
     [Test]
     public async Task GetByLatLonApproximatelyAsync_ReturnsGardenPlot_SuccessTest()
@@ -299,169 +305,78 @@ public class GardenPlotDaoTests
         var targetLatitude = 40.7128m;
         var targetLongitude = -74.0060m;
 
-        var foundLatitude = 40.7138m; // Within 0.1 degrees (approx 11km)
-        var foundLongitude = -74.0050m; // Within 0.1 degrees (approx 11km)
-        var foundId = Guid.NewGuid();
-        var foundName = "Test Garden Plot";
+        var id = Guid.NewGuid();
+        var name = "Test Garden Plot";
+        var totalAreaSqFt = 500m;
+        var northDegrees = 45m;
+        var latitude = 40.7138m;
+        var longitude = -74.0050m;
+        var notes = "Test notes";
+        var description = "Test description";
+        var created = DateTime.UtcNow.AddDays(-10);
+        var updated = DateTime.UtcNow;
 
         var gardenPlot = new GardenPlot
         {
-            Id = foundId,
-            Name = foundName,
-            Latitude = foundLatitude,
-            Longitude = foundLongitude,
-            NorthDegrees = 45m,
-            TotalAreaSqFt = 500m,
-            Notes = "Test notes",
-            Description = "Test description",
-            Created = DateTime.UtcNow.AddDays(-10),
-            Updated = DateTime.UtcNow,
+            Id = id,
+            Name = name,
+            TotalAreaSqFt = totalAreaSqFt,
+            NorthDegrees = northDegrees,
+            Latitude = latitude,
+            Longitude = longitude,
+            Notes = notes,
+            Description = description,
+            Created = created,
+            Updated = updated,
         };
 
-        var sqlQuery = $@"
-            SELECT 
-                id AS {nameof(GardenPlot.Id)},
-                name AS {nameof(GardenPlot.Name)},
-                total_area_sqft AS {nameof(GardenPlot.TotalAreaSqFt)},
-                true_north_degrees AS {nameof(GardenPlot.NorthDegrees)},
-                latitude AS {nameof(GardenPlot.Latitude)},
-                longitude AS {nameof(GardenPlot.Longitude)},
-                notes AS {nameof(GardenPlot.Notes)},
-                description AS {nameof(GardenPlot.Description)},
-                created_at AS {nameof(GardenPlot.Created)},
-                updated_at AS {nameof(GardenPlot.Updated)}
-            FROM garden_plot
-            WHERE lat IS NOT NULL 
-            AND lng IS NOT NULL 
-            AND abs(lat - @Latitude) < 0.1 
-            AND abs(lng - @Longitude) < 0.1";
-
-        _dapperWrapperMock.Setup(mock => mock.QueryFirstOrDefaultAsync<GardenPlot>(_dbConnectionMock.Object, sqlQuery, It.Is<object>(parameters => parameters != null)))
-            .ReturnsAsync(gardenPlot);
+        _dapperWrapperMock.Setup(mock => mock.QueryFirstOrDefaultAsync<GardenPlot>(_dbConnectionMock.Object, _selectByLatLonQuery,
+                DapperParameters.Matching(new { Latitude = targetLatitude, Longitude = targetLongitude })))
+            .ReturnsAsync(gardenPlot)
+            .Verifiable(Times.Once);
 
         #endregion Setup
 
         var result = await _gardenPlotDao.GetByLatLonApproximatelyAsync(targetLatitude, targetLongitude, _dbTransactionMock.Object);
 
         Assert.That(result, Is.Not.Null);
-        Assert.That(result!.Id, Is.EqualTo(foundId));
-        Assert.That(result.Name, Is.EqualTo(foundName));
 
+        Assert.Multiple(() =>
+        {
+            Assert.That(result.Id, Is.EqualTo(id));
+            Assert.That(result.Name, Is.EqualTo(name));
+            Assert.That(result.TotalAreaSqFt, Is.EqualTo(totalAreaSqFt));
+            Assert.That(result.NorthDegrees, Is.EqualTo(northDegrees));
+            Assert.That(result.Latitude, Is.EqualTo(latitude));
+            Assert.That(result.Longitude, Is.EqualTo(longitude));
+            Assert.That(result.Notes, Is.EqualTo(notes));
+            Assert.That(result.Description, Is.EqualTo(description));
+            Assert.That(result.Created, Is.EqualTo(created));
+            Assert.That(result.Updated, Is.EqualTo(updated));
+        });
     }
 
     /// <summary>
-    /// Tests that <see cref="GardenPlotDao.GetByLatLonApproximatelyAsync"/> returns null when garden plot is not found within tolerance.
+    /// Tests that <see cref="GardenPlotDao.GetByLatLonApproximatelyAsync"/> returns null when no garden plot is found.
     /// </summary>
     [Test]
     public async Task GetByLatLonApproximatelyAsync_ReturnsNullWhenNotExists_SuccessTest()
     {
         #region Setup
 
-        var targetLatitude = 40.7128m;
-        var targetLongitude = -74.0060m;
+        var latitude = 40.7128m;
+        var longitude = -74.0060m;
 
-        var foundLatitude = 41.0000m; // Outside 0.1 degree tolerance
-        var foundLongitude = -74.5000m; // Outside 0.1 degree tolerance
-        var foundId = Guid.NewGuid();
-
-        var gardenPlot = new GardenPlot
-        {
-            Id = foundId,
-            Name = "Another Garden Plot",
-            Latitude = foundLatitude,
-            Longitude = foundLongitude,
-            NorthDegrees = 90m,
-            TotalAreaSqFt = 750m,
-            Notes = "Test notes",
-            Description = "Test description",
-            Created = DateTime.UtcNow.AddDays(-5),
-            Updated = DateTime.UtcNow,
-        };
-
-        var sqlQuery = $@"
-            SELECT 
-                id AS {nameof(GardenPlot.Id)},
-                name AS {nameof(GardenPlot.Name)},
-                total_area_sqft AS {nameof(GardenPlot.TotalAreaSqFt)},
-                true_north_degrees AS {nameof(GardenPlot.NorthDegrees)},
-                latitude AS {nameof(GardenPlot.Latitude)},
-                longitude AS {nameof(GardenPlot.Longitude)},
-                notes AS {nameof(GardenPlot.Notes)},
-                description AS {nameof(GardenPlot.Description)},
-                created_at AS {nameof(GardenPlot.Created)},
-                updated_at AS {nameof(GardenPlot.Updated)}
-            FROM garden_plot
-            WHERE lat IS NOT NULL 
-            AND lng IS NOT NULL 
-            AND abs(lat - @Latitude) < 0.1 
-            AND abs(lng - @Longitude) < 0.1";
-
-        _dapperWrapperMock.Setup(mock => mock.QueryFirstOrDefaultAsync<GardenPlot>(_dbConnectionMock.Object, sqlQuery, It.Is<object>(parameters => parameters != null)))
-            .ReturnsAsync((GardenPlot?)null);
+        _dapperWrapperMock.Setup(mock => mock.QueryFirstOrDefaultAsync<GardenPlot>(_dbConnectionMock.Object, _selectByLatLonQuery,
+                DapperParameters.Matching(new { Latitude = latitude, Longitude = longitude })))
+            .ReturnsAsync((GardenPlot?)null)
+            .Verifiable(Times.Once);
 
         #endregion Setup
 
-        var result = await _gardenPlotDao.GetByLatLonApproximatelyAsync(targetLatitude, targetLongitude, _dbTransactionMock.Object);
+        var result = await _gardenPlotDao.GetByLatLonApproximatelyAsync(latitude, longitude, _dbTransactionMock.Object);
 
         Assert.That(result, Is.Null);
-
-    }
-
-    /// <summary>
-    /// Tests that <see cref="GardenPlotDao.GetByLatLonApproximatelyAsync"/> returns null when coordinates are NULL.
-    /// </summary>
-    [Test]
-    public async Task GetByLatLonApproximatelyAsync_ReturnsNullWhenCoordinatesAreNull_SuccessTest()
-    {
-        #region Setup
-
-        var targetLatitude = 40.7128m;
-        var targetLongitude = -74.0060m;
-
-        var id = Guid.NewGuid();
-
-        var gardenPlotWithoutCoords = new GardenPlot
-        {
-            Id = id,
-            Name = "Garden Plot without coords",
-            NorthDegrees = 45m,
-            TotalAreaSqFt = 500m,
-            Latitude = null!, // NULL coordinates
-            Longitude = null!,
-            Notes = "No coordinates",
-            Description = "Test description",
-            Created = DateTime.UtcNow.AddDays(-10),
-            Updated = DateTime.UtcNow,
-        };
-
-        var sqlQuery = $@"
-            SELECT 
-                id AS {nameof(GardenPlot.Id)},
-                name AS {nameof(GardenPlot.Name)},
-                total_area_sqft AS {nameof(GardenPlot.TotalAreaSqFt)},
-                true_north_degrees AS {nameof(GardenPlot.NorthDegrees)},
-                latitude AS {nameof(GardenPlot.Latitude)},
-                longitude AS {nameof(GardenPlot.Longitude)},
-                notes AS {nameof(GardenPlot.Notes)},
-                description AS {nameof(GardenPlot.Description)},
-                created_at AS {nameof(GardenPlot.Created)},
-                updated_at AS {nameof(GardenPlot.Updated)}
-            FROM garden_plot
-            WHERE lat IS NOT NULL 
-            AND lng IS NOT NULL 
-            AND abs(lat - @Latitude) < 0.1 
-            AND abs(lng - @Longitude) < 0.1";
-
-        _dapperWrapperMock.Setup(mock => mock.QueryFirstOrDefaultAsync<GardenPlot>(_dbConnectionMock.Object, sqlQuery, It.Is<object>(parameters => parameters != null)))
-            .ReturnsAsync(gardenPlotWithoutCoords);
-
-        #endregion Setup
-
-        var result = await _gardenPlotDao.GetByLatLonApproximatelyAsync(targetLatitude, targetLongitude, _dbTransactionMock.Object);
-
-        // The query itself filters out NULL coords, so this should be tested with actual NULL data
-        Assert.That(result!.Id, Is.EqualTo(id)); // This returns the record because it doesn't match WHERE clause
-
     }
 
     #endregion GetByLatLonApproximatelyAsync Tests
@@ -498,11 +413,7 @@ public class GardenPlotDaoTests
             Description = description,
         };
 
-        var sqlQuery = @"
-            INSERT INTO garden_plot (name, total_area_sqft, true_north_degrees, latitude, longitude, notes, description) 
-            VALUES (@Name, @TotalAreaSqFt, @NorthDegrees, @Latitude, @Longitude, @Notes, @Description) RETURNING *";
-
-        _dapperWrapperMock.Setup(mock => mock.QueryFirstOrDefaultAsync<GardenPlot>(_dbConnectionMock.Object, sqlQuery,
+        _dapperWrapperMock.Setup(mock => mock.QueryFirstOrDefaultAsync<GardenPlot>(_dbConnectionMock.Object, _insertQuery,
                 DapperParameters.Matching(new
                 {
                     Name = name,
@@ -525,4 +436,140 @@ public class GardenPlotDaoTests
     }
 
     #endregion CreateAsync Tests
+
+    #region UpdateAsync Tests
+
+    /// <summary>
+    /// Tests that <see cref="GardenPlotDao.UpdateAsync"/> saves all of the values and returns true when a garden plot is updated.
+    /// </summary>
+    [Test]
+    public async Task UpdateAsync_ReturnsTrueOnSuccess_SuccessTest()
+    {
+        #region Setup
+
+        var id = Guid.NewGuid();
+        var name = "Updated Garden Plot";
+        var totalAreaSqFt = 600m;
+        var northDegrees = 50m;
+        var latitude = 40.7200m;
+        var longitude = -74.0100m;
+        var notes = "Updated notes";
+        var description = "Updated description";
+
+        var gardenPlot = new GardenPlot
+        {
+            Id = id,
+            Name = name,
+            TotalAreaSqFt = totalAreaSqFt,
+            NorthDegrees = northDegrees,
+            Latitude = latitude,
+            Longitude = longitude,
+            Notes = notes,
+            Description = description,
+        };
+
+        _dapperWrapperMock.Setup(mock => mock.ExecuteAwaitAsync(_dbConnectionMock.Object, _updateQuery,
+                DapperParameters.Matching(new
+                {
+                    Id = id,
+                    Name = name,
+                    TotalAreaSqFt = totalAreaSqFt,
+                    NorthDegrees = northDegrees,
+                    Latitude = latitude,
+                    Longitude = longitude,
+                    Notes = notes,
+                    Description = description
+                })))
+            .ReturnsAsync(1)
+            .Verifiable(Times.Once);
+
+        #endregion Setup
+
+        var result = await _gardenPlotDao.UpdateAsync(gardenPlot, _dbTransactionMock.Object);
+
+        Assert.That(result, Is.True);
+    }
+
+    /// <summary>
+    /// Tests that <see cref="GardenPlotDao.UpdateAsync"/> returns false when there is no garden plot to update.
+    /// </summary>
+    [Test]
+    public async Task UpdateAsync_ReturnsFalseWhenNotExists_SuccessTest()
+    {
+        #region Setup
+
+        var id = Guid.NewGuid();
+        var name = "Missing Garden Plot";
+
+        var gardenPlot = new GardenPlot { Id = id, Name = name };
+
+        _dapperWrapperMock.Setup(mock => mock.ExecuteAwaitAsync(_dbConnectionMock.Object, _updateQuery,
+                DapperParameters.Matching(new
+                {
+                    Id = id,
+                    Name = name,
+                    TotalAreaSqFt = (decimal?)null,
+                    NorthDegrees = (decimal?)null,
+                    Latitude = (decimal?)null,
+                    Longitude = (decimal?)null,
+                    Notes = (string?)null,
+                    Description = (string?)null
+                })))
+            .ReturnsAsync(0)
+            .Verifiable(Times.Once);
+
+        #endregion Setup
+
+        var result = await _gardenPlotDao.UpdateAsync(gardenPlot, _dbTransactionMock.Object);
+
+        Assert.That(result, Is.False);
+    }
+
+    #endregion UpdateAsync Tests
+
+    #region DeleteAsync Tests
+
+    /// <summary>
+    /// Tests that <see cref="GardenPlotDao.DeleteAsync"/> returns true when the garden plot is deleted.
+    /// </summary>
+    [Test]
+    public async Task DeleteAsync_ReturnsTrueOnSuccess_SuccessTest()
+    {
+        #region Setup
+
+        var id = Guid.NewGuid();
+
+        _dapperWrapperMock.Setup(mock => mock.ExecuteAwaitAsync(_dbConnectionMock.Object, _deleteQuery, DapperParameters.Matching(new { Id = id })))
+            .ReturnsAsync(1)
+            .Verifiable(Times.Once);
+
+        #endregion Setup
+
+        var result = await _gardenPlotDao.DeleteAsync(id, _dbTransactionMock.Object);
+
+        Assert.That(result, Is.True);
+    }
+
+    /// <summary>
+    /// Tests that <see cref="GardenPlotDao.DeleteAsync"/> returns false when there is no garden plot to delete.
+    /// </summary>
+    [Test]
+    public async Task DeleteAsync_ReturnsFalseWhenNotExists_SuccessTest()
+    {
+        #region Setup
+
+        var id = Guid.NewGuid();
+
+        _dapperWrapperMock.Setup(mock => mock.ExecuteAwaitAsync(_dbConnectionMock.Object, _deleteQuery, DapperParameters.Matching(new { Id = id })))
+            .ReturnsAsync(0)
+            .Verifiable(Times.Once);
+
+        #endregion Setup
+
+        var result = await _gardenPlotDao.DeleteAsync(id, _dbTransactionMock.Object);
+
+        Assert.That(result, Is.False);
+    }
+
+    #endregion DeleteAsync Tests
 }
