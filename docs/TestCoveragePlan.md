@@ -57,7 +57,7 @@ The DAO tests compare the exact SQL text, so they currently pass on SQL that sho
 - `GetAllAsync`, `GetByIdAsync` and `GetByLatLonApproximatelyAsync`, including not found.
 - `DeleteAsync` when the garden plot does not exist.
 
-### 7. Add: `SubsectionServiceTests`
+### 7. Add: `SubsectionServiceTests` (done)
 
 - Every function, including not found.
 - Create, update and delete commit the transaction. An update that finds nothing does not.
