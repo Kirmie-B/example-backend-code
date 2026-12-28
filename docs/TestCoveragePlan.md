@@ -62,7 +62,7 @@ The DAO tests compare the exact SQL text, so they currently pass on SQL that sho
 - Every function, including not found.
 - Create, update and delete commit the transaction. An update that finds nothing does not.
 
-### 8. Add: `SubsectionTypeServiceTests`
+### 8. Add: `SubsectionTypeServiceTests` (done)
 
 - The same cases as piece 7 for subsection types.
 
