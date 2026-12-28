@@ -9,13 +9,6 @@ namespace Garden.DataTransferObjects;
 public class SubsectionRequestDto
 {
 	/// <summary>
-	/// Gets or sets the unique identifier for this subsection using UUID.
-	/// For new submissions, leave as default/null - the system will generate one.
-	/// </summary>
-	[DataMember]
-	public Guid? Id { get; set; }
-
-	/// <summary>
 	/// Gets or sets the foreign key reference to the garden plot this subsection belongs to.
 	/// Use GUID string representation (e.g., "12345678-1234-1234-1234-123456789012").
 	/// </summary>

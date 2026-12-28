@@ -59,7 +59,7 @@ public class SubsectionTypeController : ControllerBase
     [HttpPost]
     public async Task<ActionResult<SubsectionTypeResponseDto>> CreateAsync(SubsectionTypeRequestDto subsectionType)
     {
-        var created = await _subsectionTypeService.CreateAsync(SubsectionTypeDtoConverter.ConvertToModel(subsectionType, 0));
+        var created = await _subsectionTypeService.CreateAsync(SubsectionTypeDtoConverter.ConvertToModel(subsectionType));
         return CreatedAtAction(nameof(GetByIdAsync), new { id = created.Id }, SubsectionTypeDtoConverter.ConvertToDto(created));
     }
 

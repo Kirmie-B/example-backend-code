@@ -62,7 +62,7 @@ public class SubsectionController : ControllerBase
         if (!Guid.TryParse(subsection.GardenPlotIdPreferred, out var gardenPlotId))
             return BadRequest("The garden plot ID must be a valid GUID.");
 
-        var created = await _subsectionService.CreateAsync(SubsectionDtoConverter.ConvertToModel(subsection, subsection.Id ?? Guid.NewGuid(), gardenPlotId));
+        var created = await _subsectionService.CreateAsync(SubsectionDtoConverter.ConvertToModel(subsection, gardenPlotId));
         return CreatedAtAction(nameof(GetByIdAsync), new { id = created.Id }, SubsectionDtoConverter.ConvertToDto(created));
     }
 
@@ -75,15 +75,10 @@ public class SubsectionController : ControllerBase
     [HttpPut("{id}")]
     public async Task<ActionResult<SubsectionResponseDto>> UpdateAsync(Guid id, SubsectionRequestDto subsection)
     {
-        if (subsection.Id != id)
-        {
-            return BadRequest("ID mismatch.");
-        }
-
         if (!Guid.TryParse(subsection.GardenPlotIdPreferred, out var gardenPlotId))
             return BadRequest("The garden plot ID must be a valid GUID.");
 
-        var updated = await _subsectionService.UpdateAsync(SubsectionDtoConverter.ConvertToModel(subsection, id, gardenPlotId));
+        var updated = await _subsectionService.UpdateAsync(SubsectionDtoConverter.ConvertToModel(subsection, gardenPlotId, existingId: id));
         if (updated == null)
         {
             return NotFound();

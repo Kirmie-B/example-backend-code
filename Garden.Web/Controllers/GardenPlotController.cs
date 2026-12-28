@@ -59,7 +59,7 @@ public class GardenPlotController : ControllerBase
     [HttpPost]
     public async Task<ActionResult<GardenPlotResponseDto>> CreateAsync(GardenPlotRequestDto gardenPlot)
     {
-        var created = await _gardenPlotService.CreateAsync(GardenPlotDtoConverter.ConvertToModel(gardenPlot, Guid.NewGuid()));
+        var created = await _gardenPlotService.CreateAsync(GardenPlotDtoConverter.ConvertToModel(gardenPlot));
         return CreatedAtAction(nameof(GetByIdAsync), new { id = created.Id }, GardenPlotDtoConverter.ConvertToDto(created));
     }
 

@@ -9,16 +9,14 @@ namespace Garden.Web.Converters;
 public static class GardenPlotDtoConverter
 {
     /// <summary>
-    /// Converts a <see cref="GardenPlotRequestDto"/> to a <see cref="GardenPlot"/> model.
+    /// Converts a <see cref="GardenPlotRequestDto"/> to a <see cref="GardenPlot"/> model for a new item. The ID is not set because the database generates it.
     /// </summary>
     /// <param name="requestDto">The request DTO to convert.</param>
-    /// <param name="id">The ID to give the model since it is not taken from the request DTO.</param>
     /// <returns>A <see cref="GardenPlot"/> model.</returns>
-    public static GardenPlot ConvertToModel(GardenPlotRequestDto requestDto, Guid id)
+    public static GardenPlot ConvertToModel(GardenPlotRequestDto requestDto)
     {
         return new GardenPlot
         {
-            Id = id,
             Name = requestDto.Name,
             TotalAreaSqft = requestDto.TotalAreaSqft,
             TrueNorthDegrees = requestDto.TrueNorthDegrees,
@@ -27,6 +25,20 @@ public static class GardenPlotDtoConverter
             Notes = requestDto.Notes,
             Description = requestDto.Description
         };
+    }
+
+    /// <summary>
+    /// Converts a <see cref="GardenPlotRequestDto"/> to a <see cref="GardenPlot"/> model for an item that already exists.
+    /// </summary>
+    /// <param name="requestDto">The request DTO to convert.</param>
+    /// <param name="existingId">The ID of the existing item that is being changed.</param>
+    /// <returns>A <see cref="GardenPlot"/> model.</returns>
+    public static GardenPlot ConvertToModel(GardenPlotRequestDto requestDto, Guid existingId)
+    {
+        var model = ConvertToModel(requestDto);
+        model.Id = existingId;
+
+        return model;
     }
 
     /// <summary>

@@ -9,19 +9,31 @@ namespace Garden.Web.Converters;
 public static class SubsectionTypeDtoConverter
 {
     /// <summary>
-    /// Converts a <see cref="SubsectionTypeRequestDto"/> to a <see cref="SubsectionType"/> model.
+    /// Converts a <see cref="SubsectionTypeRequestDto"/> to a <see cref="SubsectionType"/> model for a new item. The ID is not set because the database generates it.
     /// </summary>
     /// <param name="requestDto">The request DTO to convert.</param>
-    /// <param name="id">The ID to give the model since it is not taken from the request DTO.</param>
     /// <returns>A <see cref="SubsectionType"/> model.</returns>
-    public static SubsectionType ConvertToModel(SubsectionTypeRequestDto requestDto, int id)
+    public static SubsectionType ConvertToModel(SubsectionTypeRequestDto requestDto)
     {
         return new SubsectionType
         {
-            Id = id,
             Name = requestDto.Name,
             Description = requestDto.Description
         };
+    }
+
+    /// <summary>
+    /// Converts a <see cref="SubsectionTypeRequestDto"/> to a <see cref="SubsectionType"/> model for an item that already exists.
+    /// </summary>
+    /// <param name="requestDto">The request DTO to convert.</param>
+    /// <param name="existingId">The ID of the existing item that is being changed.</param>
+    /// <returns>A <see cref="SubsectionType"/> model.</returns>
+    public static SubsectionType ConvertToModel(SubsectionTypeRequestDto requestDto, int existingId)
+    {
+        var model = ConvertToModel(requestDto);
+        model.Id = existingId;
+
+        return model;
     }
 
     /// <summary>

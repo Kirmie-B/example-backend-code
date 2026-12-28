@@ -9,17 +9,15 @@ namespace Garden.Web.Converters;
 public static class SubsectionDtoConverter
 {
     /// <summary>
-    /// Converts a <see cref="SubsectionRequestDto"/> to a <see cref="Subsection"/> model.
+    /// Converts a <see cref="SubsectionRequestDto"/> to a <see cref="Subsection"/> model for a new item. The ID is not set because the database generates it.
     /// </summary>
     /// <param name="requestDto">The request DTO to convert.</param>
-    /// <param name="id">The ID to give the model since it is not taken from the request DTO.</param>
     /// <param name="gardenPlotId">The parsed ID of the garden plot that the subsection belongs to.</param>
     /// <returns>A <see cref="Subsection"/> model.</returns>
-    public static Subsection ConvertToModel(SubsectionRequestDto requestDto, Guid id, Guid gardenPlotId)
+    public static Subsection ConvertToModel(SubsectionRequestDto requestDto, Guid gardenPlotId)
     {
         return new Subsection
         {
-            Id = id,
             GardenPlotIdPreferred = gardenPlotId,
             SubsectionTypeId = requestDto.SubsectionTypeId,
             Name = requestDto.Name,
@@ -28,6 +26,21 @@ public static class SubsectionDtoConverter
             Notes = requestDto.Notes,
             Description = requestDto.Description
         };
+    }
+
+    /// <summary>
+    /// Converts a <see cref="SubsectionRequestDto"/> to a <see cref="Subsection"/> model for an item that already exists.
+    /// </summary>
+    /// <param name="requestDto">The request DTO to convert.</param>
+    /// <param name="gardenPlotId">The parsed ID of the garden plot that the subsection belongs to.</param>
+    /// <param name="existingId">The ID of the existing item that is being changed.</param>
+    /// <returns>A <see cref="Subsection"/> model.</returns>
+    public static Subsection ConvertToModel(SubsectionRequestDto requestDto, Guid gardenPlotId, Guid existingId)
+    {
+        var model = ConvertToModel(requestDto, gardenPlotId);
+        model.Id = existingId;
+
+        return model;
     }
 
     /// <summary>
