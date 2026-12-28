@@ -52,7 +52,7 @@ The DAO tests compare the exact SQL text, so they currently pass on SQL that sho
 - `GetByIdGardenPlotTypeAsync` for both the found (list of one) and not found (empty list) cases. This is the only repository function with its own logic.
 - Fix `GardenPlotRepositoryTests.CreateAsync_CreatesGardenPlot_SuccessTest`, which asserts against the same object it passed in (README test rule 6).
 
-### 6. Add: remaining `GardenPlotServiceTests`
+### 6. Add: remaining `GardenPlotServiceTests` (done)
 
 - `GetAllAsync`, `GetByIdAsync` and `GetByLatLonApproximatelyAsync`, including not found.
 - `DeleteAsync` when the garden plot does not exist.

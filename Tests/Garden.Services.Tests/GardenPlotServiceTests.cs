@@ -35,8 +35,10 @@ public class GardenPlotServiceTests
 
         // Mock the database connection and transaction creation.
         _dapperDbContextMock.Setup(mock => mock.DbConnection).Returns(_dbConnectionMock.Object);
-        _dbConnectionMock.Setup(mock => mock.BeginTransaction()).Returns(_dbTransactionMock.Object);
-        _dbTransactionMock.Setup(mock => mock.Dispose());
+        _dbConnectionMock.Setup(mock => mock.BeginTransaction()).Returns(_dbTransactionMock.Object)
+            .Verifiable(Times.Once);
+        _dbTransactionMock.Setup(mock => mock.Dispose())
+            .Verifiable(Times.Once);
 
         _gardenPlotService = new GardenPlotService(_gardenPlotRepositoryMock.Object, _subsectionRepositoryMock.Object, _dapperDbContextMock.Object);
     }
@@ -53,6 +55,146 @@ public class GardenPlotServiceTests
         _dbConnectionMock.VerifyAll();
         _dbTransactionMock.VerifyAll();
     }
+
+    #region GetAllAsync Tests
+
+    /// <summary>
+    /// Tests that <see cref="GardenPlotService.GetAllAsync"/> returns the garden plots from the repository without committing.
+    /// </summary>
+    [Test]
+    public async Task GetAllAsync_ReturnsAllGardenPlots_SuccessTest()
+    {
+        #region Setup
+
+        var gardenPlots = new List<GardenPlot> { new GardenPlot(), new GardenPlot() };
+
+        _gardenPlotRepositoryMock.Setup(mock => mock.GetAllAsync(_dbTransactionMock.Object))
+            .ReturnsAsync(gardenPlots)
+            .Verifiable(Times.Once);
+
+        #endregion Setup
+
+        var result = await _gardenPlotService.GetAllAsync();
+
+        Assert.That(result, Is.SameAs(gardenPlots));
+    }
+
+    /// <summary>
+    /// Tests that <see cref="GardenPlotService.GetAllAsync"/> returns an empty list when there are no garden plots.
+    /// </summary>
+    [Test]
+    public async Task GetAllAsync_ReturnsEmptyListWhenNoData_SuccessTest()
+    {
+        #region Setup
+
+        _gardenPlotRepositoryMock.Setup(mock => mock.GetAllAsync(_dbTransactionMock.Object))
+            .ReturnsAsync(new List<GardenPlot>())
+            .Verifiable(Times.Once);
+
+        #endregion Setup
+
+        var result = await _gardenPlotService.GetAllAsync();
+
+        Assert.That(result, Is.Empty);
+    }
+
+    #endregion GetAllAsync Tests
+
+    #region GetByIdAsync Tests
+
+    /// <summary>
+    /// Tests that <see cref="GardenPlotService.GetByIdAsync"/> returns the garden plot from the repository.
+    /// </summary>
+    [Test]
+    public async Task GetByIdAsync_ReturnsGardenPlot_SuccessTest()
+    {
+        #region Setup
+
+        var id = Guid.NewGuid();
+        var gardenPlot = new GardenPlot();
+
+        _gardenPlotRepositoryMock.Setup(mock => mock.GetByIdAsync(id, _dbTransactionMock.Object))
+            .ReturnsAsync(gardenPlot)
+            .Verifiable(Times.Once);
+
+        #endregion Setup
+
+        var result = await _gardenPlotService.GetByIdAsync(id);
+
+        Assert.That(result, Is.SameAs(gardenPlot));
+    }
+
+    /// <summary>
+    /// Tests that <see cref="GardenPlotService.GetByIdAsync"/> returns null when the garden plot is not found.
+    /// </summary>
+    [Test]
+    public async Task GetByIdAsync_ReturnsNullWhenNotExists_SuccessTest()
+    {
+        #region Setup
+
+        var id = Guid.NewGuid();
+
+        _gardenPlotRepositoryMock.Setup(mock => mock.GetByIdAsync(id, _dbTransactionMock.Object))
+            .ReturnsAsync((GardenPlot?)null)
+            .Verifiable(Times.Once);
+
+        #endregion Setup
+
+        var result = await _gardenPlotService.GetByIdAsync(id);
+
+        Assert.That(result, Is.Null);
+    }
+
+    #endregion GetByIdAsync Tests
+
+    #region GetByLatLonApproximatelyAsync Tests
+
+    /// <summary>
+    /// Tests that <see cref="GardenPlotService.GetByLatLonApproximatelyAsync"/> searches with the given coordinates and returns the garden plot that is found.
+    /// </summary>
+    [Test]
+    public async Task GetByLatLonApproximatelyAsync_ReturnsGardenPlot_SuccessTest()
+    {
+        #region Setup
+
+        var latitude = 40.7128m;
+        var longitude = -74.0060m;
+        var gardenPlot = new GardenPlot();
+
+        _gardenPlotRepositoryMock.Setup(mock => mock.GetByLatLonApproximatelyAsync(latitude, longitude, _dbTransactionMock.Object))
+            .ReturnsAsync(gardenPlot)
+            .Verifiable(Times.Once);
+
+        #endregion Setup
+
+        var result = await _gardenPlotService.GetByLatLonApproximatelyAsync(latitude, longitude);
+
+        Assert.That(result, Is.SameAs(gardenPlot));
+    }
+
+    /// <summary>
+    /// Tests that <see cref="GardenPlotService.GetByLatLonApproximatelyAsync"/> returns null when no garden plot is found.
+    /// </summary>
+    [Test]
+    public async Task GetByLatLonApproximatelyAsync_ReturnsNullWhenNotExists_SuccessTest()
+    {
+        #region Setup
+
+        var latitude = 40.7128m;
+        var longitude = -74.0060m;
+
+        _gardenPlotRepositoryMock.Setup(mock => mock.GetByLatLonApproximatelyAsync(latitude, longitude, _dbTransactionMock.Object))
+            .ReturnsAsync((GardenPlot?)null)
+            .Verifiable(Times.Once);
+
+        #endregion Setup
+
+        var result = await _gardenPlotService.GetByLatLonApproximatelyAsync(latitude, longitude);
+
+        Assert.That(result, Is.Null);
+    }
+
+    #endregion GetByLatLonApproximatelyAsync Tests
 
     #region CreateAsync Tests
 
@@ -156,6 +298,28 @@ public class GardenPlotServiceTests
         var result = await _gardenPlotService.DeleteAsync(id);
 
         Assert.That(result, Is.True);
+    }
+
+    /// <summary>
+    /// Tests that <see cref="GardenPlotService.DeleteAsync"/> returns false when there is no garden plot to delete.
+    /// </summary>
+    [Test]
+    public async Task DeleteAsync_ReturnsFalseWhenNotExists_SuccessTest()
+    {
+        #region Setup
+
+        var id = Guid.NewGuid();
+
+        _gardenPlotRepositoryMock.Setup(mock => mock.DeleteAsync(id, _dbTransactionMock.Object))
+            .ReturnsAsync(false)
+            .Verifiable(Times.Once);
+        _dbTransactionMock.Setup(mock => mock.Commit()).Verifiable(Times.Once);
+
+        #endregion Setup
+
+        var result = await _gardenPlotService.DeleteAsync(id);
+
+        Assert.That(result, Is.False);
     }
 
     #endregion DeleteAsync Tests
