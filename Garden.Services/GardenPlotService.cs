@@ -11,7 +11,6 @@ namespace Garden.Services;
 public class GardenPlotService : IGardenPlotService
 {
     private readonly IGardenPlotRepository _gardenPlotRepository;
-    private readonly ISubsectionRepository _subsectionRepository;
     private readonly IDapperDbContext _dbContext;
 
     /// <summary>
@@ -19,11 +18,9 @@ public class GardenPlotService : IGardenPlotService
     /// </summary>
     public GardenPlotService(
         IGardenPlotRepository gardenPlotRepository,
-        ISubsectionRepository subsectionRepository,
         IDapperDbContext dbContext)
     {
         _gardenPlotRepository = gardenPlotRepository;
-        _subsectionRepository = subsectionRepository;
         _dbContext = dbContext;
     }
 

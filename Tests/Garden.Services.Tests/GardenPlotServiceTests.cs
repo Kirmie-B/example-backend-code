@@ -17,7 +17,6 @@ public class GardenPlotServiceTests
     private readonly GardenPlotService _gardenPlotService;
 
     private readonly Mock<IGardenPlotRepository> _gardenPlotRepositoryMock;
-    private readonly Mock<ISubsectionRepository> _subsectionRepositoryMock;
     private readonly Mock<IDapperDbContext> _dapperDbContextMock;
     private readonly Mock<IDbConnection> _dbConnectionMock;
     private readonly Mock<IDbTransaction> _dbTransactionMock;
@@ -28,7 +27,6 @@ public class GardenPlotServiceTests
     public GardenPlotServiceTests()
     {
         _gardenPlotRepositoryMock = new Mock<IGardenPlotRepository>(MockBehavior.Strict);
-        _subsectionRepositoryMock = new Mock<ISubsectionRepository>(MockBehavior.Strict);
         _dapperDbContextMock = new Mock<IDapperDbContext>(MockBehavior.Strict);
         _dbConnectionMock = new Mock<IDbConnection>(MockBehavior.Strict);
         _dbTransactionMock = new Mock<IDbTransaction>(MockBehavior.Strict);
@@ -40,7 +38,7 @@ public class GardenPlotServiceTests
         _dbTransactionMock.Setup(mock => mock.Dispose())
             .Verifiable(Times.Once);
 
-        _gardenPlotService = new GardenPlotService(_gardenPlotRepositoryMock.Object, _subsectionRepositoryMock.Object, _dapperDbContextMock.Object);
+        _gardenPlotService = new GardenPlotService(_gardenPlotRepositoryMock.Object, _dapperDbContextMock.Object);
     }
 
     /// <summary>
@@ -50,7 +48,6 @@ public class GardenPlotServiceTests
     public void TearDown()
     {
         _gardenPlotRepositoryMock.VerifyAll();
-        _subsectionRepositoryMock.VerifyAll();
         _dapperDbContextMock.VerifyAll();
         _dbConnectionMock.VerifyAll();
         _dbTransactionMock.VerifyAll();
