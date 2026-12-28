@@ -91,7 +91,7 @@ BEGIN
 
 		-- Add foreign key constraint from subsection to garden_plot.
 		ALTER TABLE subsection ADD CONSTRAINT fk_subsection__garden_plot_id_preferred 
-			FOREIGN KEY(garden_plot_id_preferred) REFERENCES garden_plot(id);
+			FOREIGN KEY(garden_plot_id_preferred) REFERENCES garden_plot(id) ON DELETE CASCADE;
 
 		-- Add foreign key constraint from subsection to subsection_type.
 		ALTER TABLE subsection ADD CONSTRAINT fk_subsection__subsection_type_id 

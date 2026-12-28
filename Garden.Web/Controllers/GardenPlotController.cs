@@ -82,7 +82,7 @@ public class GardenPlotController : ControllerBase
     }
 
     /// <summary>
-    /// Delete a garden plot.
+    /// Delete a garden plot along with all of the subsections that belong to it.
     /// </summary>
     /// <param name="id">The garden plot ID.</param>
     /// <returns>NoContent on success, NotFound if not found.</returns>
