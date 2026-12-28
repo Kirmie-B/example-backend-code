@@ -38,7 +38,7 @@ The code was choosing the primary keys of new rows, and callers could supply one
 - The same parameter, `Verifiable` and property fixes as piece 2. `GetAllAsync` currently only checks the number of results.
 - Add tests: count, update (found and not found), delete (found and not found).
 
-### 4. Fix: SQL that does not match the schema (changes production code)
+### 4. Fix: SQL that does not match the schema (changes production code) (done)
 
 The DAO tests compare the exact SQL text, so they currently pass on SQL that should fail against the real tables. Correct the tests first, watch them fail, then correct the DAOs:
 

@@ -22,27 +22,38 @@ public class GardenPlotDaoTests
                 longitude AS {nameof(GardenPlot.Longitude)},
                 notes AS {nameof(GardenPlot.Notes)},
                 description AS {nameof(GardenPlot.Description)},
-                created_at AS {nameof(GardenPlot.Created)},
-                updated_at AS {nameof(GardenPlot.Updated)}
+                created AS {nameof(GardenPlot.Created)},
+                updated AS {nameof(GardenPlot.Updated)}
             FROM garden_plot";
 
     private const string _selectByIdQuery = $@"{_selectQuery}
             WHERE id = @Id";
 
     private const string _selectByLatLonQuery = $@"{_selectQuery}
-            WHERE lat IS NOT NULL 
-            AND lng IS NOT NULL 
-            AND abs(lat - @Latitude) < 0.1 
-            AND abs(lng - @Longitude) < 0.1";
+            WHERE latitude IS NOT NULL 
+            AND longitude IS NOT NULL 
+            AND abs(latitude - @Latitude) < 0.1 
+            AND abs(longitude - @Longitude) < 0.1";
 
-    private const string _insertQuery = @"
+    private const string _insertQuery = $@"
             INSERT INTO garden_plot (name, total_area_sqft, true_north_degrees, latitude, longitude, notes, description) 
-            VALUES (@Name, @TotalAreaSqFt, @NorthDegrees, @Latitude, @Longitude, @Notes, @Description) RETURNING *";
+            VALUES (@Name, @TotalAreaSqFt, @NorthDegrees, @Latitude, @Longitude, @Notes, @Description)
+            RETURNING
+                id AS {nameof(GardenPlot.Id)},
+                name AS {nameof(GardenPlot.Name)},
+                total_area_sqft AS {nameof(GardenPlot.TotalAreaSqFt)},
+                true_north_degrees AS {nameof(GardenPlot.NorthDegrees)},
+                latitude AS {nameof(GardenPlot.Latitude)},
+                longitude AS {nameof(GardenPlot.Longitude)},
+                notes AS {nameof(GardenPlot.Notes)},
+                description AS {nameof(GardenPlot.Description)},
+                created AS {nameof(GardenPlot.Created)},
+                updated AS {nameof(GardenPlot.Updated)}";
 
     private const string _updateQuery = @"
             UPDATE garden_plot 
             SET name = @Name, total_area_sqft = @TotalAreaSqFt, true_north_degrees = @NorthDegrees,
-                latitude = @Latitude, longitude = @Longitude, notes = @Notes, description = @Description, updated_at = NOW()
+                latitude = @Latitude, longitude = @Longitude, notes = @Notes, description = @Description, updated = NOW()
             WHERE id = @Id";
 
     private const string _deleteQuery = @"

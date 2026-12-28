@@ -22,8 +22,8 @@ public class SubsectionDaoTests
                 area_sqft AS {nameof(Subsection.AreaSqFt)},
                 notes AS {nameof(Subsection.Notes)},
                 description AS {nameof(Subsection.Description)},
-                created_at AS {nameof(Subsection.Created)},
-                updated_at AS {nameof(Subsection.Updated)}
+                created AS {nameof(Subsection.Created)},
+                updated AS {nameof(Subsection.Updated)}
             FROM subsection";
 
     private const string _selectByIdQuery = $@"{_selectQuery}
@@ -38,14 +38,25 @@ public class SubsectionDaoTests
     private const string _countQuery = @"
             SELECT COUNT(*) AS Count FROM subsection WHERE garden_plot_id_preferred = @GardenPlotId";
 
-    private const string _insertQuery = @"
+    private const string _insertQuery = $@"
             INSERT INTO subsection (garden_plot_id_preferred, subsection_type_id, name, geometry, area_sqft, notes, description) 
-            VALUES (@GardenPlotIdPreferred, @SectionTypeId, @Name, @Geometry, @AreaSqFt, @Notes, @Description) RETURNING *";
+            VALUES (@GardenPlotIdPreferred, @SectionTypeId, @Name, @Geometry, @AreaSqFt, @Notes, @Description)
+            RETURNING
+                id AS {nameof(Subsection.Id)},
+                garden_plot_id_preferred AS {nameof(Subsection.GardenPlotIdPreferred)},
+                subsection_type_id AS {nameof(Subsection.SubsectionTypeId)},
+                name AS {nameof(Subsection.Name)},
+                geometry AS {nameof(Subsection.Geometry)},
+                area_sqft AS {nameof(Subsection.AreaSqFt)},
+                notes AS {nameof(Subsection.Notes)},
+                description AS {nameof(Subsection.Description)},
+                created AS {nameof(Subsection.Created)},
+                updated AS {nameof(Subsection.Updated)}";
 
     private const string _updateQuery = @"
             UPDATE subsection 
             SET garden_plot_id_preferred = @GardenPlotIdPreferred, subsection_type_id = @SectionTypeId,
-                name = @Name, geometry = @Geometry, area_sqft = @AreaSqFt, notes = @Notes, description = @Description, updated_at = NOW()
+                name = @Name, geometry = @Geometry, area_sqft = @AreaSqFt, notes = @Notes, description = @Description, updated = NOW()
             WHERE id = @Id";
 
     private const string _deleteQuery = @"

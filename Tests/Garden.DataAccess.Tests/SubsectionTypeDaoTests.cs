@@ -17,20 +17,26 @@ public class SubsectionTypeDaoTests
                 id AS {nameof(SubsectionType.Id)},
                 name AS {nameof(SubsectionType.Name)},
                 description AS {nameof(SubsectionType.Description)},
-                created_at AS {nameof(SubsectionType.Created)},
-                updated_at AS {nameof(SubsectionType.Updated)}
+                created AS {nameof(SubsectionType.Created)},
+                updated AS {nameof(SubsectionType.Updated)}
             FROM subsection_type";
 
     private const string _selectByIdQuery = $@"{_selectQuery}
             WHERE id = @Id";
 
-    private const string _insertQuery = @"
+    private const string _insertQuery = $@"
             INSERT INTO subsection_type (name, description) 
-            VALUES (@Name, @Description) RETURNING *";
+            VALUES (@Name, @Description)
+            RETURNING
+                id AS {nameof(SubsectionType.Id)},
+                name AS {nameof(SubsectionType.Name)},
+                description AS {nameof(SubsectionType.Description)},
+                created AS {nameof(SubsectionType.Created)},
+                updated AS {nameof(SubsectionType.Updated)}";
 
     private const string _updateQuery = @"
             UPDATE subsection_type 
-            SET name = @Name, description = @Description, updated_at = NOW()
+            SET name = @Name, description = @Description, updated = NOW()
             WHERE id = @Id";
 
     private const string _deleteQuery = @"

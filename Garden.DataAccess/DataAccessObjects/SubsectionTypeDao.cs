@@ -32,8 +32,8 @@ public class SubsectionTypeDao : ISubsectionTypeDao
                 id AS {nameof(SubsectionType.Id)},
                 name AS {nameof(SubsectionType.Name)},
                 description AS {nameof(SubsectionType.Description)},
-                created_at AS {nameof(SubsectionType.Created)},
-                updated_at AS {nameof(SubsectionType.Updated)}
+                created AS {nameof(SubsectionType.Created)},
+                updated AS {nameof(SubsectionType.Updated)}
             FROM subsection_type";
 
         var subsectionTypes = await _dapperWrapper.QueryAsync<SubsectionType>(dbTransaction.Connection!, sqlQuery);
@@ -53,8 +53,8 @@ public class SubsectionTypeDao : ISubsectionTypeDao
                 id AS {nameof(SubsectionType.Id)},
                 name AS {nameof(SubsectionType.Name)},
                 description AS {nameof(SubsectionType.Description)},
-                created_at AS {nameof(SubsectionType.Created)},
-                updated_at AS {nameof(SubsectionType.Updated)}
+                created AS {nameof(SubsectionType.Created)},
+                updated AS {nameof(SubsectionType.Updated)}
             FROM subsection_type
             WHERE id = @Id";
 
@@ -72,7 +72,13 @@ public class SubsectionTypeDao : ISubsectionTypeDao
     {
         var sqlQuery = $@"
             INSERT INTO subsection_type (name, description) 
-            VALUES (@Name, @Description) RETURNING *";
+            VALUES (@Name, @Description)
+            RETURNING
+                id AS {nameof(SubsectionType.Id)},
+                name AS {nameof(SubsectionType.Name)},
+                description AS {nameof(SubsectionType.Description)},
+                created AS {nameof(SubsectionType.Created)},
+                updated AS {nameof(SubsectionType.Updated)}";
 
         subsectionType = await _dapperWrapper.QueryFirstOrDefaultAsync<SubsectionType>(dbTransaction.Connection!, sqlQuery, new { Name = subsectionType.Name, Description = subsectionType.Description });
         return subsectionType;
@@ -88,7 +94,7 @@ public class SubsectionTypeDao : ISubsectionTypeDao
     {
         var sqlQuery = $@"
             UPDATE subsection_type 
-            SET name = @Name, description = @Description, updated_at = NOW()
+            SET name = @Name, description = @Description, updated = NOW()
             WHERE id = @Id";
 
         var result = await _dapperWrapper.ExecuteAwaitAsync(dbTransaction.Connection!, sqlQuery, new { Id = subsectionType.Id, Name = subsectionType.Name, Description = subsectionType.Description });

@@ -37,8 +37,8 @@ public class SubsectionDao : ISubsectionDao
                 area_sqft AS {nameof(Subsection.AreaSqFt)},
                 notes AS {nameof(Subsection.Notes)},
                 description AS {nameof(Subsection.Description)},
-                created_at AS {nameof(Subsection.Created)},
-                updated_at AS {nameof(Subsection.Updated)}
+                created AS {nameof(Subsection.Created)},
+                updated AS {nameof(Subsection.Updated)}
             FROM subsection";
 
         var subsections = await _dapperWrapper.QueryAsync<Subsection>(dbTransaction.Connection!, sqlQuery);
@@ -63,8 +63,8 @@ public class SubsectionDao : ISubsectionDao
                 area_sqft AS {nameof(Subsection.AreaSqFt)},
                 notes AS {nameof(Subsection.Notes)},
                 description AS {nameof(Subsection.Description)},
-                created_at AS {nameof(Subsection.Created)},
-                updated_at AS {nameof(Subsection.Updated)}
+                created AS {nameof(Subsection.Created)},
+                updated AS {nameof(Subsection.Updated)}
             FROM subsection
             WHERE id = @Id";
 
@@ -91,8 +91,8 @@ public class SubsectionDao : ISubsectionDao
                 area_sqft AS {nameof(Subsection.AreaSqFt)},
                 notes AS {nameof(Subsection.Notes)},
                 description AS {nameof(Subsection.Description)},
-                created_at AS {nameof(Subsection.Created)},
-                updated_at AS {nameof(Subsection.Updated)}
+                created AS {nameof(Subsection.Created)},
+                updated AS {nameof(Subsection.Updated)}
             FROM subsection
             WHERE garden_plot_id_preferred = @GardenPlotId AND subsection_type_id = @SectionTypeId";
 
@@ -118,8 +118,8 @@ public class SubsectionDao : ISubsectionDao
                 area_sqft AS {nameof(Subsection.AreaSqFt)},
                 notes AS {nameof(Subsection.Notes)},
                 description AS {nameof(Subsection.Description)},
-                created_at AS {nameof(Subsection.Created)},
-                updated_at AS {nameof(Subsection.Updated)}
+                created AS {nameof(Subsection.Created)},
+                updated AS {nameof(Subsection.Updated)}
             FROM subsection
             WHERE geometry = @Geometry";
 
@@ -152,7 +152,18 @@ public class SubsectionDao : ISubsectionDao
     {
         var sqlQuery = $@"
             INSERT INTO subsection (garden_plot_id_preferred, subsection_type_id, name, geometry, area_sqft, notes, description) 
-            VALUES (@GardenPlotIdPreferred, @SectionTypeId, @Name, @Geometry, @AreaSqFt, @Notes, @Description) RETURNING *";
+            VALUES (@GardenPlotIdPreferred, @SectionTypeId, @Name, @Geometry, @AreaSqFt, @Notes, @Description)
+            RETURNING
+                id AS {nameof(Subsection.Id)},
+                garden_plot_id_preferred AS {nameof(Subsection.GardenPlotIdPreferred)},
+                subsection_type_id AS {nameof(Subsection.SubsectionTypeId)},
+                name AS {nameof(Subsection.Name)},
+                geometry AS {nameof(Subsection.Geometry)},
+                area_sqft AS {nameof(Subsection.AreaSqFt)},
+                notes AS {nameof(Subsection.Notes)},
+                description AS {nameof(Subsection.Description)},
+                created AS {nameof(Subsection.Created)},
+                updated AS {nameof(Subsection.Updated)}";
 
         var result = await _dapperWrapper.QueryFirstOrDefaultAsync<Subsection>(dbTransaction.Connection!, sqlQuery, new { GardenPlotIdPreferred = subsection.GardenPlotIdPreferred, SectionTypeId = subsection.SubsectionTypeId, Name = subsection.Name, Geometry = subsection.Geometry, AreaSqFt = subsection.AreaSqFt, Notes = subsection.Notes, Description = subsection.Description });
         return result;
@@ -169,7 +180,7 @@ public class SubsectionDao : ISubsectionDao
         var sqlQuery = $@"
             UPDATE subsection 
             SET garden_plot_id_preferred = @GardenPlotIdPreferred, subsection_type_id = @SectionTypeId,
-                name = @Name, geometry = @Geometry, area_sqft = @AreaSqFt, notes = @Notes, description = @Description, updated_at = NOW()
+                name = @Name, geometry = @Geometry, area_sqft = @AreaSqFt, notes = @Notes, description = @Description, updated = NOW()
             WHERE id = @Id";
 
         var result = await _dapperWrapper.ExecuteAwaitAsync(dbTransaction.Connection!, sqlQuery, new { Id = subsection.Id, GardenPlotIdPreferred = subsection.GardenPlotIdPreferred, SectionTypeId = subsection.SubsectionTypeId, Name = subsection.Name, Geometry = subsection.Geometry, AreaSqFt = subsection.AreaSqFt, Notes = subsection.Notes, Description = subsection.Description });
