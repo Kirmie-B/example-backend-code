@@ -1,8 +1,6 @@
-using Dapper;
 using Garden.DataAccess.DataAccessObjects;
 using Garden.Models;
 using Moq;
-using Moq.Dapper;
 using System.Data;
 
 namespace Garden.DataAccess.Tests;
@@ -14,7 +12,47 @@ namespace Garden.DataAccess.Tests;
 [FixtureLifeCycle(LifeCycle.InstancePerTestCase)]
 public class SubsectionDaoTests
 {
-    private SubsectionDao _subsectionDao;
+    private const string _selectQuery = $@"
+            SELECT 
+                id AS {nameof(Subsection.Id)},
+                garden_plot_id_preferred AS {nameof(Subsection.GardenPlotIdPreferred)},
+                subsection_type_id AS {nameof(Subsection.SubsectionTypeId)},
+                name AS {nameof(Subsection.Name)},
+                geometry AS {nameof(Subsection.Geometry)},
+                area_sqft AS {nameof(Subsection.AreaSqFt)},
+                notes AS {nameof(Subsection.Notes)},
+                description AS {nameof(Subsection.Description)},
+                created_at AS {nameof(Subsection.Created)},
+                updated_at AS {nameof(Subsection.Updated)}
+            FROM subsection";
+
+    private const string _selectByIdQuery = $@"{_selectQuery}
+            WHERE id = @Id";
+
+    private const string _selectByGardenPlotAndTypeQuery = $@"{_selectQuery}
+            WHERE garden_plot_id_preferred = @GardenPlotId AND subsection_type_id = @SectionTypeId";
+
+    private const string _selectByGeometryQuery = $@"{_selectQuery}
+            WHERE geometry = @Geometry";
+
+    private const string _countQuery = @"
+            SELECT COUNT(*) AS Count FROM subsection WHERE garden_plot_id_preferred = @GardenPlotId";
+
+    private const string _insertQuery = @"
+            INSERT INTO subsection (garden_plot_id_preferred, subsection_type_id, name, geometry, area_sqft, notes, description) 
+            VALUES (@GardenPlotIdPreferred, @SectionTypeId, @Name, @Geometry, @AreaSqFt, @Notes, @Description) RETURNING *";
+
+    private const string _updateQuery = @"
+            UPDATE subsection 
+            SET garden_plot_id_preferred = @GardenPlotIdPreferred, subsection_type_id = @SectionTypeId,
+                name = @Name, geometry = @Geometry, area_sqft = @AreaSqFt, notes = @Notes, description = @Description, updated_at = NOW()
+            WHERE id = @Id";
+
+    private const string _deleteQuery = @"
+            DELETE FROM subsection 
+            WHERE id = @Id";
+
+    private readonly SubsectionDao _subsectionDao;
 
     private readonly Mock<IDapperWrapper> _dapperWrapperMock;
     private readonly Mock<IDbTransaction> _dbTransactionMock;
@@ -42,95 +80,112 @@ public class SubsectionDaoTests
     {
         _dapperWrapperMock.VerifyAll();
         _dbTransactionMock.VerifyAll();
-        _dbConnectionMock.VerifyAll();        
+        _dbConnectionMock.VerifyAll();
     }
 
     #region GetAllAsync Tests
 
     /// <summary>
-    /// Tests that <see cref="SubsectionDao.GetAllAsync"/> returns all subsections successfully when multiple values are returned.
+    /// Tests that <see cref="SubsectionDao.GetAllAsync"/> returns all subsections when multiple values are returned.
     /// </summary>
     [Test]
     public async Task GetAllAsync_ReturnsAllSubsections_SuccessTest()
     {
         #region Setup
 
-        var id1 = Guid.Parse("00000000-0000-0000-0000-000000000001");
-        var gardenPlotIdPreferred1 = Guid.NewGuid();
+        var id1 = Guid.NewGuid();
+        var gardenPlotId1 = Guid.NewGuid();
         var subsectionTypeId1 = 1;
         var name1 = "North Subsection";
         var geometry1 = "POLYGON((0 0, 10 0, 10 10, 0 10, 0 0))";
         var areaSqFt1 = 1000m;
         var notes1 = "Test notes";
         var description1 = "Test description";
-        var createdAt1 = DateTime.UtcNow.AddDays(-10);
-        var updatedAt1 = DateTime.UtcNow;
+        var created1 = DateTime.UtcNow.AddDays(-10);
+        var updated1 = DateTime.UtcNow.AddDays(-9);
 
-        var subsection1 = new Subsection
-        {
-            Id = id1,
-            GardenPlotIdPreferred = gardenPlotIdPreferred1,
-            SubsectionTypeId = subsectionTypeId1,
-            Name = name1,
-            Geometry = geometry1,
-            AreaSqFt = areaSqFt1,
-            Notes = notes1,
-            Description = description1,
-            Created = createdAt1,
-            Updated = updatedAt1,
-        };
-
-        var id2 = Guid.Parse("00000000-0000-0000-0000-000000000002");
-        var gardenPlotIdPreferred2 = Guid.NewGuid();
+        var id2 = Guid.NewGuid();
+        var gardenPlotId2 = Guid.NewGuid();
         var subsectionTypeId2 = 2;
         var name2 = "South Subsection";
         var geometry2 = "POLYGON((0 0, 10 0, 10 -10, 0 -10, 0 0))";
         var areaSqFt2 = 1500m;
         var notes2 = "Test notes 2";
         var description2 = "Test description 2";
-        var createdAt2 = DateTime.UtcNow.AddDays(-5);
-        var updatedAt2 = DateTime.UtcNow;
+        var created2 = DateTime.UtcNow.AddDays(-5);
+        var updated2 = DateTime.UtcNow.AddDays(-4);
 
-        var subsection2 = new Subsection
+        var subsections = new List<Subsection>
         {
-            Id = id2,
-            GardenPlotIdPreferred = gardenPlotIdPreferred2,
-            SubsectionTypeId = subsectionTypeId2,
-            Name = name2,
-            Geometry = geometry2,
-            AreaSqFt = areaSqFt2,
-            Notes = notes2,
-            Description = description2,
-            Created = createdAt2,
-            Updated = updatedAt2,
+            new Subsection
+            {
+                Id = id1,
+                GardenPlotIdPreferred = gardenPlotId1,
+                SubsectionTypeId = subsectionTypeId1,
+                Name = name1,
+                Geometry = geometry1,
+                AreaSqFt = areaSqFt1,
+                Notes = notes1,
+                Description = description1,
+                Created = created1,
+                Updated = updated1,
+            },
+            new Subsection
+            {
+                Id = id2,
+                GardenPlotIdPreferred = gardenPlotId2,
+                SubsectionTypeId = subsectionTypeId2,
+                Name = name2,
+                Geometry = geometry2,
+                AreaSqFt = areaSqFt2,
+                Notes = notes2,
+                Description = description2,
+                Created = created2,
+                Updated = updated2,
+            },
         };
 
-        var subsections = new List<Subsection> { subsection1, subsection2 };
-
-        var sqlQuery = $@"
-            SELECT 
-                id AS {nameof(Subsection.Id)},
-                garden_plot_id_preferred AS {nameof(Subsection.GardenPlotIdPreferred)},
-                subsection_type_id AS {nameof(Subsection.SubsectionTypeId)},
-                name AS {nameof(Subsection.Name)},
-                geometry AS {nameof(Subsection.Geometry)},
-                area_sqft AS {nameof(Subsection.AreaSqFt)},
-                notes AS {nameof(Subsection.Notes)},
-                description AS {nameof(Subsection.Description)},
-                created_at AS {nameof(Subsection.Created)},
-                updated_at AS {nameof(Subsection.Updated)}
-            FROM subsection";
-
-        _dapperWrapperMock.Setup(mock => mock.QueryAsync<Subsection>(_dbConnectionMock.Object, sqlQuery)).ReturnsAsync(subsections)
+        _dapperWrapperMock.Setup(mock => mock.QueryAsync<Subsection>(_dbConnectionMock.Object, _selectQuery))
+            .ReturnsAsync(subsections)
             .Verifiable(Times.Once);
 
         #endregion Setup
 
         var result = await _subsectionDao.GetAllAsync(_dbTransactionMock.Object);
 
-        Assert.That(result, Is.Not.Null);
         Assert.That(result.Count, Is.EqualTo(2));
 
+        var subsection1Result = result.SingleOrDefault(subsection => subsection.Id == id1);
+        Assert.That(subsection1Result, Is.Not.Null);
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(subsection1Result.GardenPlotIdPreferred, Is.EqualTo(gardenPlotId1));
+            Assert.That(subsection1Result.SubsectionTypeId, Is.EqualTo(subsectionTypeId1));
+            Assert.That(subsection1Result.Name, Is.EqualTo(name1));
+            Assert.That(subsection1Result.Geometry, Is.EqualTo(geometry1));
+            Assert.That(subsection1Result.AreaSqFt, Is.EqualTo(areaSqFt1));
+            Assert.That(subsection1Result.Notes, Is.EqualTo(notes1));
+            Assert.That(subsection1Result.Description, Is.EqualTo(description1));
+            Assert.That(subsection1Result.Created, Is.EqualTo(created1));
+            Assert.That(subsection1Result.Updated, Is.EqualTo(updated1));
+        });
+
+        var subsection2Result = result.SingleOrDefault(subsection => subsection.Id == id2);
+        Assert.That(subsection2Result, Is.Not.Null);
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(subsection2Result.GardenPlotIdPreferred, Is.EqualTo(gardenPlotId2));
+            Assert.That(subsection2Result.SubsectionTypeId, Is.EqualTo(subsectionTypeId2));
+            Assert.That(subsection2Result.Name, Is.EqualTo(name2));
+            Assert.That(subsection2Result.Geometry, Is.EqualTo(geometry2));
+            Assert.That(subsection2Result.AreaSqFt, Is.EqualTo(areaSqFt2));
+            Assert.That(subsection2Result.Notes, Is.EqualTo(notes2));
+            Assert.That(subsection2Result.Description, Is.EqualTo(description2));
+            Assert.That(subsection2Result.Created, Is.EqualTo(created2));
+            Assert.That(subsection2Result.Updated, Is.EqualTo(updated2));
+        });
     }
 
     /// <summary>
@@ -141,21 +196,7 @@ public class SubsectionDaoTests
     {
         #region Setup
 
-        var sqlQuery = $@"
-            SELECT 
-                id AS {nameof(Subsection.Id)},
-                garden_plot_id_preferred AS {nameof(Subsection.GardenPlotIdPreferred)},
-                subsection_type_id AS {nameof(Subsection.SubsectionTypeId)},
-                name AS {nameof(Subsection.Name)},
-                geometry AS {nameof(Subsection.Geometry)},
-                area_sqft AS {nameof(Subsection.AreaSqFt)},
-                notes AS {nameof(Subsection.Notes)},
-                description AS {nameof(Subsection.Description)},
-                created_at AS {nameof(Subsection.Created)},
-                updated_at AS {nameof(Subsection.Updated)}
-            FROM subsection";
-
-        _dapperWrapperMock.Setup(mock => mock.QueryAsync<Subsection>(_dbConnectionMock.Object, sqlQuery))
+        _dapperWrapperMock.Setup(mock => mock.QueryAsync<Subsection>(_dbConnectionMock.Object, _selectQuery))
             .ReturnsAsync(new List<Subsection>())
             .Verifiable(Times.Once);
 
@@ -163,9 +204,7 @@ public class SubsectionDaoTests
 
         var result = await _subsectionDao.GetAllAsync(_dbTransactionMock.Object);
 
-        Assert.That(result, Is.Not.Null);
-        Assert.That(result.Count, Is.EqualTo(0));
-
+        Assert.That(result, Is.Empty);
     }
 
     #endregion GetAllAsync Tests
@@ -173,101 +212,84 @@ public class SubsectionDaoTests
     #region GetByIdAsync Tests
 
     /// <summary>
-    /// Tests that <see cref="SubsectionDao.GetByIdAsync"/> returns a subsection successfully when found.
+    /// Tests that <see cref="SubsectionDao.GetByIdAsync"/> returns the subsection when found.
     /// </summary>
     [Test]
     public async Task GetByIdAsync_ReturnsSubsection_SuccessTest()
     {
         #region Setup
 
-        var id = Guid.Parse("00000000-0000-0000-0000-000000000001");
-        var gardenPlotIdPreferred = Guid.NewGuid();
+        var id = Guid.NewGuid();
+        var gardenPlotId = Guid.NewGuid();
         var subsectionTypeId = 1;
         var name = "Test Subsection";
         var geometry = "POLYGON((0 0, 10 0, 10 10, 0 10, 0 0))";
         var areaSqFt = 1000m;
         var notes = "Test notes";
         var description = "Test description";
-        var createdAt = DateTime.UtcNow.AddDays(-10);
-        var updatedAt = DateTime.UtcNow;
+        var created = DateTime.UtcNow.AddDays(-10);
+        var updated = DateTime.UtcNow;
 
         var subsection = new Subsection
         {
             Id = id,
-            GardenPlotIdPreferred = gardenPlotIdPreferred,
+            GardenPlotIdPreferred = gardenPlotId,
             SubsectionTypeId = subsectionTypeId,
             Name = name,
             Geometry = geometry,
             AreaSqFt = areaSqFt,
             Notes = notes,
             Description = description,
-            Created = createdAt,
-            Updated = updatedAt,
+            Created = created,
+            Updated = updated,
         };
 
-        var sqlQuery = $@"
-            SELECT 
-                id AS {nameof(Subsection.Id)},
-                garden_plot_id_preferred AS {nameof(Subsection.GardenPlotIdPreferred)},
-                subsection_type_id AS {nameof(Subsection.SubsectionTypeId)},
-                name AS {nameof(Subsection.Name)},
-                geometry AS {nameof(Subsection.Geometry)},
-                area_sqft AS {nameof(Subsection.AreaSqFt)},
-                notes AS {nameof(Subsection.Notes)},
-                description AS {nameof(Subsection.Description)},
-                created_at AS {nameof(Subsection.Created)},
-                updated_at AS {nameof(Subsection.Updated)}
-            FROM subsection
-            WHERE id = @Id";
-
-        _dapperWrapperMock.Setup(mock => mock.QueryFirstOrDefaultAsync<Subsection>(_dbConnectionMock.Object, sqlQuery, It.Is<object>(parameters => parameters != null)))
-            .ReturnsAsync(subsection);
+        _dapperWrapperMock.Setup(mock => mock.QueryFirstOrDefaultAsync<Subsection>(_dbConnectionMock.Object, _selectByIdQuery,
+                DapperParameters.Matching(new { Id = id })))
+            .ReturnsAsync(subsection)
+            .Verifiable(Times.Once);
 
         #endregion Setup
 
         var result = await _subsectionDao.GetByIdAsync(id, _dbTransactionMock.Object);
 
         Assert.That(result, Is.Not.Null);
-        Assert.That(result!.Id, Is.EqualTo(id));
-        Assert.That(result.Name, Is.EqualTo(name));
-        Assert.That(result.AreaSqFt, Is.EqualTo(areaSqFt));
 
+        Assert.Multiple(() =>
+        {
+            Assert.That(result.Id, Is.EqualTo(id));
+            Assert.That(result.GardenPlotIdPreferred, Is.EqualTo(gardenPlotId));
+            Assert.That(result.SubsectionTypeId, Is.EqualTo(subsectionTypeId));
+            Assert.That(result.Name, Is.EqualTo(name));
+            Assert.That(result.Geometry, Is.EqualTo(geometry));
+            Assert.That(result.AreaSqFt, Is.EqualTo(areaSqFt));
+            Assert.That(result.Notes, Is.EqualTo(notes));
+            Assert.That(result.Description, Is.EqualTo(description));
+            Assert.That(result.Created, Is.EqualTo(created));
+            Assert.That(result.Updated, Is.EqualTo(updated));
+        });
     }
 
     /// <summary>
-    /// Tests that <see cref="SubsectionDao.GetByIdAsync"/> returns null when subsection is not found.
+    /// Tests that <see cref="SubsectionDao.GetByIdAsync"/> returns null when the subsection is not found.
     /// </summary>
     [Test]
     public async Task GetByIdAsync_ReturnsNullWhenNotExists_SuccessTest()
     {
         #region Setup
 
-        var id = Guid.NewGuid(); // Non-existent ID
+        var id = Guid.NewGuid();
 
-        var sqlQuery = $@"
-            SELECT 
-                id AS {nameof(Subsection.Id)},
-                garden_plot_id_preferred AS {nameof(Subsection.GardenPlotIdPreferred)},
-                subsection_type_id AS {nameof(Subsection.SubsectionTypeId)},
-                name AS {nameof(Subsection.Name)},
-                geometry AS {nameof(Subsection.Geometry)},
-                area_sqft AS {nameof(Subsection.AreaSqFt)},
-                notes AS {nameof(Subsection.Notes)},
-                description AS {nameof(Subsection.Description)},
-                created_at AS {nameof(Subsection.Created)},
-                updated_at AS {nameof(Subsection.Updated)}
-            FROM subsection
-            WHERE id = @Id";
-
-        _dapperWrapperMock.Setup(mock => mock.QueryFirstOrDefaultAsync<Subsection>(_dbConnectionMock.Object, sqlQuery, It.Is<object>(parameters => parameters != null)))
-            .ReturnsAsync((Subsection?)null);
+        _dapperWrapperMock.Setup(mock => mock.QueryFirstOrDefaultAsync<Subsection>(_dbConnectionMock.Object, _selectByIdQuery,
+                DapperParameters.Matching(new { Id = id })))
+            .ReturnsAsync((Subsection?)null)
+            .Verifiable(Times.Once);
 
         #endregion Setup
 
         var result = await _subsectionDao.GetByIdAsync(id, _dbTransactionMock.Object);
 
         Assert.That(result, Is.Null);
-
     }
 
     #endregion GetByIdAsync Tests
@@ -275,97 +297,85 @@ public class SubsectionDaoTests
     #region GetByIdGardenPlotTypeAsync Tests
 
     /// <summary>
-    /// Tests that <see cref="SubsectionDao.GetByIdGardenPlotTypeAsync"/> returns a subsection when found by garden plot and type ID.
+    /// Tests that <see cref="SubsectionDao.GetByIdGardenPlotTypeAsync"/> returns the subsection found for the garden plot and type.
     /// </summary>
     [Test]
     public async Task GetByIdGardenPlotTypeAsync_ReturnsSubsection_SuccessTest()
     {
         #region Setup
 
+        var id = Guid.NewGuid();
         var gardenPlotId = Guid.NewGuid();
-        var subsectionTypeId = 1;
-        var subsectionId = Guid.Parse("00000000-0000-0000-0000-000000000005");
+        var subsectionTypeId = 3;
         var name = "Test Subsection by Type";
         var geometry = "POLYGON((0 0, 10 0, 10 10, 0 10, 0 0))";
         var areaSqFt = 800m;
+        var notes = "Test notes";
+        var description = "Test description";
+        var created = DateTime.UtcNow.AddDays(-8);
+        var updated = DateTime.UtcNow;
 
         var subsection = new Subsection
         {
-            Id = subsectionId,
+            Id = id,
             GardenPlotIdPreferred = gardenPlotId,
             SubsectionTypeId = subsectionTypeId,
             Name = name,
             Geometry = geometry,
             AreaSqFt = areaSqFt,
-            Notes = "Test notes",
-            Description = "Test description",
-            Created = DateTime.UtcNow.AddDays(-8),
-            Updated = DateTime.UtcNow,
+            Notes = notes,
+            Description = description,
+            Created = created,
+            Updated = updated,
         };
 
-        var sqlQuery = $@"
-            SELECT 
-                id AS {nameof(Subsection.Id)},
-                garden_plot_id_preferred AS {nameof(Subsection.GardenPlotIdPreferred)},
-                subsection_type_id AS {nameof(Subsection.SubsectionTypeId)},
-                name AS {nameof(Subsection.Name)},
-                geometry AS {nameof(Subsection.Geometry)},
-                area_sqft AS {nameof(Subsection.AreaSqFt)},
-                notes AS {nameof(Subsection.Notes)},
-                description AS {nameof(Subsection.Description)},
-                created_at AS {nameof(Subsection.Created)},
-                updated_at AS {nameof(Subsection.Updated)}
-            FROM subsection
-            WHERE garden_plot_id_preferred = @GardenPlotId AND subsection_type_id = @SectionTypeId";
-
-        _dapperWrapperMock.Setup(mock => mock.QueryFirstOrDefaultAsync<Subsection>(_dbConnectionMock.Object, sqlQuery, It.Is<object>(parameters => parameters != null)))
-            .ReturnsAsync(subsection);
+        _dapperWrapperMock.Setup(mock => mock.QueryFirstOrDefaultAsync<Subsection>(_dbConnectionMock.Object, _selectByGardenPlotAndTypeQuery,
+                DapperParameters.Matching(new { GardenPlotId = gardenPlotId, SectionTypeId = subsectionTypeId })))
+            .ReturnsAsync(subsection)
+            .Verifiable(Times.Once);
 
         #endregion Setup
 
         var result = await _subsectionDao.GetByIdGardenPlotTypeAsync(gardenPlotId, subsectionTypeId, _dbTransactionMock.Object);
 
         Assert.That(result, Is.Not.Null);
-        Assert.That(result!.Id, Is.EqualTo(subsectionId));
-        Assert.That(result.GardenPlotIdPreferred, Is.EqualTo(gardenPlotId));
-        Assert.That(result.SubsectionTypeId, Is.EqualTo(subsectionTypeId));
 
+        Assert.Multiple(() =>
+        {
+            Assert.That(result.Id, Is.EqualTo(id));
+            Assert.That(result.GardenPlotIdPreferred, Is.EqualTo(gardenPlotId));
+            Assert.That(result.SubsectionTypeId, Is.EqualTo(subsectionTypeId));
+            Assert.That(result.Name, Is.EqualTo(name));
+            Assert.That(result.Geometry, Is.EqualTo(geometry));
+            Assert.That(result.AreaSqFt, Is.EqualTo(areaSqFt));
+            Assert.That(result.Notes, Is.EqualTo(notes));
+            Assert.That(result.Description, Is.EqualTo(description));
+            Assert.That(result.Created, Is.EqualTo(created));
+            Assert.That(result.Updated, Is.EqualTo(updated));
+        });
     }
 
     /// <summary>
-    /// Tests that <see cref="SubsectionDao.GetByIdGardenPlotTypeAsync"/> returns null when no subsection found by type.
+    /// Tests that <see cref="SubsectionDao.GetByIdGardenPlotTypeAsync"/> returns null when no subsection is found.
     /// </summary>
     [Test]
     public async Task GetByIdGardenPlotTypeAsync_ReturnsNullWhenNotExists_SuccessTest()
     {
         #region Setup
 
-        var gardenPlotId = Guid.NewGuid(); // Non-existent combination
+        var gardenPlotId = Guid.NewGuid();
+        var subsectionTypeId = 3;
 
-        var sqlQuery = $@"
-            SELECT 
-                id AS {nameof(Subsection.Id)},
-                garden_plot_id_preferred AS {nameof(Subsection.GardenPlotIdPreferred)},
-                subsection_type_id AS {nameof(Subsection.SubsectionTypeId)},
-                name AS {nameof(Subsection.Name)},
-                geometry AS {nameof(Subsection.Geometry)},
-                area_sqft AS {nameof(Subsection.AreaSqFt)},
-                notes AS {nameof(Subsection.Notes)},
-                description AS {nameof(Subsection.Description)},
-                created_at AS {nameof(Subsection.Created)},
-                updated_at AS {nameof(Subsection.Updated)}
-            FROM subsection
-            WHERE garden_plot_id_preferred = @GardenPlotId AND subsection_type_id = @SectionTypeId";
-
-        _dapperWrapperMock.Setup(mock => mock.QueryFirstOrDefaultAsync<Subsection>(_dbConnectionMock.Object, sqlQuery, It.Is<object>(parameters => parameters != null)))
-            .ReturnsAsync((Subsection?)null);
+        _dapperWrapperMock.Setup(mock => mock.QueryFirstOrDefaultAsync<Subsection>(_dbConnectionMock.Object, _selectByGardenPlotAndTypeQuery,
+                DapperParameters.Matching(new { GardenPlotId = gardenPlotId, SectionTypeId = subsectionTypeId })))
+            .ReturnsAsync((Subsection?)null)
+            .Verifiable(Times.Once);
 
         #endregion Setup
 
-        var result = await _subsectionDao.GetByIdGardenPlotTypeAsync(gardenPlotId, 1, _dbTransactionMock.Object);
+        var result = await _subsectionDao.GetByIdGardenPlotTypeAsync(gardenPlotId, subsectionTypeId, _dbTransactionMock.Object);
 
         Assert.That(result, Is.Null);
-
     }
 
     #endregion GetByIdGardenPlotTypeAsync Tests
@@ -373,62 +383,66 @@ public class SubsectionDaoTests
     #region GetByGeometryAsync Tests
 
     /// <summary>
-    /// Tests that <see cref="SubsectionDao.GetByGeometryAsync"/> returns a subsection when geometry matches.
+    /// Tests that <see cref="SubsectionDao.GetByGeometryAsync"/> returns the subsection found for the geometry.
     /// </summary>
     [Test]
     public async Task GetByGeometryAsync_ReturnsSubsection_SuccessTest()
     {
         #region Setup
 
-        var geometry = "POLYGON((0 0, 10 0, 10 10, 0 10, 0 0))";
-        var subsectionId = Guid.Parse("00000000-0000-0000-0000-000000000010");
+        var id = Guid.NewGuid();
+        var gardenPlotId = Guid.NewGuid();
+        var subsectionTypeId = 2;
         var name = "Test Subsection by Geometry";
+        var geometry = "POLYGON((0 0, 10 0, 10 10, 0 10, 0 0))";
         var areaSqFt = 1000m;
+        var notes = "Test notes";
+        var description = "Test description";
+        var created = DateTime.UtcNow.AddDays(-5);
+        var updated = DateTime.UtcNow;
 
         var subsection = new Subsection
         {
-            Id = subsectionId,
-            GardenPlotIdPreferred = Guid.NewGuid(),
-            SubsectionTypeId = 2,
+            Id = id,
+            GardenPlotIdPreferred = gardenPlotId,
+            SubsectionTypeId = subsectionTypeId,
             Name = name,
             Geometry = geometry,
             AreaSqFt = areaSqFt,
-            Notes = "Test notes",
-            Description = "Test description",
-            Created = DateTime.UtcNow.AddDays(-5),
-            Updated = DateTime.UtcNow,
+            Notes = notes,
+            Description = description,
+            Created = created,
+            Updated = updated,
         };
 
-        var sqlQuery = $@"
-            SELECT 
-                id AS {nameof(Subsection.Id)},
-                garden_plot_id_preferred AS {nameof(Subsection.GardenPlotIdPreferred)},
-                subsection_type_id AS {nameof(Subsection.SubsectionTypeId)},
-                name AS {nameof(Subsection.Name)},
-                geometry AS {nameof(Subsection.Geometry)},
-                area_sqft AS {nameof(Subsection.AreaSqFt)},
-                notes AS {nameof(Subsection.Notes)},
-                description AS {nameof(Subsection.Description)},
-                created_at AS {nameof(Subsection.Created)},
-                updated_at AS {nameof(Subsection.Updated)}
-            FROM subsection
-            WHERE geometry = @Geometry";
-
-        _dapperWrapperMock.Setup(mock => mock.QueryFirstOrDefaultAsync<Subsection>(_dbConnectionMock.Object, sqlQuery, It.Is<object>(parameters => parameters != null)))
-            .ReturnsAsync(subsection);
+        _dapperWrapperMock.Setup(mock => mock.QueryFirstOrDefaultAsync<Subsection>(_dbConnectionMock.Object, _selectByGeometryQuery,
+                DapperParameters.Matching(new { Geometry = geometry })))
+            .ReturnsAsync(subsection)
+            .Verifiable(Times.Once);
 
         #endregion Setup
 
         var result = await _subsectionDao.GetByGeometryAsync(geometry, _dbTransactionMock.Object);
 
         Assert.That(result, Is.Not.Null);
-        Assert.That(result!.Id, Is.EqualTo(subsectionId));
-        Assert.That(result.Name, Is.EqualTo(name));
 
+        Assert.Multiple(() =>
+        {
+            Assert.That(result.Id, Is.EqualTo(id));
+            Assert.That(result.GardenPlotIdPreferred, Is.EqualTo(gardenPlotId));
+            Assert.That(result.SubsectionTypeId, Is.EqualTo(subsectionTypeId));
+            Assert.That(result.Name, Is.EqualTo(name));
+            Assert.That(result.Geometry, Is.EqualTo(geometry));
+            Assert.That(result.AreaSqFt, Is.EqualTo(areaSqFt));
+            Assert.That(result.Notes, Is.EqualTo(notes));
+            Assert.That(result.Description, Is.EqualTo(description));
+            Assert.That(result.Created, Is.EqualTo(created));
+            Assert.That(result.Updated, Is.EqualTo(updated));
+        });
     }
 
     /// <summary>
-    /// Tests that <see cref="SubsectionDao.GetByGeometryAsync"/> returns null when geometry does not match.
+    /// Tests that <see cref="SubsectionDao.GetByGeometryAsync"/> returns null when no subsection has the geometry.
     /// </summary>
     [Test]
     public async Task GetByGeometryAsync_ReturnsNullWhenNotExists_SuccessTest()
@@ -436,35 +450,47 @@ public class SubsectionDaoTests
         #region Setup
 
         var geometry = "POLYGON((0 0, 10 0, 10 10, 0 10, 0 0))";
-        var subsectionId = Guid.Parse("00000000-0000-0000-0000-000000000099");
 
-        var sqlQuery = $@"
-            SELECT 
-                id AS {nameof(Subsection.Id)},
-                garden_plot_id_preferred AS {nameof(Subsection.GardenPlotIdPreferred)},
-                subsection_type_id AS {nameof(Subsection.SubsectionTypeId)},
-                name AS {nameof(Subsection.Name)},
-                geometry AS {nameof(Subsection.Geometry)},
-                area_sqft AS {nameof(Subsection.AreaSqFt)},
-                notes AS {nameof(Subsection.Notes)},
-                description AS {nameof(Subsection.Description)},
-                created_at AS {nameof(Subsection.Created)},
-                updated_at AS {nameof(Subsection.Updated)}
-            FROM subsection
-            WHERE geometry = @Geometry";
-
-        _dapperWrapperMock.Setup(mock => mock.QueryFirstOrDefaultAsync<Subsection>(_dbConnectionMock.Object, sqlQuery, It.Is<object>(parameters => parameters != null)))
-            .ReturnsAsync((Subsection?)null);
+        _dapperWrapperMock.Setup(mock => mock.QueryFirstOrDefaultAsync<Subsection>(_dbConnectionMock.Object, _selectByGeometryQuery,
+                DapperParameters.Matching(new { Geometry = geometry })))
+            .ReturnsAsync((Subsection?)null)
+            .Verifiable(Times.Once);
 
         #endregion Setup
 
         var result = await _subsectionDao.GetByGeometryAsync(geometry, _dbTransactionMock.Object);
 
         Assert.That(result, Is.Null);
-
     }
 
     #endregion GetByGeometryAsync Tests
+
+    #region CountByGardenPlotIdAsync Tests
+
+    /// <summary>
+    /// Tests that <see cref="SubsectionDao.CountByGardenPlotIdAsync"/> returns the number of subsections in the garden plot.
+    /// </summary>
+    [Test]
+    public async Task CountByGardenPlotIdAsync_ReturnsCount_SuccessTest()
+    {
+        #region Setup
+
+        var gardenPlotId = Guid.NewGuid();
+        var count = 7;
+
+        _dapperWrapperMock.Setup(mock => mock.QueryFirstOrDefaultAsync<int>(_dbConnectionMock.Object, _countQuery,
+                DapperParameters.Matching(new { GardenPlotId = gardenPlotId })))
+            .ReturnsAsync(count)
+            .Verifiable(Times.Once);
+
+        #endregion Setup
+
+        var result = await _subsectionDao.CountByGardenPlotIdAsync(gardenPlotId, _dbTransactionMock.Object);
+
+        Assert.That(result, Is.EqualTo(count));
+    }
+
+    #endregion CountByGardenPlotIdAsync Tests
 
     #region CreateAsync Tests
 
@@ -498,11 +524,7 @@ public class SubsectionDaoTests
             Description = description,
         };
 
-        var sqlQuery = @"
-            INSERT INTO subsection (garden_plot_id_preferred, subsection_type_id, name, geometry, area_sqft, notes, description) 
-            VALUES (@GardenPlotIdPreferred, @SectionTypeId, @Name, @Geometry, @AreaSqFt, @Notes, @Description) RETURNING *";
-
-        _dapperWrapperMock.Setup(mock => mock.QueryFirstOrDefaultAsync<Subsection>(_dbConnectionMock.Object, sqlQuery,
+        _dapperWrapperMock.Setup(mock => mock.QueryFirstOrDefaultAsync<Subsection>(_dbConnectionMock.Object, _insertQuery,
                 DapperParameters.Matching(new
                 {
                     GardenPlotIdPreferred = gardenPlotId,
@@ -525,4 +547,150 @@ public class SubsectionDaoTests
     }
 
     #endregion CreateAsync Tests
+
+    #region UpdateAsync Tests
+
+    /// <summary>
+    /// Tests that <see cref="SubsectionDao.UpdateAsync"/> saves all of the values and returns true when a subsection is updated.
+    /// </summary>
+    [Test]
+    public async Task UpdateAsync_ReturnsTrueOnSuccess_SuccessTest()
+    {
+        #region Setup
+
+        var id = Guid.NewGuid();
+        var gardenPlotId = Guid.NewGuid();
+        var subsectionTypeId = 5;
+        var name = "Updated Subsection";
+        var geometry = "POLYGON((0 0, 5 0, 5 5, 0 5, 0 0))";
+        var areaSqFt = 25m;
+        var notes = "Updated notes";
+        var description = "Updated description";
+
+        var subsection = new Subsection
+        {
+            Id = id,
+            GardenPlotIdPreferred = gardenPlotId,
+            SubsectionTypeId = subsectionTypeId,
+            Name = name,
+            Geometry = geometry,
+            AreaSqFt = areaSqFt,
+            Notes = notes,
+            Description = description,
+        };
+
+        _dapperWrapperMock.Setup(mock => mock.ExecuteAwaitAsync(_dbConnectionMock.Object, _updateQuery,
+                DapperParameters.Matching(new
+                {
+                    Id = id,
+                    GardenPlotIdPreferred = gardenPlotId,
+                    SectionTypeId = subsectionTypeId,
+                    Name = name,
+                    Geometry = geometry,
+                    AreaSqFt = areaSqFt,
+                    Notes = notes,
+                    Description = description
+                })))
+            .ReturnsAsync(1)
+            .Verifiable(Times.Once);
+
+        #endregion Setup
+
+        var result = await _subsectionDao.UpdateAsync(subsection, _dbTransactionMock.Object);
+
+        Assert.That(result, Is.True);
+    }
+
+    /// <summary>
+    /// Tests that <see cref="SubsectionDao.UpdateAsync"/> returns false when there is no subsection to update.
+    /// </summary>
+    [Test]
+    public async Task UpdateAsync_ReturnsFalseWhenNotExists_SuccessTest()
+    {
+        #region Setup
+
+        var id = Guid.NewGuid();
+        var gardenPlotId = Guid.NewGuid();
+        var subsectionTypeId = 5;
+        var name = "Missing Subsection";
+        var geometry = "POLYGON((0 0, 5 0, 5 5, 0 5, 0 0))";
+
+        var subsection = new Subsection
+        {
+            Id = id,
+            GardenPlotIdPreferred = gardenPlotId,
+            SubsectionTypeId = subsectionTypeId,
+            Name = name,
+            Geometry = geometry,
+        };
+
+        _dapperWrapperMock.Setup(mock => mock.ExecuteAwaitAsync(_dbConnectionMock.Object, _updateQuery,
+                DapperParameters.Matching(new
+                {
+                    Id = id,
+                    GardenPlotIdPreferred = gardenPlotId,
+                    SectionTypeId = subsectionTypeId,
+                    Name = name,
+                    Geometry = geometry,
+                    AreaSqFt = (decimal?)null,
+                    Notes = (string?)null,
+                    Description = (string?)null
+                })))
+            .ReturnsAsync(0)
+            .Verifiable(Times.Once);
+
+        #endregion Setup
+
+        var result = await _subsectionDao.UpdateAsync(subsection, _dbTransactionMock.Object);
+
+        Assert.That(result, Is.False);
+    }
+
+    #endregion UpdateAsync Tests
+
+    #region DeleteAsync Tests
+
+    /// <summary>
+    /// Tests that <see cref="SubsectionDao.DeleteAsync"/> returns true when the subsection is deleted.
+    /// </summary>
+    [Test]
+    public async Task DeleteAsync_ReturnsTrueOnSuccess_SuccessTest()
+    {
+        #region Setup
+
+        var id = Guid.NewGuid();
+
+        _dapperWrapperMock.Setup(mock => mock.ExecuteAwaitAsync(_dbConnectionMock.Object, _deleteQuery, DapperParameters.Matching(new { Id = id })))
+            .ReturnsAsync(1)
+            .Verifiable(Times.Once);
+
+        #endregion Setup
+
+        var result = await _subsectionDao.DeleteAsync(id, _dbTransactionMock.Object);
+
+        Assert.That(result, Is.True);
+    }
+
+    /// <summary>
+    /// Tests that <see cref="SubsectionDao.DeleteAsync"/> returns false when there is no subsection to delete.
+    /// </summary>
+    [Test]
+    public async Task DeleteAsync_ReturnsFalseWhenNotExists_SuccessTest()
+    {
+        #region Setup
+
+        var id = Guid.NewGuid();
+
+        _dapperWrapperMock.Setup(mock => mock.ExecuteAwaitAsync(_dbConnectionMock.Object, _deleteQuery, DapperParameters.Matching(new { Id = id })))
+            .ReturnsAsync(0)
+            .Verifiable(Times.Once);
+
+        #endregion Setup
+
+        var result = await _subsectionDao.DeleteAsync(id, _dbTransactionMock.Object);
+
+        Assert.That(result, Is.False);
+    }
+
+    #endregion DeleteAsync Tests
 }

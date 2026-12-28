@@ -33,7 +33,7 @@ The code was choosing the primary keys of new rows, and callers could supply one
 - Use new mocks for each test. They are currently shared by the whole class, so one failure makes the tests after it fail too. All DAO test classes now do this.
 - Add tests: update (found and not found), delete (found and not found).
 
-### 3. Fix and add: `SubsectionDaoTests`
+### 3. Fix and add: `SubsectionDaoTests` (done)
 
 - The same parameter, `Verifiable` and property fixes as piece 2. `GetAllAsync` currently only checks the number of results.
 - Add tests: count, update (found and not found), delete (found and not found).
