@@ -81,7 +81,7 @@ The DAO tests compare the exact SQL text, so they currently pass on SQL that sho
 - The same cases as piece 10.
 - 400 when the garden plot ID is not a GUID (create and update).
 
-### 12. Add: `SubsectionTypeControllerTests`
+### 12. Add: `SubsectionTypeControllerTests` (done)
 
 - The same cases as piece 10.
 
