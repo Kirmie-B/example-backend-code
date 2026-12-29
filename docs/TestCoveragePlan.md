@@ -85,7 +85,7 @@ The DAO tests compare the exact SQL text, so they currently pass on SQL that sho
 
 - The same cases as piece 10.
 
-### 13. Add: dependency injection tests
+### 13. Add: dependency injection tests (done)
 
 - `AddDataAccessObjects` and `AddServices` register every service, repository and DAO that is needed. A missing `IPlantTypeService` registration has already slipped through once.
 
