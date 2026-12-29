@@ -7,6 +7,9 @@ using Moq;
 
 namespace Garden.Web.Tests.Controllers;
 
+/// <summary>
+/// Class containing unit tests for the <see cref="PlantTypeV1Controller"/> class.
+/// </summary>
 [TestFixture]
 public class PlantTypeV1ControllerTests
 {

@@ -70,7 +70,7 @@ The DAO tests compare the exact SQL text, so they currently pass on SQL that sho
 
 - `GardenPlotDtoConverter`, `SubsectionDtoConverter` and `SubsectionTypeDtoConverter`: to model, to DTO, to DTO list, and with only the required properties set.
 
-### 10. Add: `GardenPlotControllerTests`
+### 10. Add: `GardenPlotControllerTests` (done)
 
 - 200, 201 and 204 results, and 404 for get, update and delete.
 - The created response points at the correct action and ID.
