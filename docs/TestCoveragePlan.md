@@ -66,7 +66,7 @@ The DAO tests compare the exact SQL text, so they currently pass on SQL that sho
 
 - The same cases as piece 7 for subsection types.
 
-### 9. Add: converter tests
+### 9. Add: converter tests (done)
 
 - `GardenPlotDtoConverter`, `SubsectionDtoConverter` and `SubsectionTypeDtoConverter`: to model, to DTO, to DTO list, and with only the required properties set.
 
