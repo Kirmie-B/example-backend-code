@@ -54,31 +54,31 @@ public class GardenPlotController : ControllerBase
     /// <summary>
     /// Create a new garden plot.
     /// </summary>
-    /// <param name="gardenPlot">The request DTO.</param>
+    /// <param name="requestDto">The request DTO.</param>
     /// <returns>The created garden plot with 201 status.</returns>
     [HttpPost]
-    public async Task<ActionResult<GardenPlotResponseDto>> CreateAsync(GardenPlotRequestDto gardenPlot)
+    public async Task<ActionResult<GardenPlotResponseDto>> CreateAsync(GardenPlotRequestDto requestDto)
     {
-        var created = await _gardenPlotService.CreateAsync(GardenPlotDtoConverter.ConvertToModel(gardenPlot));
-        return CreatedAtAction(nameof(GetByIdAsync), new { id = created.Id }, GardenPlotDtoConverter.ConvertToDto(created));
+        var createdGardenPlot = await _gardenPlotService.CreateAsync(GardenPlotDtoConverter.ConvertToModel(requestDto));
+        return CreatedAtAction(nameof(GetByIdAsync), new { id = createdGardenPlot.Id }, GardenPlotDtoConverter.ConvertToDto(createdGardenPlot));
     }
 
     /// <summary>
     /// Update an existing garden plot.
     /// </summary>
     /// <param name="id">The garden plot ID.</param>
-    /// <param name="gardenPlot">The request DTO with updated data.</param>
+    /// <param name="requestDto">The request DTO with updated data.</param>
     /// <returns>The updated garden plot or 404 if not found.</returns>
     [HttpPut("{id}")]
-    public async Task<ActionResult<GardenPlotResponseDto>> UpdateAsync(Guid id, GardenPlotRequestDto gardenPlot)
+    public async Task<ActionResult<GardenPlotResponseDto>> UpdateAsync(Guid id, GardenPlotRequestDto requestDto)
     {
-        var updated = await _gardenPlotService.UpdateAsync(GardenPlotDtoConverter.ConvertToModel(gardenPlot, id));
-        if (updated == null)
+        var updatedGardenPlot = await _gardenPlotService.UpdateAsync(GardenPlotDtoConverter.ConvertToModel(requestDto, id));
+        if (updatedGardenPlot == null)
         {
             return NotFound();
         }
 
-        return Ok(GardenPlotDtoConverter.ConvertToDto(updated));
+        return Ok(GardenPlotDtoConverter.ConvertToDto(updatedGardenPlot));
     }
 
     /// <summary>
@@ -89,8 +89,8 @@ public class GardenPlotController : ControllerBase
     [HttpDelete("{id}")]
     public async Task<ActionResult> DeleteAsync(Guid id)
     {
-        var deleted = await _gardenPlotService.DeleteAsync(id);
-        if (!deleted)
+        var isDeleted = await _gardenPlotService.DeleteAsync(id);
+        if (!isDeleted)
         {
             return NotFound();
         }

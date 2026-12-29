@@ -56,7 +56,7 @@ public class PlantTypeServiceTests
     /// Tests that <see cref="PlantTypeService.GetAllPlantTypes"/> returns all plant types succesfully when multiple values are returned.
     /// </summary>
     [Test]
-    public async Task GetAllPlantTypes_ReturnAllPlantTypes_SuccessTest()
+    public async Task GetAllPlantTypes_ReturnsAllPlantTypes_SuccessTest()
     {
         #region Setup
 

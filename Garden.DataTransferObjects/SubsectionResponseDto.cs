@@ -42,7 +42,7 @@ public class SubsectionResponseDto
 	/// The calculated or manually estimated area in square feet, or null if not yet known.
 	/// </summary>
 	[DataMember]
-	public decimal? AreaSqft { get; set; }
+	public decimal? AreaSquareFoot { get; set; }
 
 	/// <summary>
 	/// User-editable notes about this subsection, or null if none.

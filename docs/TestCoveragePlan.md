@@ -44,7 +44,7 @@ The DAO tests compare the exact SQL text, so they currently pass on SQL that sho
 
 - `created_at` and `updated_at` should be `created` and `updated`.
 - `lat` and `lng` should be `latitude` and `longitude`.
-- `RETURNING *` will not fill properties such as `TotalAreaSqFt`, because the column names do not match. Return named columns instead.
+- `RETURNING *` will not fill properties such as `TotalAreaSquareFoot`, because the column names do not match. Return named columns instead.
 
 ### 5. Add: `SubsectionRepositoryTests` and `SubsectionTypeRepositoryTests` (done)
 

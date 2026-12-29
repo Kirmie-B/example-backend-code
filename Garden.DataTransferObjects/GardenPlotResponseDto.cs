@@ -24,7 +24,7 @@ public class GardenPlotResponseDto
 	/// The total area size of the garden plot in square feet, or null if not known.
 	/// </summary>
 	[DataMember]
-	public decimal? TotalAreaSqft { get; set; }
+	public decimal? TotalAreaSquareFoot { get; set; }
 
 	/// <summary>
 	/// The angle from true north to reference direction for orienting the garden layout.

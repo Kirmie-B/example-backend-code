@@ -21,7 +21,7 @@ public class GardenPlotDtoConverterTests
         #region Setup
 
         var name = "Backyard";
-        var totalAreaSqft = 500m;
+        var totalAreaSquareFoot = 500m;
         var trueNorthDegrees = 45m;
         var latitude = 40.7128m;
         var longitude = -74.0060m;
@@ -31,7 +31,7 @@ public class GardenPlotDtoConverterTests
         var requestDto = new GardenPlotRequestDto
         {
             Name = name,
-            TotalAreaSqft = totalAreaSqft,
+            TotalAreaSquareFoot = totalAreaSquareFoot,
             TrueNorthDegrees = trueNorthDegrees,
             Latitude = latitude,
             Longitude = longitude,
@@ -47,7 +47,7 @@ public class GardenPlotDtoConverterTests
         {
             Assert.That(result.Id, Is.EqualTo(Guid.Empty));
             Assert.That(result.Name, Is.EqualTo(name));
-            Assert.That(result.TotalAreaSqFt, Is.EqualTo(totalAreaSqft));
+            Assert.That(result.TotalAreaSquareFoot, Is.EqualTo(totalAreaSquareFoot));
             Assert.That(result.TrueNorthDegrees, Is.EqualTo(trueNorthDegrees));
             Assert.That(result.Latitude, Is.EqualTo(latitude));
             Assert.That(result.Longitude, Is.EqualTo(longitude));
@@ -79,7 +79,7 @@ public class GardenPlotDtoConverterTests
         {
             Assert.That(result.Id, Is.EqualTo(Guid.Empty));
             Assert.That(result.Name, Is.EqualTo(name));
-            Assert.That(result.TotalAreaSqFt, Is.Null);
+            Assert.That(result.TotalAreaSquareFoot, Is.Null);
             Assert.That(result.TrueNorthDegrees, Is.Null);
             Assert.That(result.Latitude, Is.Null);
             Assert.That(result.Longitude, Is.Null);
@@ -98,7 +98,7 @@ public class GardenPlotDtoConverterTests
 
         var existingId = Guid.NewGuid();
         var name = "Backyard";
-        var totalAreaSqft = 500m;
+        var totalAreaSquareFoot = 500m;
         var trueNorthDegrees = 45m;
         var latitude = 40.7128m;
         var longitude = -74.0060m;
@@ -108,7 +108,7 @@ public class GardenPlotDtoConverterTests
         var requestDto = new GardenPlotRequestDto
         {
             Name = name,
-            TotalAreaSqft = totalAreaSqft,
+            TotalAreaSquareFoot = totalAreaSquareFoot,
             TrueNorthDegrees = trueNorthDegrees,
             Latitude = latitude,
             Longitude = longitude,
@@ -124,7 +124,7 @@ public class GardenPlotDtoConverterTests
         {
             Assert.That(result.Id, Is.EqualTo(existingId));
             Assert.That(result.Name, Is.EqualTo(name));
-            Assert.That(result.TotalAreaSqFt, Is.EqualTo(totalAreaSqft));
+            Assert.That(result.TotalAreaSquareFoot, Is.EqualTo(totalAreaSquareFoot));
             Assert.That(result.TrueNorthDegrees, Is.EqualTo(trueNorthDegrees));
             Assert.That(result.Latitude, Is.EqualTo(latitude));
             Assert.That(result.Longitude, Is.EqualTo(longitude));
@@ -149,7 +149,7 @@ public class GardenPlotDtoConverterTests
         var created = DateTime.UtcNow.AddDays(-10);
         var updated = DateTime.UtcNow.AddDays(-9);
         var name = "Backyard";
-        var totalAreaSqft = 500m;
+        var totalAreaSquareFoot = 500m;
         var trueNorthDegrees = 45m;
         var latitude = 40.7128m;
         var longitude = -74.0060m;
@@ -162,7 +162,7 @@ public class GardenPlotDtoConverterTests
             Created = created,
             Updated = updated,
             Name = name,
-            TotalAreaSqFt = totalAreaSqft,
+            TotalAreaSquareFoot = totalAreaSquareFoot,
             TrueNorthDegrees = trueNorthDegrees,
             Latitude = latitude,
             Longitude = longitude,
@@ -180,7 +180,7 @@ public class GardenPlotDtoConverterTests
             Assert.That(result.Created, Is.EqualTo(created));
             Assert.That(result.Updated, Is.EqualTo(updated));
             Assert.That(result.Name, Is.EqualTo(name));
-            Assert.That(result.TotalAreaSqft, Is.EqualTo(totalAreaSqft));
+            Assert.That(result.TotalAreaSquareFoot, Is.EqualTo(totalAreaSquareFoot));
             Assert.That(result.TrueNorthDegrees, Is.EqualTo(trueNorthDegrees));
             Assert.That(result.Latitude, Is.EqualTo(latitude));
             Assert.That(result.Longitude, Is.EqualTo(longitude));
@@ -214,7 +214,7 @@ public class GardenPlotDtoConverterTests
         {
             Assert.That(result.Id, Is.EqualTo(id));
             Assert.That(result.Name, Is.EqualTo(name));
-            Assert.That(result.TotalAreaSqft, Is.Null);
+            Assert.That(result.TotalAreaSquareFoot, Is.Null);
             Assert.That(result.TrueNorthDegrees, Is.Null);
             Assert.That(result.Latitude, Is.Null);
             Assert.That(result.Longitude, Is.Null);
@@ -239,7 +239,7 @@ public class GardenPlotDtoConverterTests
         var created1 = DateTime.UtcNow.AddDays(-10);
         var updated1 = DateTime.UtcNow.AddDays(-9);
         var name1 = "Backyard";
-        var totalAreaSqft1 = 500m;
+        var totalAreaSquareFoot1 = 500m;
         var trueNorthDegrees1 = 45m;
         var latitude1 = 40.7128m;
         var longitude1 = -74.0060m;
@@ -250,7 +250,7 @@ public class GardenPlotDtoConverterTests
         var created2 = DateTime.UtcNow.AddDays(-5);
         var updated2 = DateTime.UtcNow.AddDays(-4);
         var name2 = "Front Yard";
-        var totalAreaSqft2 = 750m;
+        var totalAreaSquareFoot2 = 750m;
         var trueNorthDegrees2 = 90m;
         var latitude2 = 40.8128m;
         var longitude2 = -74.1060m;
@@ -265,7 +265,7 @@ public class GardenPlotDtoConverterTests
                 Created = created1,
                 Updated = updated1,
                 Name = name1,
-                TotalAreaSqFt = totalAreaSqft1,
+                TotalAreaSquareFoot = totalAreaSquareFoot1,
                 TrueNorthDegrees = trueNorthDegrees1,
                 Latitude = latitude1,
                 Longitude = longitude1,
@@ -278,7 +278,7 @@ public class GardenPlotDtoConverterTests
                 Created = created2,
                 Updated = updated2,
                 Name = name2,
-                TotalAreaSqFt = totalAreaSqft2,
+                TotalAreaSquareFoot = totalAreaSquareFoot2,
                 TrueNorthDegrees = trueNorthDegrees2,
                 Latitude = latitude2,
                 Longitude = longitude2,
@@ -299,7 +299,7 @@ public class GardenPlotDtoConverterTests
             Assert.That(result[0].Created, Is.EqualTo(created1));
             Assert.That(result[0].Updated, Is.EqualTo(updated1));
             Assert.That(result[0].Name, Is.EqualTo(name1));
-            Assert.That(result[0].TotalAreaSqft, Is.EqualTo(totalAreaSqft1));
+            Assert.That(result[0].TotalAreaSquareFoot, Is.EqualTo(totalAreaSquareFoot1));
             Assert.That(result[0].TrueNorthDegrees, Is.EqualTo(trueNorthDegrees1));
             Assert.That(result[0].Latitude, Is.EqualTo(latitude1));
             Assert.That(result[0].Longitude, Is.EqualTo(longitude1));
@@ -313,7 +313,7 @@ public class GardenPlotDtoConverterTests
             Assert.That(result[1].Created, Is.EqualTo(created2));
             Assert.That(result[1].Updated, Is.EqualTo(updated2));
             Assert.That(result[1].Name, Is.EqualTo(name2));
-            Assert.That(result[1].TotalAreaSqft, Is.EqualTo(totalAreaSqft2));
+            Assert.That(result[1].TotalAreaSquareFoot, Is.EqualTo(totalAreaSquareFoot2));
             Assert.That(result[1].TrueNorthDegrees, Is.EqualTo(trueNorthDegrees2));
             Assert.That(result[1].Latitude, Is.EqualTo(latitude2));
             Assert.That(result[1].Longitude, Is.EqualTo(longitude2));

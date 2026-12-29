@@ -183,7 +183,7 @@ public class SubsectionControllerTests
         var name = "Raised Bed A";
         var subsectionTypeId = 4;
         var geometry = "POLYGON((0 0, 1 0, 1 1, 0 0))";
-        var areaSqft = 100m;
+        var areaSquareFoot = 100m;
         var notes = "Test notes";
         var description = "Test description";
         var requestDto = new SubsectionRequestDto
@@ -192,14 +192,14 @@ public class SubsectionControllerTests
             SubsectionTypeId = subsectionTypeId,
             Name = name,
             Geometry = geometry,
-            AreaSqft = areaSqft,
+            AreaSquareFoot = areaSquareFoot,
             Notes = notes,
             Description = description,
         };
 
         _subsectionServiceMock.Setup(mock => mock.CreateAsync(It.Is<Subsection>(subsection =>
                 subsection.Id == Guid.Empty && subsection.GardenPlotIdPreferred == gardenPlotId && subsection.SubsectionTypeId == subsectionTypeId
-                && subsection.Name == name && subsection.Geometry == geometry && subsection.AreaSqFt == areaSqft
+                && subsection.Name == name && subsection.Geometry == geometry && subsection.AreaSquareFoot == areaSquareFoot
                 && subsection.Notes == notes && subsection.Description == description)))
             .ReturnsAsync(new Subsection { Id = id, GardenPlotIdPreferred = gardenPlotId, Name = name })
             .Verifiable(Times.Once);
@@ -241,7 +241,7 @@ public class SubsectionControllerTests
         var subsectionTypeId = 4;
         var name = "Raised Bed";
         var geometry = "POLYGON((0 0, 1 0, 1 1, 0 0))";
-        var areaSqft = 100m;
+        var areaSquareFoot = 100m;
         var notes = "Test notes";
         var description = "Test description";
         var requestDto = new SubsectionRequestDto
@@ -250,7 +250,7 @@ public class SubsectionControllerTests
             SubsectionTypeId = subsectionTypeId,
             Name = name,
             Geometry = geometry,
-            AreaSqft = areaSqft,
+            AreaSquareFoot = areaSquareFoot,
             Notes = notes,
             Description = description,
         };
@@ -280,7 +280,7 @@ public class SubsectionControllerTests
         var name = "Raised Bed A";
         var subsectionTypeId = 4;
         var geometry = "POLYGON((0 0, 1 0, 1 1, 0 0))";
-        var areaSqft = 100m;
+        var areaSquareFoot = 100m;
         var notes = "Test notes";
         var description = "Test description";
         var requestDto = new SubsectionRequestDto
@@ -289,14 +289,14 @@ public class SubsectionControllerTests
             SubsectionTypeId = subsectionTypeId,
             Name = name,
             Geometry = geometry,
-            AreaSqft = areaSqft,
+            AreaSquareFoot = areaSquareFoot,
             Notes = notes,
             Description = description,
         };
 
         _subsectionServiceMock.Setup(mock => mock.UpdateAsync(It.Is<Subsection>(subsection =>
                 subsection.Id == id && subsection.GardenPlotIdPreferred == gardenPlotId && subsection.SubsectionTypeId == subsectionTypeId
-                && subsection.Name == name && subsection.Geometry == geometry && subsection.AreaSqFt == areaSqft
+                && subsection.Name == name && subsection.Geometry == geometry && subsection.AreaSquareFoot == areaSquareFoot
                 && subsection.Notes == notes && subsection.Description == description)))
             .ReturnsAsync(new Subsection { Id = id, GardenPlotIdPreferred = gardenPlotId, Name = name })
             .Verifiable(Times.Once);
@@ -331,7 +331,7 @@ public class SubsectionControllerTests
         var name = "Raised Bed A";
         var subsectionTypeId = 4;
         var geometry = "POLYGON((0 0, 1 0, 1 1, 0 0))";
-        var areaSqft = 100m;
+        var areaSquareFoot = 100m;
         var notes = "Test notes";
         var description = "Test description";
         var requestDto = new SubsectionRequestDto
@@ -340,14 +340,14 @@ public class SubsectionControllerTests
             SubsectionTypeId = subsectionTypeId,
             Name = name,
             Geometry = geometry,
-            AreaSqft = areaSqft,
+            AreaSquareFoot = areaSquareFoot,
             Notes = notes,
             Description = description,
         };
 
         _subsectionServiceMock.Setup(mock => mock.UpdateAsync(It.Is<Subsection>(subsection =>
                 subsection.Id == id && subsection.GardenPlotIdPreferred == gardenPlotId && subsection.SubsectionTypeId == subsectionTypeId
-                && subsection.Name == name && subsection.Geometry == geometry && subsection.AreaSqFt == areaSqft
+                && subsection.Name == name && subsection.Geometry == geometry && subsection.AreaSquareFoot == areaSquareFoot
                 && subsection.Notes == notes && subsection.Description == description)))
             .ReturnsAsync((Subsection?)null)
             .Verifiable(Times.Once);
@@ -371,7 +371,7 @@ public class SubsectionControllerTests
         var subsectionTypeId = 4;
         var name = "Raised Bed";
         var geometry = "POLYGON((0 0, 1 0, 1 1, 0 0))";
-        var areaSqft = 100m;
+        var areaSquareFoot = 100m;
         var notes = "Test notes";
         var description = "Test description";
         var requestDto = new SubsectionRequestDto
@@ -380,7 +380,7 @@ public class SubsectionControllerTests
             SubsectionTypeId = subsectionTypeId,
             Name = name,
             Geometry = geometry,
-            AreaSqft = areaSqft,
+            AreaSquareFoot = areaSquareFoot,
             Notes = notes,
             Description = description,
         };

@@ -26,7 +26,7 @@ public interface ISubsectionService
     /// <param name="gardenPlotId">The UUID of the garden plot to filter by.</param>
     /// <param name="subsectionTypeId">The ID of the subsection type to filter by.</param>
     /// <returns>A list of subsections matching both filters.</returns>
-    Task<List<Subsection>> GetByIdGardenPlotTypeAsync(Guid gardenPlotId, int subsectionTypeId);
+    Task<List<Subsection>> GetByGardenPlotIdAndSubsectionTypeIdAsync(Guid gardenPlotId, int subsectionTypeId);
 
     /// <summary>
     /// Get subsection by geometry.

@@ -54,31 +54,31 @@ public class SubsectionTypeController : ControllerBase
     /// <summary>
     /// Create a new subsection type.
     /// </summary>
-    /// <param name="subsectionType">The request DTO.</param>
+    /// <param name="requestDto">The request DTO.</param>
     /// <returns>The created subsection type with 201 status.</returns>
     [HttpPost]
-    public async Task<ActionResult<SubsectionTypeResponseDto>> CreateAsync(SubsectionTypeRequestDto subsectionType)
+    public async Task<ActionResult<SubsectionTypeResponseDto>> CreateAsync(SubsectionTypeRequestDto requestDto)
     {
-        var created = await _subsectionTypeService.CreateAsync(SubsectionTypeDtoConverter.ConvertToModel(subsectionType));
-        return CreatedAtAction(nameof(GetByIdAsync), new { id = created.Id }, SubsectionTypeDtoConverter.ConvertToDto(created));
+        var createdSubsectionType = await _subsectionTypeService.CreateAsync(SubsectionTypeDtoConverter.ConvertToModel(requestDto));
+        return CreatedAtAction(nameof(GetByIdAsync), new { id = createdSubsectionType.Id }, SubsectionTypeDtoConverter.ConvertToDto(createdSubsectionType));
     }
 
     /// <summary>
     /// Update an existing subsection type.
     /// </summary>
     /// <param name="id">The subsection type ID.</param>
-    /// <param name="subsectionType">The request DTO with updated data.</param>
+    /// <param name="requestDto">The request DTO with updated data.</param>
     /// <returns>The updated subsection type or 404 if not found.</returns>
     [HttpPut("{id}")]
-    public async Task<ActionResult<SubsectionTypeResponseDto>> UpdateAsync(int id, SubsectionTypeRequestDto subsectionType)
+    public async Task<ActionResult<SubsectionTypeResponseDto>> UpdateAsync(int id, SubsectionTypeRequestDto requestDto)
     {
-        var updated = await _subsectionTypeService.UpdateAsync(SubsectionTypeDtoConverter.ConvertToModel(subsectionType, id));
-        if (updated == null)
+        var updatedSubsectionType = await _subsectionTypeService.UpdateAsync(SubsectionTypeDtoConverter.ConvertToModel(requestDto, id));
+        if (updatedSubsectionType == null)
         {
             return NotFound();
         }
 
-        return Ok(SubsectionTypeDtoConverter.ConvertToDto(updated));
+        return Ok(SubsectionTypeDtoConverter.ConvertToDto(updatedSubsectionType));
     }
 
     /// <summary>
@@ -89,8 +89,8 @@ public class SubsectionTypeController : ControllerBase
     [HttpDelete("{id}")]
     public async Task<ActionResult> DeleteAsync(int id)
     {
-        var deleted = await _subsectionTypeService.DeleteAsync(id);
-        if (!deleted)
+        var isDeleted = await _subsectionTypeService.DeleteAsync(id);
+        if (!isDeleted)
         {
             return NotFound();
         }

@@ -41,11 +41,11 @@ public class SubsectionService : ISubsectionService
     }
 
     /// <inheritdoc/>
-    public async Task<List<Subsection>> GetByIdGardenPlotTypeAsync(Guid gardenPlotId, int subsectionTypeId)
+    public async Task<List<Subsection>> GetByGardenPlotIdAndSubsectionTypeIdAsync(Guid gardenPlotId, int subsectionTypeId)
     {
         using var dbTransaction = _dbContext.DbConnection.BeginTransaction();
 
-        return await _subsectionRepository.GetByIdGardenPlotTypeAsync(gardenPlotId, subsectionTypeId, dbTransaction);
+        return await _subsectionRepository.GetByGardenPlotIdAndSubsectionTypeIdAsync(gardenPlotId, subsectionTypeId, dbTransaction);
     }
 
     /// <inheritdoc/>

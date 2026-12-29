@@ -58,8 +58,8 @@ public class SubsectionTypeDao : ISubsectionTypeDao
             FROM subsection_type
             WHERE id = @Id";
 
-        var result = await _dapperWrapper.QueryFirstOrDefaultAsync<SubsectionType>(dbTransaction.Connection!, sqlQuery, new { Id = id });
-        return result;
+        var subsectionType = await _dapperWrapper.QueryFirstOrDefaultAsync<SubsectionType>(dbTransaction.Connection!, sqlQuery, new { Id = id });
+        return subsectionType;
     }
 
     /// <summary>
@@ -80,8 +80,8 @@ public class SubsectionTypeDao : ISubsectionTypeDao
                 created AS {nameof(SubsectionType.Created)},
                 updated AS {nameof(SubsectionType.Updated)}";
 
-        subsectionType = await _dapperWrapper.QueryFirstOrDefaultAsync<SubsectionType>(dbTransaction.Connection!, sqlQuery, new { Name = subsectionType.Name, Description = subsectionType.Description });
-        return subsectionType;
+        var createdSubsectionType = await _dapperWrapper.QueryFirstOrDefaultAsync<SubsectionType>(dbTransaction.Connection!, sqlQuery, new { Name = subsectionType.Name, Description = subsectionType.Description });
+        return createdSubsectionType;
     }
 
     /// <summary>
@@ -97,8 +97,8 @@ public class SubsectionTypeDao : ISubsectionTypeDao
             SET name = @Name, description = @Description, updated = NOW()
             WHERE id = @Id";
 
-        var result = await _dapperWrapper.ExecuteAwaitAsync(dbTransaction.Connection!, sqlQuery, new { Id = subsectionType.Id, Name = subsectionType.Name, Description = subsectionType.Description });
-        return result > 0;
+        var affectedRowCount = await _dapperWrapper.ExecuteAsync(dbTransaction.Connection!, sqlQuery, new { Id = subsectionType.Id, Name = subsectionType.Name, Description = subsectionType.Description });
+        return affectedRowCount > 0;
     }
 
     /// <summary>
@@ -113,7 +113,7 @@ public class SubsectionTypeDao : ISubsectionTypeDao
             DELETE FROM subsection_type 
             WHERE id = @Id";
 
-        var result = await _dapperWrapper.ExecuteAwaitAsync(dbTransaction.Connection!, sqlQuery, new { Id = id });
-        return result > 0;
+        var affectedRowCount = await _dapperWrapper.ExecuteAsync(dbTransaction.Connection!, sqlQuery, new { Id = id });
+        return affectedRowCount > 0;
     }
 }

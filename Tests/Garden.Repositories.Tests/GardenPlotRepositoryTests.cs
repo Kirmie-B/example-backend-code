@@ -52,7 +52,7 @@ public class GardenPlotRepositoryTests
 
         var id1 = Guid.NewGuid();
         var name1 = "Test Garden Plot";
-        var totalAreaSqFt1 = 500m;
+        var totalAreaSquareFoot1 = 500m;
         var northDegrees1 = 45m;
         var latitude1 = 40.7128m;
         var longitude1 = -74.0060m;
@@ -65,7 +65,7 @@ public class GardenPlotRepositoryTests
         {
             Id = id1,
             Name = name1,
-            TotalAreaSqFt = totalAreaSqFt1,
+            TotalAreaSquareFoot = totalAreaSquareFoot1,
             TrueNorthDegrees = northDegrees1,
             Latitude = latitude1,
             Longitude = longitude1,
@@ -77,7 +77,7 @@ public class GardenPlotRepositoryTests
 
         var id2 = Guid.NewGuid();
         var name2 = "Test Garden Plot 2";
-        var totalAreaSqFt2 = 750m;
+        var totalAreaSquareFoot2 = 750m;
         var northDegrees2 = 90m;
         var latitude2 = 40.8128m;
         var longitude2 = -74.1060m;
@@ -90,7 +90,7 @@ public class GardenPlotRepositoryTests
         {
             Id = id2,
             Name = name2,
-            TotalAreaSqFt = totalAreaSqFt2,
+            TotalAreaSquareFoot = totalAreaSquareFoot2,
             TrueNorthDegrees = northDegrees2,
             Latitude = latitude2,
             Longitude = longitude2,
@@ -113,8 +113,8 @@ public class GardenPlotRepositoryTests
         Assert.That(result, Is.Not.Null);
         Assert.That(result.Count, Is.EqualTo(2));
 
-        var gardenPlot1Result = result.SingleOrDefault(g => g.Id == id1);
-        var gardenPlot2Result = result.SingleOrDefault(g => g.Id == id2);
+        var gardenPlot1Result = result.SingleOrDefault(gardenPlot => gardenPlot.Id == id1);
+        var gardenPlot2Result = result.SingleOrDefault(gardenPlot => gardenPlot.Id == id2);
 
         Assert.That(gardenPlot1Result, Is.Not.Null);
         Assert.That(gardenPlot2Result, Is.Not.Null);
@@ -158,7 +158,7 @@ public class GardenPlotRepositoryTests
 
         var id = Guid.NewGuid();
         var name = "Test Garden Plot";
-        var totalAreaSqFt = 500m;
+        var totalAreaSquareFoot = 500m;
         var northDegrees = 45m;
         var latitude = 40.7128m;
         var longitude = -74.0060m;
@@ -171,7 +171,7 @@ public class GardenPlotRepositoryTests
         {
             Id = id,
             Name = name,
-            TotalAreaSqFt = totalAreaSqFt,
+            TotalAreaSquareFoot = totalAreaSquareFoot,
             TrueNorthDegrees = northDegrees,
             Latitude = latitude,
             Longitude = longitude,
@@ -192,7 +192,7 @@ public class GardenPlotRepositoryTests
         Assert.That(result, Is.Not.Null);
         Assert.That(result!.Id, Is.EqualTo(id));
         Assert.That(result.Name, Is.EqualTo(name));
-        Assert.That(result.TotalAreaSqFt, Is.EqualTo(totalAreaSqFt));
+        Assert.That(result.TotalAreaSquareFoot, Is.EqualTo(totalAreaSquareFoot));
 
     }
 
@@ -245,7 +245,7 @@ public class GardenPlotRepositoryTests
             Latitude = foundLatitude,
             Longitude = foundLongitude,
             TrueNorthDegrees = 45m,
-            TotalAreaSqFt = 500m,
+            TotalAreaSquareFoot = 500m,
             Notes = "Test notes",
             Description = "Test description",
             Created = DateTime.UtcNow.AddDays(-10),
@@ -303,10 +303,10 @@ public class GardenPlotRepositoryTests
 
         var id = Guid.NewGuid();
         var name = "New Garden Plot";
-        var totalAreaSqFt = 1000m;
+        var totalAreaSquareFoot = 1000m;
 
-        var newGardenPlot = new GardenPlot { Name = name, TotalAreaSqFt = totalAreaSqFt };
-        var createdGardenPlot = new GardenPlot { Id = id, Name = name, TotalAreaSqFt = totalAreaSqFt };
+        var newGardenPlot = new GardenPlot { Name = name, TotalAreaSquareFoot = totalAreaSquareFoot };
+        var createdGardenPlot = new GardenPlot { Id = id, Name = name, TotalAreaSquareFoot = totalAreaSquareFoot };
 
         _gardenPlotDaoMock.Setup(mock => mock.CreateAsync(newGardenPlot, _dbTransactionMock.Object))
             .ReturnsAsync(createdGardenPlot)
@@ -322,7 +322,7 @@ public class GardenPlotRepositoryTests
         {
             Assert.That(result.Id, Is.EqualTo(id));
             Assert.That(result.Name, Is.EqualTo(name));
-            Assert.That(result.TotalAreaSqFt, Is.EqualTo(totalAreaSqFt));
+            Assert.That(result.TotalAreaSquareFoot, Is.EqualTo(totalAreaSquareFoot));
         });
     }
 
@@ -342,7 +342,7 @@ public class GardenPlotRepositoryTests
         {
             Id = Guid.NewGuid(),
             Name = "Updated Garden Plot",
-            TotalAreaSqFt = 600m,
+            TotalAreaSquareFoot = 600m,
             TrueNorthDegrees = 50m,
             Latitude = 40.7200m,
             Longitude = -74.0100m,
@@ -376,7 +376,7 @@ public class GardenPlotRepositoryTests
         {
             Id = Guid.NewGuid(), // Non-existent ID
             Name = "Failed Update",
-            TotalAreaSqFt = 500m,
+            TotalAreaSquareFoot = 500m,
             TrueNorthDegrees = 45m,
             Latitude = 40.7128m,
             Longitude = -74.0060m,

@@ -30,7 +30,7 @@ public interface ISubsectionRepository
     /// <param name="subsectionTypeId">The ID of the subsection type to filter by.</param>
     /// <param name="dbTransaction">The database transaction to use.</param>
     /// <returns>A list of subsections matching both filters.</returns>
-    Task<List<Subsection>> GetByIdGardenPlotTypeAsync(Guid gardenPlotId, int subsectionTypeId, IDbTransaction dbTransaction);
+    Task<List<Subsection>> GetByGardenPlotIdAndSubsectionTypeIdAsync(Guid gardenPlotId, int subsectionTypeId, IDbTransaction dbTransaction);
 
     /// <summary>
     /// Get subsection by geometry.

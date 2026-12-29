@@ -37,7 +37,7 @@ BEGIN
 		CREATE TABLE garden_plot (
 			id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
 			name TEXT NOT NULL UNIQUE,
-			total_area_sqft DECIMAL(10,2),
+			total_area_square_foot DECIMAL(10,2),
 			true_north_degrees DECIMAL(5,2),
 			latitude DECIMAL(9,6),
 			longitude DECIMAL(9,6),
@@ -51,7 +51,7 @@ BEGIN
 
 		COMMENT ON COLUMN garden_plot.id IS 'Primary key for the garden_plot table using UUID.';
 		COMMENT ON COLUMN garden_plot.name IS 'The display name of the garden plot location (e.g., "Backyard", "Front Garden").';
-		COMMENT ON COLUMN garden_plot.total_area_sqft IS 'Total area size of the garden plot in square feet. Use NULL if not precisely known.';
+		COMMENT ON COLUMN garden_plot.total_area_square_foot IS 'Total area size of the garden plot in square feet. Use NULL if not precisely known.';
 		COMMENT ON COLUMN garden_plot.true_north_degrees IS 'The angle (in degrees, 0-360) from true north to reference direction for orienting the garden layout. Example: 0° = true north is straight up on maps, 90° = east, 180° = south.';
 		COMMENT ON COLUMN garden_plot.latitude IS 'GPS latitude coordinate in decimal degrees (positive = northern hemisphere).';
 		COMMENT ON COLUMN garden_plot.longitude IS 'GPS longitude coordinate in decimal degrees (positive = east of prime meridian).';
@@ -67,7 +67,7 @@ BEGIN
 			subsection_type_id INT NOT NULL,
 			name TEXT NOT NULL,
 			geometry TEXT NOT NULL,
-			area_sqft DECIMAL(10,2),
+			area_square_foot DECIMAL(10,2),
 			notes TEXT,
 			description TEXT,
 			created TIMESTAMP NOT NULL DEFAULT NOW(),
@@ -83,7 +83,7 @@ BEGIN
 		COMMENT ON COLUMN subsection.name IS 'A descriptive name for this specific subsection area (e.g., "Northern Walkway", "East Raised Bed").';
 		COMMENT ON COLUMN subsection.geometry IS 
 			'Stores the Well-Known Text (WKT) POLYGON geometry representing the precise shape and placement of this subsection within its parent garden plot. Format: POLYGON((x1 y1, x2 y2, x3 y3, x4 y4, x1 y1)). Coordinates should match the same reference system used for latitude/longitude.';
-		COMMENT ON COLUMN subsection.area_sqft IS 'Calculated or manually estimated area of this subsection in square feet. NULL if not yet calculated.';
+		COMMENT ON COLUMN subsection.area_square_foot IS 'Calculated or manually estimated area of this subsection in square feet. NULL if not yet calculated.';
 		COMMENT ON COLUMN subsection.notes IS 'User-editable notes about this specific subsection area.';
 		COMMENT ON COLUMN subsection.description IS 'User-editable description of this specific subsection area and its purpose.';
 		COMMENT ON COLUMN subsection.created IS 'UTC timestamp of when the row was created.';

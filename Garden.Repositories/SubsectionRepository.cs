@@ -34,10 +34,10 @@ public class SubsectionRepository : ISubsectionRepository
     }
 
     /// <inheritdoc/>
-    public async Task<List<Subsection>> GetByIdGardenPlotTypeAsync(Guid gardenPlotId, int subsectionTypeId, IDbTransaction dbTransaction)
+    public async Task<List<Subsection>> GetByGardenPlotIdAndSubsectionTypeIdAsync(Guid gardenPlotId, int subsectionTypeId, IDbTransaction dbTransaction)
     {
-        var result = await _subsectionDao.GetByIdGardenPlotTypeAsync(gardenPlotId, subsectionTypeId, dbTransaction);
-        return result != null ? new List<Subsection> { result } : [];
+        var subsection = await _subsectionDao.GetByGardenPlotIdAndSubsectionTypeIdAsync(gardenPlotId, subsectionTypeId, dbTransaction);
+        return subsection != null ? new List<Subsection> { subsection } : [];
     }
 
     /// <inheritdoc/>

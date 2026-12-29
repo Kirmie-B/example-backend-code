@@ -47,7 +47,7 @@ public class DapperWrapper : IDapperWrapper
     /// <param name="sql">The SQL command to execute.</param>
     /// <param name="param">The optional parameters to pass into the command. Defaults to null.</param>
     /// <returns>A task that can run the command and return the number of rows affected.</returns>
-    public async Task<int> ExecuteAwaitAsync(IDbConnection connection, string sql, object? param = null)
+    public async Task<int> ExecuteAsync(IDbConnection connection, string sql, object? param = null)
     {
         return await connection.ExecuteAsync(sql, param);
     }

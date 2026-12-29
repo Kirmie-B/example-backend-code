@@ -22,7 +22,7 @@ public static class SubsectionDtoConverter
             SubsectionTypeId = requestDto.SubsectionTypeId,
             Name = requestDto.Name,
             Geometry = requestDto.Geometry,
-            AreaSqFt = requestDto.AreaSqft,
+            AreaSquareFoot = requestDto.AreaSquareFoot,
             Notes = requestDto.Notes,
             Description = requestDto.Description
         };
@@ -57,7 +57,7 @@ public static class SubsectionDtoConverter
             SubsectionTypeId = subsection.SubsectionTypeId,
             Name = subsection.Name,
             Geometry = subsection.Geometry,
-            AreaSqft = subsection.AreaSqFt,
+            AreaSquareFoot = subsection.AreaSquareFoot,
             Notes = subsection.Notes,
             Description = subsection.Description,
             Created = subsection.Created,

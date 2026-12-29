@@ -24,7 +24,7 @@ public class SubsectionDtoConverterTests
         var subsectionTypeId = 1;
         var name = "North Bed";
         var geometry = "POLYGON((0 0, 1 0, 1 1, 0 0))";
-        var areaSqft = 100m;
+        var areaSquareFoot = 100m;
         var notes = "Test notes";
         var description = "Test description";
 
@@ -33,7 +33,7 @@ public class SubsectionDtoConverterTests
             SubsectionTypeId = subsectionTypeId,
             Name = name,
             Geometry = geometry,
-            AreaSqft = areaSqft,
+            AreaSquareFoot = areaSquareFoot,
             Notes = notes,
             Description = description,
         };
@@ -49,7 +49,7 @@ public class SubsectionDtoConverterTests
             Assert.That(result.SubsectionTypeId, Is.EqualTo(subsectionTypeId));
             Assert.That(result.Name, Is.EqualTo(name));
             Assert.That(result.Geometry, Is.EqualTo(geometry));
-            Assert.That(result.AreaSqFt, Is.EqualTo(areaSqft));
+            Assert.That(result.AreaSquareFoot, Is.EqualTo(areaSquareFoot));
             Assert.That(result.Notes, Is.EqualTo(notes));
             Assert.That(result.Description, Is.EqualTo(description));
         });
@@ -86,7 +86,7 @@ public class SubsectionDtoConverterTests
             Assert.That(result.SubsectionTypeId, Is.EqualTo(subsectionTypeId));
             Assert.That(result.Name, Is.EqualTo(name));
             Assert.That(result.Geometry, Is.EqualTo(geometry));
-            Assert.That(result.AreaSqFt, Is.Null);
+            Assert.That(result.AreaSquareFoot, Is.Null);
             Assert.That(result.Notes, Is.Null);
             Assert.That(result.Description, Is.Null);
         });
@@ -105,7 +105,7 @@ public class SubsectionDtoConverterTests
         var subsectionTypeId = 1;
         var name = "North Bed";
         var geometry = "POLYGON((0 0, 1 0, 1 1, 0 0))";
-        var areaSqft = 100m;
+        var areaSquareFoot = 100m;
         var notes = "Test notes";
         var description = "Test description";
 
@@ -114,7 +114,7 @@ public class SubsectionDtoConverterTests
             SubsectionTypeId = subsectionTypeId,
             Name = name,
             Geometry = geometry,
-            AreaSqft = areaSqft,
+            AreaSquareFoot = areaSquareFoot,
             Notes = notes,
             Description = description,
         };
@@ -130,7 +130,7 @@ public class SubsectionDtoConverterTests
             Assert.That(result.SubsectionTypeId, Is.EqualTo(subsectionTypeId));
             Assert.That(result.Name, Is.EqualTo(name));
             Assert.That(result.Geometry, Is.EqualTo(geometry));
-            Assert.That(result.AreaSqFt, Is.EqualTo(areaSqft));
+            Assert.That(result.AreaSquareFoot, Is.EqualTo(areaSquareFoot));
             Assert.That(result.Notes, Is.EqualTo(notes));
             Assert.That(result.Description, Is.EqualTo(description));
         });
@@ -155,7 +155,7 @@ public class SubsectionDtoConverterTests
         var subsectionTypeId = 1;
         var name = "North Bed";
         var geometry = "POLYGON((0 0, 1 0, 1 1, 0 0))";
-        var areaSqft = 100m;
+        var areaSquareFoot = 100m;
         var notes = "Test notes";
         var description = "Test description";
 
@@ -168,7 +168,7 @@ public class SubsectionDtoConverterTests
             SubsectionTypeId = subsectionTypeId,
             Name = name,
             Geometry = geometry,
-            AreaSqFt = areaSqft,
+            AreaSquareFoot = areaSquareFoot,
             Notes = notes,
             Description = description,
         };
@@ -186,7 +186,7 @@ public class SubsectionDtoConverterTests
             Assert.That(result.SubsectionTypeId, Is.EqualTo(subsectionTypeId));
             Assert.That(result.Name, Is.EqualTo(name));
             Assert.That(result.Geometry, Is.EqualTo(geometry));
-            Assert.That(result.AreaSqft, Is.EqualTo(areaSqft));
+            Assert.That(result.AreaSquareFoot, Is.EqualTo(areaSquareFoot));
             Assert.That(result.Notes, Is.EqualTo(notes));
             Assert.That(result.Description, Is.EqualTo(description));
         });
@@ -226,7 +226,7 @@ public class SubsectionDtoConverterTests
             Assert.That(result.SubsectionTypeId, Is.EqualTo(subsectionTypeId));
             Assert.That(result.Name, Is.EqualTo(name));
             Assert.That(result.Geometry, Is.EqualTo(geometry));
-            Assert.That(result.AreaSqft, Is.Null);
+            Assert.That(result.AreaSquareFoot, Is.Null);
             Assert.That(result.Notes, Is.Null);
             Assert.That(result.Description, Is.Null);
         });
@@ -251,7 +251,7 @@ public class SubsectionDtoConverterTests
         var subsectionTypeId1 = 1;
         var name1 = "North Bed";
         var geometry1 = "POLYGON((0 0, 1 0, 1 1, 0 0))";
-        var areaSqft1 = 100m;
+        var areaSquareFoot1 = 100m;
         var notes1 = "Test notes";
         var description1 = "Test description";
 
@@ -262,7 +262,7 @@ public class SubsectionDtoConverterTests
         var subsectionTypeId2 = 2;
         var name2 = "South Bed";
         var geometry2 = "POLYGON((0 0, 2 0, 2 2, 0 0))";
-        var areaSqft2 = 200m;
+        var areaSquareFoot2 = 200m;
         var notes2 = "Test notes 2";
         var description2 = "Test description 2";
 
@@ -277,7 +277,7 @@ public class SubsectionDtoConverterTests
                 SubsectionTypeId = subsectionTypeId1,
                 Name = name1,
                 Geometry = geometry1,
-                AreaSqFt = areaSqft1,
+                AreaSquareFoot = areaSquareFoot1,
                 Notes = notes1,
                 Description = description1,
             },
@@ -290,7 +290,7 @@ public class SubsectionDtoConverterTests
                 SubsectionTypeId = subsectionTypeId2,
                 Name = name2,
                 Geometry = geometry2,
-                AreaSqFt = areaSqft2,
+                AreaSquareFoot = areaSquareFoot2,
                 Notes = notes2,
                 Description = description2,
             },
@@ -311,7 +311,7 @@ public class SubsectionDtoConverterTests
             Assert.That(result[0].SubsectionTypeId, Is.EqualTo(subsectionTypeId1));
             Assert.That(result[0].Name, Is.EqualTo(name1));
             Assert.That(result[0].Geometry, Is.EqualTo(geometry1));
-            Assert.That(result[0].AreaSqft, Is.EqualTo(areaSqft1));
+            Assert.That(result[0].AreaSquareFoot, Is.EqualTo(areaSquareFoot1));
             Assert.That(result[0].Notes, Is.EqualTo(notes1));
             Assert.That(result[0].Description, Is.EqualTo(description1));
         });
@@ -325,7 +325,7 @@ public class SubsectionDtoConverterTests
             Assert.That(result[1].SubsectionTypeId, Is.EqualTo(subsectionTypeId2));
             Assert.That(result[1].Name, Is.EqualTo(name2));
             Assert.That(result[1].Geometry, Is.EqualTo(geometry2));
-            Assert.That(result[1].AreaSqft, Is.EqualTo(areaSqft2));
+            Assert.That(result[1].AreaSquareFoot, Is.EqualTo(areaSquareFoot2));
             Assert.That(result[1].Notes, Is.EqualTo(notes2));
             Assert.That(result[1].Description, Is.EqualTo(description2));
         });

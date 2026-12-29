@@ -19,7 +19,7 @@ public class SubsectionDaoTests
                 subsection_type_id AS {nameof(Subsection.SubsectionTypeId)},
                 name AS {nameof(Subsection.Name)},
                 geometry AS {nameof(Subsection.Geometry)},
-                area_sqft AS {nameof(Subsection.AreaSqFt)},
+                area_square_foot AS {nameof(Subsection.AreaSquareFoot)},
                 notes AS {nameof(Subsection.Notes)},
                 description AS {nameof(Subsection.Description)},
                 created AS {nameof(Subsection.Created)},
@@ -30,7 +30,7 @@ public class SubsectionDaoTests
             WHERE id = @Id";
 
     private const string _selectByGardenPlotAndTypeQuery = $@"{_selectQuery}
-            WHERE garden_plot_id_preferred = @GardenPlotId AND subsection_type_id = @SectionTypeId";
+            WHERE garden_plot_id_preferred = @GardenPlotId AND subsection_type_id = @SubsectionTypeId";
 
     private const string _selectByGeometryQuery = $@"{_selectQuery}
             WHERE geometry = @Geometry";
@@ -39,15 +39,15 @@ public class SubsectionDaoTests
             SELECT COUNT(*) AS Count FROM subsection WHERE garden_plot_id_preferred = @GardenPlotId";
 
     private const string _insertQuery = $@"
-            INSERT INTO subsection (garden_plot_id_preferred, subsection_type_id, name, geometry, area_sqft, notes, description) 
-            VALUES (@GardenPlotIdPreferred, @SectionTypeId, @Name, @Geometry, @AreaSqFt, @Notes, @Description)
+            INSERT INTO subsection (garden_plot_id_preferred, subsection_type_id, name, geometry, area_square_foot, notes, description) 
+            VALUES (@GardenPlotIdPreferred, @SubsectionTypeId, @Name, @Geometry, @AreaSquareFoot, @Notes, @Description)
             RETURNING
                 id AS {nameof(Subsection.Id)},
                 garden_plot_id_preferred AS {nameof(Subsection.GardenPlotIdPreferred)},
                 subsection_type_id AS {nameof(Subsection.SubsectionTypeId)},
                 name AS {nameof(Subsection.Name)},
                 geometry AS {nameof(Subsection.Geometry)},
-                area_sqft AS {nameof(Subsection.AreaSqFt)},
+                area_square_foot AS {nameof(Subsection.AreaSquareFoot)},
                 notes AS {nameof(Subsection.Notes)},
                 description AS {nameof(Subsection.Description)},
                 created AS {nameof(Subsection.Created)},
@@ -55,8 +55,8 @@ public class SubsectionDaoTests
 
     private const string _updateQuery = @"
             UPDATE subsection 
-            SET garden_plot_id_preferred = @GardenPlotIdPreferred, subsection_type_id = @SectionTypeId,
-                name = @Name, geometry = @Geometry, area_sqft = @AreaSqFt, notes = @Notes, description = @Description, updated = NOW()
+            SET garden_plot_id_preferred = @GardenPlotIdPreferred, subsection_type_id = @SubsectionTypeId,
+                name = @Name, geometry = @Geometry, area_square_foot = @AreaSquareFoot, notes = @Notes, description = @Description, updated = NOW()
             WHERE id = @Id";
 
     private const string _deleteQuery = @"
@@ -109,7 +109,7 @@ public class SubsectionDaoTests
         var subsectionTypeId1 = 1;
         var name1 = "North Subsection";
         var geometry1 = "POLYGON((0 0, 10 0, 10 10, 0 10, 0 0))";
-        var areaSqFt1 = 1000m;
+        var areaSquareFoot1 = 1000m;
         var notes1 = "Test notes";
         var description1 = "Test description";
         var created1 = DateTime.UtcNow.AddDays(-10);
@@ -120,7 +120,7 @@ public class SubsectionDaoTests
         var subsectionTypeId2 = 2;
         var name2 = "South Subsection";
         var geometry2 = "POLYGON((0 0, 10 0, 10 -10, 0 -10, 0 0))";
-        var areaSqFt2 = 1500m;
+        var areaSquareFoot2 = 1500m;
         var notes2 = "Test notes 2";
         var description2 = "Test description 2";
         var created2 = DateTime.UtcNow.AddDays(-5);
@@ -135,7 +135,7 @@ public class SubsectionDaoTests
                 SubsectionTypeId = subsectionTypeId1,
                 Name = name1,
                 Geometry = geometry1,
-                AreaSqFt = areaSqFt1,
+                AreaSquareFoot = areaSquareFoot1,
                 Notes = notes1,
                 Description = description1,
                 Created = created1,
@@ -148,7 +148,7 @@ public class SubsectionDaoTests
                 SubsectionTypeId = subsectionTypeId2,
                 Name = name2,
                 Geometry = geometry2,
-                AreaSqFt = areaSqFt2,
+                AreaSquareFoot = areaSquareFoot2,
                 Notes = notes2,
                 Description = description2,
                 Created = created2,
@@ -175,7 +175,7 @@ public class SubsectionDaoTests
             Assert.That(subsection1Result.SubsectionTypeId, Is.EqualTo(subsectionTypeId1));
             Assert.That(subsection1Result.Name, Is.EqualTo(name1));
             Assert.That(subsection1Result.Geometry, Is.EqualTo(geometry1));
-            Assert.That(subsection1Result.AreaSqFt, Is.EqualTo(areaSqFt1));
+            Assert.That(subsection1Result.AreaSquareFoot, Is.EqualTo(areaSquareFoot1));
             Assert.That(subsection1Result.Notes, Is.EqualTo(notes1));
             Assert.That(subsection1Result.Description, Is.EqualTo(description1));
             Assert.That(subsection1Result.Created, Is.EqualTo(created1));
@@ -191,7 +191,7 @@ public class SubsectionDaoTests
             Assert.That(subsection2Result.SubsectionTypeId, Is.EqualTo(subsectionTypeId2));
             Assert.That(subsection2Result.Name, Is.EqualTo(name2));
             Assert.That(subsection2Result.Geometry, Is.EqualTo(geometry2));
-            Assert.That(subsection2Result.AreaSqFt, Is.EqualTo(areaSqFt2));
+            Assert.That(subsection2Result.AreaSquareFoot, Is.EqualTo(areaSquareFoot2));
             Assert.That(subsection2Result.Notes, Is.EqualTo(notes2));
             Assert.That(subsection2Result.Description, Is.EqualTo(description2));
             Assert.That(subsection2Result.Created, Is.EqualTo(created2));
@@ -235,7 +235,7 @@ public class SubsectionDaoTests
         var subsectionTypeId = 1;
         var name = "Test Subsection";
         var geometry = "POLYGON((0 0, 10 0, 10 10, 0 10, 0 0))";
-        var areaSqFt = 1000m;
+        var areaSquareFoot = 1000m;
         var notes = "Test notes";
         var description = "Test description";
         var created = DateTime.UtcNow.AddDays(-10);
@@ -248,7 +248,7 @@ public class SubsectionDaoTests
             SubsectionTypeId = subsectionTypeId,
             Name = name,
             Geometry = geometry,
-            AreaSqFt = areaSqFt,
+            AreaSquareFoot = areaSquareFoot,
             Notes = notes,
             Description = description,
             Created = created,
@@ -273,7 +273,7 @@ public class SubsectionDaoTests
             Assert.That(result.SubsectionTypeId, Is.EqualTo(subsectionTypeId));
             Assert.That(result.Name, Is.EqualTo(name));
             Assert.That(result.Geometry, Is.EqualTo(geometry));
-            Assert.That(result.AreaSqFt, Is.EqualTo(areaSqFt));
+            Assert.That(result.AreaSquareFoot, Is.EqualTo(areaSquareFoot));
             Assert.That(result.Notes, Is.EqualTo(notes));
             Assert.That(result.Description, Is.EqualTo(description));
             Assert.That(result.Created, Is.EqualTo(created));
@@ -305,13 +305,13 @@ public class SubsectionDaoTests
 
     #endregion GetByIdAsync Tests
 
-    #region GetByIdGardenPlotTypeAsync Tests
+    #region GetByGardenPlotIdAndSubsectionTypeIdAsync Tests
 
     /// <summary>
-    /// Tests that <see cref="SubsectionDao.GetByIdGardenPlotTypeAsync"/> returns the subsection found for the garden plot and type.
+    /// Tests that <see cref="SubsectionDao.GetByGardenPlotIdAndSubsectionTypeIdAsync"/> returns the subsection found for the garden plot and type.
     /// </summary>
     [Test]
-    public async Task GetByIdGardenPlotTypeAsync_ReturnsSubsection_SuccessTest()
+    public async Task GetByGardenPlotIdAndSubsectionTypeIdAsync_ReturnsSubsection_SuccessTest()
     {
         #region Setup
 
@@ -320,7 +320,7 @@ public class SubsectionDaoTests
         var subsectionTypeId = 3;
         var name = "Test Subsection by Type";
         var geometry = "POLYGON((0 0, 10 0, 10 10, 0 10, 0 0))";
-        var areaSqFt = 800m;
+        var areaSquareFoot = 800m;
         var notes = "Test notes";
         var description = "Test description";
         var created = DateTime.UtcNow.AddDays(-8);
@@ -333,7 +333,7 @@ public class SubsectionDaoTests
             SubsectionTypeId = subsectionTypeId,
             Name = name,
             Geometry = geometry,
-            AreaSqFt = areaSqFt,
+            AreaSquareFoot = areaSquareFoot,
             Notes = notes,
             Description = description,
             Created = created,
@@ -341,13 +341,13 @@ public class SubsectionDaoTests
         };
 
         _dapperWrapperMock.Setup(mock => mock.QueryFirstOrDefaultAsync<Subsection>(_dbConnectionMock.Object, _selectByGardenPlotAndTypeQuery,
-                DapperParameters.Matching(new { GardenPlotId = gardenPlotId, SectionTypeId = subsectionTypeId })))
+                DapperParameters.Matching(new { GardenPlotId = gardenPlotId, SubsectionTypeId = subsectionTypeId })))
             .ReturnsAsync(subsection)
             .Verifiable(Times.Once);
 
         #endregion Setup
 
-        var result = await _subsectionDao.GetByIdGardenPlotTypeAsync(gardenPlotId, subsectionTypeId, _dbTransactionMock.Object);
+        var result = await _subsectionDao.GetByGardenPlotIdAndSubsectionTypeIdAsync(gardenPlotId, subsectionTypeId, _dbTransactionMock.Object);
 
         Assert.That(result, Is.Not.Null);
 
@@ -358,7 +358,7 @@ public class SubsectionDaoTests
             Assert.That(result.SubsectionTypeId, Is.EqualTo(subsectionTypeId));
             Assert.That(result.Name, Is.EqualTo(name));
             Assert.That(result.Geometry, Is.EqualTo(geometry));
-            Assert.That(result.AreaSqFt, Is.EqualTo(areaSqFt));
+            Assert.That(result.AreaSquareFoot, Is.EqualTo(areaSquareFoot));
             Assert.That(result.Notes, Is.EqualTo(notes));
             Assert.That(result.Description, Is.EqualTo(description));
             Assert.That(result.Created, Is.EqualTo(created));
@@ -367,10 +367,10 @@ public class SubsectionDaoTests
     }
 
     /// <summary>
-    /// Tests that <see cref="SubsectionDao.GetByIdGardenPlotTypeAsync"/> returns null when no subsection is found.
+    /// Tests that <see cref="SubsectionDao.GetByGardenPlotIdAndSubsectionTypeIdAsync"/> returns null when no subsection is found.
     /// </summary>
     [Test]
-    public async Task GetByIdGardenPlotTypeAsync_ReturnsNullWhenNotExists_SuccessTest()
+    public async Task GetByGardenPlotIdAndSubsectionTypeIdAsync_ReturnsNullWhenNotExists_SuccessTest()
     {
         #region Setup
 
@@ -378,18 +378,18 @@ public class SubsectionDaoTests
         var subsectionTypeId = 3;
 
         _dapperWrapperMock.Setup(mock => mock.QueryFirstOrDefaultAsync<Subsection>(_dbConnectionMock.Object, _selectByGardenPlotAndTypeQuery,
-                DapperParameters.Matching(new { GardenPlotId = gardenPlotId, SectionTypeId = subsectionTypeId })))
+                DapperParameters.Matching(new { GardenPlotId = gardenPlotId, SubsectionTypeId = subsectionTypeId })))
             .ReturnsAsync((Subsection?)null)
             .Verifiable(Times.Once);
 
         #endregion Setup
 
-        var result = await _subsectionDao.GetByIdGardenPlotTypeAsync(gardenPlotId, subsectionTypeId, _dbTransactionMock.Object);
+        var result = await _subsectionDao.GetByGardenPlotIdAndSubsectionTypeIdAsync(gardenPlotId, subsectionTypeId, _dbTransactionMock.Object);
 
         Assert.That(result, Is.Null);
     }
 
-    #endregion GetByIdGardenPlotTypeAsync Tests
+    #endregion GetByGardenPlotIdAndSubsectionTypeIdAsync Tests
 
     #region GetByGeometryAsync Tests
 
@@ -406,7 +406,7 @@ public class SubsectionDaoTests
         var subsectionTypeId = 2;
         var name = "Test Subsection by Geometry";
         var geometry = "POLYGON((0 0, 10 0, 10 10, 0 10, 0 0))";
-        var areaSqFt = 1000m;
+        var areaSquareFoot = 1000m;
         var notes = "Test notes";
         var description = "Test description";
         var created = DateTime.UtcNow.AddDays(-5);
@@ -419,7 +419,7 @@ public class SubsectionDaoTests
             SubsectionTypeId = subsectionTypeId,
             Name = name,
             Geometry = geometry,
-            AreaSqFt = areaSqFt,
+            AreaSquareFoot = areaSquareFoot,
             Notes = notes,
             Description = description,
             Created = created,
@@ -444,7 +444,7 @@ public class SubsectionDaoTests
             Assert.That(result.SubsectionTypeId, Is.EqualTo(subsectionTypeId));
             Assert.That(result.Name, Is.EqualTo(name));
             Assert.That(result.Geometry, Is.EqualTo(geometry));
-            Assert.That(result.AreaSqFt, Is.EqualTo(areaSqFt));
+            Assert.That(result.AreaSquareFoot, Is.EqualTo(areaSquareFoot));
             Assert.That(result.Notes, Is.EqualTo(notes));
             Assert.That(result.Description, Is.EqualTo(description));
             Assert.That(result.Created, Is.EqualTo(created));
@@ -518,7 +518,7 @@ public class SubsectionDaoTests
         var subsectionTypeId = 4;
         var name = "East Raised Bed";
         var geometry = "POLYGON((0 0, 10 0, 10 10, 0 10, 0 0))";
-        var areaSqFt = 100m;
+        var areaSquareFoot = 100m;
         var notes = "Test notes";
         var description = "Test description";
 
@@ -530,7 +530,7 @@ public class SubsectionDaoTests
             SubsectionTypeId = subsectionTypeId,
             Name = name,
             Geometry = geometry,
-            AreaSqFt = areaSqFt,
+            AreaSquareFoot = areaSquareFoot,
             Notes = notes,
             Description = description,
         };
@@ -539,10 +539,10 @@ public class SubsectionDaoTests
                 DapperParameters.Matching(new
                 {
                     GardenPlotIdPreferred = gardenPlotId,
-                    SectionTypeId = subsectionTypeId,
+                    SubsectionTypeId = subsectionTypeId,
                     Name = name,
                     Geometry = geometry,
-                    AreaSqFt = areaSqFt,
+                    AreaSquareFoot = areaSquareFoot,
                     Notes = notes,
                     Description = description
                 })))
@@ -574,7 +574,7 @@ public class SubsectionDaoTests
         var subsectionTypeId = 5;
         var name = "Updated Subsection";
         var geometry = "POLYGON((0 0, 5 0, 5 5, 0 5, 0 0))";
-        var areaSqFt = 25m;
+        var areaSquareFoot = 25m;
         var notes = "Updated notes";
         var description = "Updated description";
 
@@ -585,20 +585,20 @@ public class SubsectionDaoTests
             SubsectionTypeId = subsectionTypeId,
             Name = name,
             Geometry = geometry,
-            AreaSqFt = areaSqFt,
+            AreaSquareFoot = areaSquareFoot,
             Notes = notes,
             Description = description,
         };
 
-        _dapperWrapperMock.Setup(mock => mock.ExecuteAwaitAsync(_dbConnectionMock.Object, _updateQuery,
+        _dapperWrapperMock.Setup(mock => mock.ExecuteAsync(_dbConnectionMock.Object, _updateQuery,
                 DapperParameters.Matching(new
                 {
                     Id = id,
                     GardenPlotIdPreferred = gardenPlotId,
-                    SectionTypeId = subsectionTypeId,
+                    SubsectionTypeId = subsectionTypeId,
                     Name = name,
                     Geometry = geometry,
-                    AreaSqFt = areaSqFt,
+                    AreaSquareFoot = areaSquareFoot,
                     Notes = notes,
                     Description = description
                 })))
@@ -635,15 +635,15 @@ public class SubsectionDaoTests
             Geometry = geometry,
         };
 
-        _dapperWrapperMock.Setup(mock => mock.ExecuteAwaitAsync(_dbConnectionMock.Object, _updateQuery,
+        _dapperWrapperMock.Setup(mock => mock.ExecuteAsync(_dbConnectionMock.Object, _updateQuery,
                 DapperParameters.Matching(new
                 {
                     Id = id,
                     GardenPlotIdPreferred = gardenPlotId,
-                    SectionTypeId = subsectionTypeId,
+                    SubsectionTypeId = subsectionTypeId,
                     Name = name,
                     Geometry = geometry,
-                    AreaSqFt = (decimal?)null,
+                    AreaSquareFoot = (decimal?)null,
                     Notes = (string?)null,
                     Description = (string?)null
                 })))
@@ -671,7 +671,7 @@ public class SubsectionDaoTests
 
         var id = Guid.NewGuid();
 
-        _dapperWrapperMock.Setup(mock => mock.ExecuteAwaitAsync(_dbConnectionMock.Object, _deleteQuery, DapperParameters.Matching(new { Id = id })))
+        _dapperWrapperMock.Setup(mock => mock.ExecuteAsync(_dbConnectionMock.Object, _deleteQuery, DapperParameters.Matching(new { Id = id })))
             .ReturnsAsync(1)
             .Verifiable(Times.Once);
 
@@ -692,7 +692,7 @@ public class SubsectionDaoTests
 
         var id = Guid.NewGuid();
 
-        _dapperWrapperMock.Setup(mock => mock.ExecuteAwaitAsync(_dbConnectionMock.Object, _deleteQuery, DapperParameters.Matching(new { Id = id })))
+        _dapperWrapperMock.Setup(mock => mock.ExecuteAsync(_dbConnectionMock.Object, _deleteQuery, DapperParameters.Matching(new { Id = id })))
             .ReturnsAsync(0)
             .Verifiable(Times.Once);
 

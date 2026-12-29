@@ -22,7 +22,7 @@ public class GardenPlot
     /// Gets or sets the total area size of the garden plot in square feet.
     /// This is a calculated value derived from subsection geometries, not required on creation.
     /// </summary>
-    public decimal? TotalAreaSqFt { get; set; } = null!;
+    public decimal? TotalAreaSquareFoot { get; set; } = null!;
 
     /// <summary>
     /// Gets or sets the angle (in degrees, 0-360 scale) from true north to reference direction.

@@ -16,7 +16,7 @@ public class GardenPlotDaoTests
             SELECT 
                 id AS {nameof(GardenPlot.Id)},
                 name AS {nameof(GardenPlot.Name)},
-                total_area_sqft AS {nameof(GardenPlot.TotalAreaSqFt)},
+                total_area_square_foot AS {nameof(GardenPlot.TotalAreaSquareFoot)},
                 true_north_degrees AS {nameof(GardenPlot.TrueNorthDegrees)},
                 latitude AS {nameof(GardenPlot.Latitude)},
                 longitude AS {nameof(GardenPlot.Longitude)},
@@ -36,12 +36,12 @@ public class GardenPlotDaoTests
             AND abs(longitude - @Longitude) < 0.1";
 
     private const string _insertQuery = $@"
-            INSERT INTO garden_plot (name, total_area_sqft, true_north_degrees, latitude, longitude, notes, description) 
-            VALUES (@Name, @TotalAreaSqFt, @TrueNorthDegrees, @Latitude, @Longitude, @Notes, @Description)
+            INSERT INTO garden_plot (name, total_area_square_foot, true_north_degrees, latitude, longitude, notes, description) 
+            VALUES (@Name, @TotalAreaSquareFoot, @TrueNorthDegrees, @Latitude, @Longitude, @Notes, @Description)
             RETURNING
                 id AS {nameof(GardenPlot.Id)},
                 name AS {nameof(GardenPlot.Name)},
-                total_area_sqft AS {nameof(GardenPlot.TotalAreaSqFt)},
+                total_area_square_foot AS {nameof(GardenPlot.TotalAreaSquareFoot)},
                 true_north_degrees AS {nameof(GardenPlot.TrueNorthDegrees)},
                 latitude AS {nameof(GardenPlot.Latitude)},
                 longitude AS {nameof(GardenPlot.Longitude)},
@@ -52,7 +52,7 @@ public class GardenPlotDaoTests
 
     private const string _updateQuery = @"
             UPDATE garden_plot 
-            SET name = @Name, total_area_sqft = @TotalAreaSqFt, true_north_degrees = @TrueNorthDegrees,
+            SET name = @Name, total_area_square_foot = @TotalAreaSquareFoot, true_north_degrees = @TrueNorthDegrees,
                 latitude = @Latitude, longitude = @Longitude, notes = @Notes, description = @Description, updated = NOW()
             WHERE id = @Id";
 
@@ -103,7 +103,7 @@ public class GardenPlotDaoTests
 
         var id1 = Guid.NewGuid();
         var name1 = "Test Garden Plot";
-        var totalAreaSqFt1 = 500m;
+        var totalAreaSquareFoot1 = 500m;
         var northDegrees1 = 45m;
         var latitude1 = 40.7128m;
         var longitude1 = -74.0060m;
@@ -114,7 +114,7 @@ public class GardenPlotDaoTests
 
         var id2 = Guid.NewGuid();
         var name2 = "Test Garden Plot 2";
-        var totalAreaSqFt2 = 750m;
+        var totalAreaSquareFoot2 = 750m;
         var northDegrees2 = 90m;
         var latitude2 = 40.8128m;
         var longitude2 = -74.1060m;
@@ -129,7 +129,7 @@ public class GardenPlotDaoTests
             {
                 Id = id1,
                 Name = name1,
-                TotalAreaSqFt = totalAreaSqFt1,
+                TotalAreaSquareFoot = totalAreaSquareFoot1,
                 TrueNorthDegrees = northDegrees1,
                 Latitude = latitude1,
                 Longitude = longitude1,
@@ -142,7 +142,7 @@ public class GardenPlotDaoTests
             {
                 Id = id2,
                 Name = name2,
-                TotalAreaSqFt = totalAreaSqFt2,
+                TotalAreaSquareFoot = totalAreaSquareFoot2,
                 TrueNorthDegrees = northDegrees2,
                 Latitude = latitude2,
                 Longitude = longitude2,
@@ -169,7 +169,7 @@ public class GardenPlotDaoTests
         Assert.Multiple(() =>
         {
             Assert.That(gardenPlot1Result.Name, Is.EqualTo(name1));
-            Assert.That(gardenPlot1Result.TotalAreaSqFt, Is.EqualTo(totalAreaSqFt1));
+            Assert.That(gardenPlot1Result.TotalAreaSquareFoot, Is.EqualTo(totalAreaSquareFoot1));
             Assert.That(gardenPlot1Result.TrueNorthDegrees, Is.EqualTo(northDegrees1));
             Assert.That(gardenPlot1Result.Latitude, Is.EqualTo(latitude1));
             Assert.That(gardenPlot1Result.Longitude, Is.EqualTo(longitude1));
@@ -185,7 +185,7 @@ public class GardenPlotDaoTests
         Assert.Multiple(() =>
         {
             Assert.That(gardenPlot2Result.Name, Is.EqualTo(name2));
-            Assert.That(gardenPlot2Result.TotalAreaSqFt, Is.EqualTo(totalAreaSqFt2));
+            Assert.That(gardenPlot2Result.TotalAreaSquareFoot, Is.EqualTo(totalAreaSquareFoot2));
             Assert.That(gardenPlot2Result.TrueNorthDegrees, Is.EqualTo(northDegrees2));
             Assert.That(gardenPlot2Result.Latitude, Is.EqualTo(latitude2));
             Assert.That(gardenPlot2Result.Longitude, Is.EqualTo(longitude2));
@@ -229,7 +229,7 @@ public class GardenPlotDaoTests
 
         var id = Guid.NewGuid();
         var name = "Test Garden Plot";
-        var totalAreaSqFt = 500m;
+        var totalAreaSquareFoot = 500m;
         var northDegrees = 45m;
         var latitude = 40.7128m;
         var longitude = -74.0060m;
@@ -242,7 +242,7 @@ public class GardenPlotDaoTests
         {
             Id = id,
             Name = name,
-            TotalAreaSqFt = totalAreaSqFt,
+            TotalAreaSquareFoot = totalAreaSquareFoot,
             TrueNorthDegrees = northDegrees,
             Latitude = latitude,
             Longitude = longitude,
@@ -267,7 +267,7 @@ public class GardenPlotDaoTests
         {
             Assert.That(result.Id, Is.EqualTo(id));
             Assert.That(result.Name, Is.EqualTo(name));
-            Assert.That(result.TotalAreaSqFt, Is.EqualTo(totalAreaSqFt));
+            Assert.That(result.TotalAreaSquareFoot, Is.EqualTo(totalAreaSquareFoot));
             Assert.That(result.TrueNorthDegrees, Is.EqualTo(northDegrees));
             Assert.That(result.Latitude, Is.EqualTo(latitude));
             Assert.That(result.Longitude, Is.EqualTo(longitude));
@@ -318,7 +318,7 @@ public class GardenPlotDaoTests
 
         var id = Guid.NewGuid();
         var name = "Test Garden Plot";
-        var totalAreaSqFt = 500m;
+        var totalAreaSquareFoot = 500m;
         var northDegrees = 45m;
         var latitude = 40.7138m;
         var longitude = -74.0050m;
@@ -331,7 +331,7 @@ public class GardenPlotDaoTests
         {
             Id = id,
             Name = name,
-            TotalAreaSqFt = totalAreaSqFt,
+            TotalAreaSquareFoot = totalAreaSquareFoot,
             TrueNorthDegrees = northDegrees,
             Latitude = latitude,
             Longitude = longitude,
@@ -356,7 +356,7 @@ public class GardenPlotDaoTests
         {
             Assert.That(result.Id, Is.EqualTo(id));
             Assert.That(result.Name, Is.EqualTo(name));
-            Assert.That(result.TotalAreaSqFt, Is.EqualTo(totalAreaSqFt));
+            Assert.That(result.TotalAreaSquareFoot, Is.EqualTo(totalAreaSquareFoot));
             Assert.That(result.TrueNorthDegrees, Is.EqualTo(northDegrees));
             Assert.That(result.Latitude, Is.EqualTo(latitude));
             Assert.That(result.Longitude, Is.EqualTo(longitude));
@@ -404,7 +404,7 @@ public class GardenPlotDaoTests
 
         var generatedId = Guid.NewGuid();
         var name = "Backyard";
-        var totalAreaSqFt = 500m;
+        var totalAreaSquareFoot = 500m;
         var northDegrees = 45m;
         var latitude = 40.7128m;
         var longitude = -74.0060m;
@@ -416,7 +416,7 @@ public class GardenPlotDaoTests
         {
             Id = Guid.NewGuid(),
             Name = name,
-            TotalAreaSqFt = totalAreaSqFt,
+            TotalAreaSquareFoot = totalAreaSquareFoot,
             TrueNorthDegrees = northDegrees,
             Latitude = latitude,
             Longitude = longitude,
@@ -428,7 +428,7 @@ public class GardenPlotDaoTests
                 DapperParameters.Matching(new
                 {
                     Name = name,
-                    TotalAreaSqFt = totalAreaSqFt,
+                    TotalAreaSquareFoot = totalAreaSquareFoot,
                     TrueNorthDegrees = northDegrees,
                     Latitude = latitude,
                     Longitude = longitude,
@@ -460,7 +460,7 @@ public class GardenPlotDaoTests
 
         var id = Guid.NewGuid();
         var name = "Updated Garden Plot";
-        var totalAreaSqFt = 600m;
+        var totalAreaSquareFoot = 600m;
         var northDegrees = 50m;
         var latitude = 40.7200m;
         var longitude = -74.0100m;
@@ -471,7 +471,7 @@ public class GardenPlotDaoTests
         {
             Id = id,
             Name = name,
-            TotalAreaSqFt = totalAreaSqFt,
+            TotalAreaSquareFoot = totalAreaSquareFoot,
             TrueNorthDegrees = northDegrees,
             Latitude = latitude,
             Longitude = longitude,
@@ -479,12 +479,12 @@ public class GardenPlotDaoTests
             Description = description,
         };
 
-        _dapperWrapperMock.Setup(mock => mock.ExecuteAwaitAsync(_dbConnectionMock.Object, _updateQuery,
+        _dapperWrapperMock.Setup(mock => mock.ExecuteAsync(_dbConnectionMock.Object, _updateQuery,
                 DapperParameters.Matching(new
                 {
                     Id = id,
                     Name = name,
-                    TotalAreaSqFt = totalAreaSqFt,
+                    TotalAreaSquareFoot = totalAreaSquareFoot,
                     TrueNorthDegrees = northDegrees,
                     Latitude = latitude,
                     Longitude = longitude,
@@ -514,12 +514,12 @@ public class GardenPlotDaoTests
 
         var gardenPlot = new GardenPlot { Id = id, Name = name };
 
-        _dapperWrapperMock.Setup(mock => mock.ExecuteAwaitAsync(_dbConnectionMock.Object, _updateQuery,
+        _dapperWrapperMock.Setup(mock => mock.ExecuteAsync(_dbConnectionMock.Object, _updateQuery,
                 DapperParameters.Matching(new
                 {
                     Id = id,
                     Name = name,
-                    TotalAreaSqFt = (decimal?)null,
+                    TotalAreaSquareFoot = (decimal?)null,
                     TrueNorthDegrees = (decimal?)null,
                     Latitude = (decimal?)null,
                     Longitude = (decimal?)null,
@@ -550,7 +550,7 @@ public class GardenPlotDaoTests
 
         var id = Guid.NewGuid();
 
-        _dapperWrapperMock.Setup(mock => mock.ExecuteAwaitAsync(_dbConnectionMock.Object, _deleteQuery, DapperParameters.Matching(new { Id = id })))
+        _dapperWrapperMock.Setup(mock => mock.ExecuteAsync(_dbConnectionMock.Object, _deleteQuery, DapperParameters.Matching(new { Id = id })))
             .ReturnsAsync(1)
             .Verifiable(Times.Once);
 
@@ -571,7 +571,7 @@ public class GardenPlotDaoTests
 
         var id = Guid.NewGuid();
 
-        _dapperWrapperMock.Setup(mock => mock.ExecuteAwaitAsync(_dbConnectionMock.Object, _deleteQuery, DapperParameters.Matching(new { Id = id })))
+        _dapperWrapperMock.Setup(mock => mock.ExecuteAsync(_dbConnectionMock.Object, _deleteQuery, DapperParameters.Matching(new { Id = id })))
             .ReturnsAsync(0)
             .Verifiable(Times.Once);
 

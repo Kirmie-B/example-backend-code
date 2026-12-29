@@ -250,13 +250,13 @@ public class SubsectionRepositoryTests
 
     #endregion DeleteAsync Tests
 
-    #region GetByIdGardenPlotTypeAsync Tests
+    #region GetByGardenPlotIdAndSubsectionTypeIdAsync Tests
 
     /// <summary>
-    /// Tests that <see cref="SubsectionRepository.GetByIdGardenPlotTypeAsync"/> returns a list containing the subsection that is found.
+    /// Tests that <see cref="SubsectionRepository.GetByGardenPlotIdAndSubsectionTypeIdAsync"/> returns a list containing the subsection that is found.
     /// </summary>
     [Test]
-    public async Task GetByIdGardenPlotTypeAsync_ReturnsListWithSubsection_SuccessTest()
+    public async Task GetByGardenPlotIdAndSubsectionTypeIdAsync_ReturnsListWithSubsection_SuccessTest()
     {
         #region Setup
 
@@ -264,41 +264,41 @@ public class SubsectionRepositoryTests
         var subsectionTypeId = 4;
         var subsection = new Subsection();
 
-        _subsectionDaoMock.Setup(mock => mock.GetByIdGardenPlotTypeAsync(gardenPlotId, subsectionTypeId, _dbTransactionMock.Object))
+        _subsectionDaoMock.Setup(mock => mock.GetByGardenPlotIdAndSubsectionTypeIdAsync(gardenPlotId, subsectionTypeId, _dbTransactionMock.Object))
             .ReturnsAsync(subsection)
             .Verifiable(Times.Once);
 
         #endregion Setup
 
-        var result = await _subsectionRepository.GetByIdGardenPlotTypeAsync(gardenPlotId, subsectionTypeId, _dbTransactionMock.Object);
+        var result = await _subsectionRepository.GetByGardenPlotIdAndSubsectionTypeIdAsync(gardenPlotId, subsectionTypeId, _dbTransactionMock.Object);
 
         Assert.That(result, Has.Count.EqualTo(1));
         Assert.That(result[0], Is.SameAs(subsection));
     }
 
     /// <summary>
-    /// Tests that <see cref="SubsectionRepository.GetByIdGardenPlotTypeAsync"/> returns an empty list when no subsection is found.
+    /// Tests that <see cref="SubsectionRepository.GetByGardenPlotIdAndSubsectionTypeIdAsync"/> returns an empty list when no subsection is found.
     /// </summary>
     [Test]
-    public async Task GetByIdGardenPlotTypeAsync_ReturnsEmptyListWhenNotExists_SuccessTest()
+    public async Task GetByGardenPlotIdAndSubsectionTypeIdAsync_ReturnsEmptyListWhenNotExists_SuccessTest()
     {
         #region Setup
 
         var gardenPlotId = Guid.NewGuid();
         var subsectionTypeId = 4;
 
-        _subsectionDaoMock.Setup(mock => mock.GetByIdGardenPlotTypeAsync(gardenPlotId, subsectionTypeId, _dbTransactionMock.Object))
+        _subsectionDaoMock.Setup(mock => mock.GetByGardenPlotIdAndSubsectionTypeIdAsync(gardenPlotId, subsectionTypeId, _dbTransactionMock.Object))
             .ReturnsAsync((Subsection?)null)
             .Verifiable(Times.Once);
 
         #endregion Setup
 
-        var result = await _subsectionRepository.GetByIdGardenPlotTypeAsync(gardenPlotId, subsectionTypeId, _dbTransactionMock.Object);
+        var result = await _subsectionRepository.GetByGardenPlotIdAndSubsectionTypeIdAsync(gardenPlotId, subsectionTypeId, _dbTransactionMock.Object);
 
         Assert.That(result, Is.Empty);
     }
 
-    #endregion GetByIdGardenPlotTypeAsync Tests
+    #endregion GetByGardenPlotIdAndSubsectionTypeIdAsync Tests
 
     #region GetByGeometryAsync Tests
 

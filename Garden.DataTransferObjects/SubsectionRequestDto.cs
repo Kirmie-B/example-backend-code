@@ -41,7 +41,7 @@ public class SubsectionRequestDto
 	/// Gets or sets the calculated or manually estimated area in square feet, or null if not yet known.
 	/// </summary>
 	[DataMember]
-	public decimal? AreaSqft { get; set; }
+	public decimal? AreaSquareFoot { get; set; }
 
 	/// <summary>
 	/// Gets or sets user-editable notes about this specific subsection area.

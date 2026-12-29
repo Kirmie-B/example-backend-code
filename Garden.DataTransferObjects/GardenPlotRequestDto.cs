@@ -19,7 +19,7 @@ public class GardenPlotRequestDto
 	/// Use null if not precisely known or easily measurable.
 	/// </summary>
 	[DataMember]
-	public decimal? TotalAreaSqft { get; set; }
+	public decimal? TotalAreaSquareFoot { get; set; }
 
 	/// <summary>
 	/// Gets or sets the angle (in degrees, 0-360) from true north to reference direction.

@@ -54,37 +54,37 @@ public class SubsectionController : ControllerBase
     /// <summary>
     /// Create a new subsection.
     /// </summary>
-    /// <param name="subsection">The request DTO.</param>
+    /// <param name="requestDto">The request DTO.</param>
     /// <returns>The created subsection with 201 status.</returns>
     [HttpPost]
-    public async Task<ActionResult<SubsectionResponseDto>> CreateAsync(SubsectionRequestDto subsection)
+    public async Task<ActionResult<SubsectionResponseDto>> CreateAsync(SubsectionRequestDto requestDto)
     {
-        if (!Guid.TryParse(subsection.GardenPlotIdPreferred, out var gardenPlotId))
+        if (!Guid.TryParse(requestDto.GardenPlotIdPreferred, out var gardenPlotId))
             return BadRequest("The garden plot ID must be a valid GUID.");
 
-        var created = await _subsectionService.CreateAsync(SubsectionDtoConverter.ConvertToModel(subsection, gardenPlotId));
-        return CreatedAtAction(nameof(GetByIdAsync), new { id = created.Id }, SubsectionDtoConverter.ConvertToDto(created));
+        var createdSubsection = await _subsectionService.CreateAsync(SubsectionDtoConverter.ConvertToModel(requestDto, gardenPlotId));
+        return CreatedAtAction(nameof(GetByIdAsync), new { id = createdSubsection.Id }, SubsectionDtoConverter.ConvertToDto(createdSubsection));
     }
 
     /// <summary>
     /// Update an existing subsection.
     /// </summary>
     /// <param name="id">The subsection ID.</param>
-    /// <param name="subsection">The request DTO with updated data.</param>
+    /// <param name="requestDto">The request DTO with updated data.</param>
     /// <returns>The updated subsection or 404 if not found.</returns>
     [HttpPut("{id}")]
-    public async Task<ActionResult<SubsectionResponseDto>> UpdateAsync(Guid id, SubsectionRequestDto subsection)
+    public async Task<ActionResult<SubsectionResponseDto>> UpdateAsync(Guid id, SubsectionRequestDto requestDto)
     {
-        if (!Guid.TryParse(subsection.GardenPlotIdPreferred, out var gardenPlotId))
+        if (!Guid.TryParse(requestDto.GardenPlotIdPreferred, out var gardenPlotId))
             return BadRequest("The garden plot ID must be a valid GUID.");
 
-        var updated = await _subsectionService.UpdateAsync(SubsectionDtoConverter.ConvertToModel(subsection, gardenPlotId, existingId: id));
-        if (updated == null)
+        var updatedSubsection = await _subsectionService.UpdateAsync(SubsectionDtoConverter.ConvertToModel(requestDto, gardenPlotId, existingId: id));
+        if (updatedSubsection == null)
         {
             return NotFound();
         }
 
-        return Ok(SubsectionDtoConverter.ConvertToDto(updated));
+        return Ok(SubsectionDtoConverter.ConvertToDto(updatedSubsection));
     }
 
     /// <summary>
@@ -95,8 +95,8 @@ public class SubsectionController : ControllerBase
     [HttpDelete("{id}")]
     public async Task<ActionResult> DeleteAsync(Guid id)
     {
-        var deleted = await _subsectionService.DeleteAsync(id);
-        if (!deleted)
+        var isDeleted = await _subsectionService.DeleteAsync(id);
+        if (!isDeleted)
         {
             return NotFound();
         }

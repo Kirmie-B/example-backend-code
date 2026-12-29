@@ -40,7 +40,7 @@ public class Subsection
 	/// Gets or sets the calculated or manually estimated area of this subsection in square feet.
 	/// Use null if not yet calculated.
 	/// </summary>
-	public decimal? AreaSqFt { get; set; }
+	public decimal? AreaSquareFoot { get; set; }
 
 	/// <summary>
 	/// Gets or sets user-editable notes about this specific subsection area.

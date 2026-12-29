@@ -30,7 +30,7 @@ public interface ISubsectionDao
     /// <param name="subsectionTypeId">The ID of the subsection type.</param>
     /// <param name="dbTransaction">The database transaction to use for this call.</param>
     /// <returns>The subsection if found, otherwise null.</returns>
-    Task<Subsection?> GetByIdGardenPlotTypeAsync(Guid gardenPlotId, int subsectionTypeId, IDbTransaction dbTransaction);
+    Task<Subsection?> GetByGardenPlotIdAndSubsectionTypeIdAsync(Guid gardenPlotId, int subsectionTypeId, IDbTransaction dbTransaction);
 
     /// <summary>
     /// Get a subsection by its WKT geometry string.

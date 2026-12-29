@@ -14,7 +14,7 @@ namespace Garden.DataAccess.Tests;
 [FixtureLifeCycle(LifeCycle.InstancePerTestCase)]
 public class SunlightNeedDaoTests
 {
-    private SunlightNeedDao _SunlightNeedDao;
+    private SunlightNeedDao _sunlightNeedDao;
 
     private readonly Mock<IDapperWrapper> _dapperWrapperMock;
     private readonly Mock<IDbTransaction> _dbTransactionMock;
@@ -31,7 +31,7 @@ public class SunlightNeedDaoTests
 
         _dbTransactionMock.Setup(mock => mock.Connection).Returns(_dbConnectionMock.Object);
 
-        _SunlightNeedDao = new SunlightNeedDao(_dapperWrapperMock.Object);
+        _sunlightNeedDao = new SunlightNeedDao(_dapperWrapperMock.Object);
     }
 
     /// <summary>
@@ -92,7 +92,7 @@ public class SunlightNeedDaoTests
 
         #endregion Setup
 
-        var result = await _SunlightNeedDao.GetAllSunlightNeeds(_dbTransactionMock.Object);
+        var result = await _sunlightNeedDao.GetAllSunlightNeeds(_dbTransactionMock.Object);
 
         Assert.That(result, Is.Not.Null);
         Assert.That(result.Count, Is.EqualTo(2));
@@ -139,7 +139,7 @@ public class SunlightNeedDaoTests
 
         #endregion Setup
 
-        var result = await _SunlightNeedDao.GetAllSunlightNeeds(_dbTransactionMock.Object);
+        var result = await _sunlightNeedDao.GetAllSunlightNeeds(_dbTransactionMock.Object);
 
         Assert.That(result, Is.Empty);
     }
