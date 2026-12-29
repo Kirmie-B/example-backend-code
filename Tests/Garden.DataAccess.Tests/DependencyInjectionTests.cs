@@ -13,7 +13,8 @@ public class DependencyInjectionTests
     #region AddDataAccessObjects Tests
 
     /// <summary>
-    /// Tests that <see cref="DependencyInjection.AddDataAccessObjects"/> registers the Dapper wrapper and every DAO that is used.
+    /// Tests that <see cref="DependencyInjection.AddDataAccessObjects"/> registers the database context, the Dapper wrapper and every DAO that is used.
+    /// The database context must stay scoped, because requests that share a connection fail.
     /// </summary>
     [Test]
     public void AddDataAccessObjects_RegistersAllDataAccessObjects_SuccessTest()
@@ -24,6 +25,7 @@ public class DependencyInjectionTests
 
         var expectedRegistrations = new List<(Type, Type?, ServiceLifetime)>
         {
+            (typeof(IDapperDbContext), typeof(DapperDbContext), ServiceLifetime.Scoped),
             (typeof(IDapperWrapper), typeof(DapperWrapper), ServiceLifetime.Scoped),
             (typeof(IPlantTypeDao), typeof(PlantTypeDao), ServiceLifetime.Scoped),
             (typeof(IGardenPlotDao), typeof(GardenPlotDao), ServiceLifetime.Scoped),

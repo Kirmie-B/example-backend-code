@@ -8,6 +8,8 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddDataAccessObjects(this IServiceCollection services)
     {
+        // Scoped so that each request gets its own connection.
+        services.AddScoped<IDapperDbContext, DapperDbContext>();
         services.AddScoped<IDapperWrapper, DapperWrapper>();
 
         // Add data acces objects

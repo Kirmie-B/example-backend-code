@@ -2,6 +2,7 @@ using Garden.DataAccess;
 using Garden.Repositories;
 using Garden.Repositories.Interfaces;
 using Garden.Services.Interfaces;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Moq;
 
@@ -54,10 +55,10 @@ public class DependencyInjectionTests
         #region Setup
 
         var services = new ServiceCollection();
-        var dapperDbContextMock = new Mock<IDapperDbContext>(MockBehavior.Strict);
+        var configurationMock = new Mock<IConfiguration>(MockBehavior.Strict);
 
-        // The application registers the database context itself.
-        services.AddSingleton(dapperDbContextMock.Object);
+        // The application framework provides the configuration that the database context needs.
+        services.AddSingleton(configurationMock.Object);
         services.AddDataAccessObjects();
         services.AddServices();
 
