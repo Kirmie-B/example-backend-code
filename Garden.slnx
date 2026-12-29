@@ -1,0 +1,16 @@
+<Solution>
+  <Folder Name="/Tests/">
+    <Project Path="Tests/Garden.DataAccess.Tests/Garden.DataAccess.Tests.csproj" />
+    <Project Path="Tests/Garden.Repositories.Tests/Garden.Repositories.Tests.csproj" />
+    <Project Path="Tests/Garden.Services.Tests/Garden.Services.Tests.csproj" />
+    <Project Path="Tests/Garden.Web.Tests/Garden.Web.Tests.csproj" />
+  </Folder>
+  <Project Path="Garden.BusinessLogic/Garden.BusinessLogic.csproj" />
+  <Project Path="Garden.DataAccess/Garden.DataAccess.csproj" />
+  <Project Path="Garden.DataTransferObjects/Garden.DataTransferObjects.csproj" />
+  <Project Path="Garden.ExternalDataTransferObjects/Garden.ExternalDataTransferObjects.csproj" />
+  <Project Path="Garden.Models/Garden.Models.csproj" />
+  <Project Path="Garden.Repositories/Garden.Repositories.csproj" />
+  <Project Path="Garden.Services/Garden.Services.csproj" />
+  <Project Path="Garden.Web/Garden.Web.csproj" />
+</Solution>

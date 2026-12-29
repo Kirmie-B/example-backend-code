@@ -4,7 +4,7 @@ This Git repository is being created as an example of backend code that is based
 
 ## Solution Structure
 
-Below is a basic explanation of the project structure in the solution (not currently using a solution). All projects must have their own test project in the Tests folder.
+Below is a basic explanation of the project structure in the solution (Garden.slnx). All projects must have their own test project in the Tests folder.
 
 ### Garden:
 
