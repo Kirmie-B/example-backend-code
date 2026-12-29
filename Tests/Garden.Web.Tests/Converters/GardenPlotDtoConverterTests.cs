@@ -47,7 +47,7 @@ public class GardenPlotDtoConverterTests
         {
             Assert.That(result.Id, Is.EqualTo(Guid.Empty));
             Assert.That(result.Name, Is.EqualTo(name));
-            Assert.That(result.TotalAreaSqft, Is.EqualTo(totalAreaSqft));
+            Assert.That(result.TotalAreaSqFt, Is.EqualTo(totalAreaSqft));
             Assert.That(result.TrueNorthDegrees, Is.EqualTo(trueNorthDegrees));
             Assert.That(result.Latitude, Is.EqualTo(latitude));
             Assert.That(result.Longitude, Is.EqualTo(longitude));
@@ -79,7 +79,7 @@ public class GardenPlotDtoConverterTests
         {
             Assert.That(result.Id, Is.EqualTo(Guid.Empty));
             Assert.That(result.Name, Is.EqualTo(name));
-            Assert.That(result.TotalAreaSqft, Is.Null);
+            Assert.That(result.TotalAreaSqFt, Is.Null);
             Assert.That(result.TrueNorthDegrees, Is.Null);
             Assert.That(result.Latitude, Is.Null);
             Assert.That(result.Longitude, Is.Null);
@@ -124,7 +124,7 @@ public class GardenPlotDtoConverterTests
         {
             Assert.That(result.Id, Is.EqualTo(existingId));
             Assert.That(result.Name, Is.EqualTo(name));
-            Assert.That(result.TotalAreaSqft, Is.EqualTo(totalAreaSqft));
+            Assert.That(result.TotalAreaSqFt, Is.EqualTo(totalAreaSqft));
             Assert.That(result.TrueNorthDegrees, Is.EqualTo(trueNorthDegrees));
             Assert.That(result.Latitude, Is.EqualTo(latitude));
             Assert.That(result.Longitude, Is.EqualTo(longitude));
@@ -162,7 +162,7 @@ public class GardenPlotDtoConverterTests
             Created = created,
             Updated = updated,
             Name = name,
-            TotalAreaSqft = totalAreaSqft,
+            TotalAreaSqFt = totalAreaSqft,
             TrueNorthDegrees = trueNorthDegrees,
             Latitude = latitude,
             Longitude = longitude,
@@ -265,7 +265,7 @@ public class GardenPlotDtoConverterTests
                 Created = created1,
                 Updated = updated1,
                 Name = name1,
-                TotalAreaSqft = totalAreaSqft1,
+                TotalAreaSqFt = totalAreaSqft1,
                 TrueNorthDegrees = trueNorthDegrees1,
                 Latitude = latitude1,
                 Longitude = longitude1,
@@ -278,7 +278,7 @@ public class GardenPlotDtoConverterTests
                 Created = created2,
                 Updated = updated2,
                 Name = name2,
-                TotalAreaSqft = totalAreaSqft2,
+                TotalAreaSqFt = totalAreaSqft2,
                 TrueNorthDegrees = trueNorthDegrees2,
                 Latitude = latitude2,
                 Longitude = longitude2,

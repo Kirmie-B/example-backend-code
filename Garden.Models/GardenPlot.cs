@@ -25,31 +25,11 @@ public class GardenPlot
     public decimal? TotalAreaSqFt { get; set; } = null!;
 
     /// <summary>
-    /// Gets or sets the total area size of the garden plot in square feet (camelCase alias).
-    /// </summary>
-    public decimal? TotalAreaSqft 
-    { 
-        get => TotalAreaSqFt;
-        set => TotalAreaSqFt = value; 
-    }
-
-    /// <summary>
     /// Gets or sets the angle (in degrees, 0-360 scale) from true north to reference direction.
     /// This allows garden layouts to be rectangular but rotated from cardinal directions.
     /// Example: 0° = true north is straight up on maps, 90° = east is right, 180° = south, 270° = west.
     /// </summary>
     public decimal? TrueNorthDegrees { get; set; }
-
-    /// <summary>
-    /// Gets or sets the angle (in degrees, 0-360 scale) from true north to reference direction.
-    /// Alias for database compatibility.
-    /// Example: 0° = true north is straight up on maps, 90° = east is right, 180° = south, 270° = west.
-    /// </summary>
-    public decimal? NorthDegrees 
-    { 
-        get => TrueNorthDegrees; 
-        set => TrueNorthDegrees = value; 
-    }
 
     /// <summary>
     /// Gets or sets the GPS latitude coordinate in decimal degrees.

@@ -32,7 +32,7 @@ public class GardenPlotDao : IGardenPlotDao
                 id AS {nameof(GardenPlot.Id)},
                 name AS {nameof(GardenPlot.Name)},
                 total_area_sqft AS {nameof(GardenPlot.TotalAreaSqFt)},
-                true_north_degrees AS {nameof(GardenPlot.NorthDegrees)},
+                true_north_degrees AS {nameof(GardenPlot.TrueNorthDegrees)},
                 latitude AS {nameof(GardenPlot.Latitude)},
                 longitude AS {nameof(GardenPlot.Longitude)},
                 notes AS {nameof(GardenPlot.Notes)},
@@ -58,7 +58,7 @@ public class GardenPlotDao : IGardenPlotDao
                 id AS {nameof(GardenPlot.Id)},
                 name AS {nameof(GardenPlot.Name)},
                 total_area_sqft AS {nameof(GardenPlot.TotalAreaSqFt)},
-                true_north_degrees AS {nameof(GardenPlot.NorthDegrees)},
+                true_north_degrees AS {nameof(GardenPlot.TrueNorthDegrees)},
                 latitude AS {nameof(GardenPlot.Latitude)},
                 longitude AS {nameof(GardenPlot.Longitude)},
                 notes AS {nameof(GardenPlot.Notes)},
@@ -86,7 +86,7 @@ public class GardenPlotDao : IGardenPlotDao
                 id AS {nameof(GardenPlot.Id)},
                 name AS {nameof(GardenPlot.Name)},
                 total_area_sqft AS {nameof(GardenPlot.TotalAreaSqFt)},
-                true_north_degrees AS {nameof(GardenPlot.NorthDegrees)},
+                true_north_degrees AS {nameof(GardenPlot.TrueNorthDegrees)},
                 latitude AS {nameof(GardenPlot.Latitude)},
                 longitude AS {nameof(GardenPlot.Longitude)},
                 notes AS {nameof(GardenPlot.Notes)},
@@ -113,12 +113,12 @@ public class GardenPlotDao : IGardenPlotDao
     {
         var sqlQuery = $@"
             INSERT INTO garden_plot (name, total_area_sqft, true_north_degrees, latitude, longitude, notes, description) 
-            VALUES (@Name, @TotalAreaSqFt, @NorthDegrees, @Latitude, @Longitude, @Notes, @Description)
+            VALUES (@Name, @TotalAreaSqFt, @TrueNorthDegrees, @Latitude, @Longitude, @Notes, @Description)
             RETURNING
                 id AS {nameof(GardenPlot.Id)},
                 name AS {nameof(GardenPlot.Name)},
                 total_area_sqft AS {nameof(GardenPlot.TotalAreaSqFt)},
-                true_north_degrees AS {nameof(GardenPlot.NorthDegrees)},
+                true_north_degrees AS {nameof(GardenPlot.TrueNorthDegrees)},
                 latitude AS {nameof(GardenPlot.Latitude)},
                 longitude AS {nameof(GardenPlot.Longitude)},
                 notes AS {nameof(GardenPlot.Notes)},
@@ -126,7 +126,7 @@ public class GardenPlotDao : IGardenPlotDao
                 created AS {nameof(GardenPlot.Created)},
                 updated AS {nameof(GardenPlot.Updated)}";
 
-        var result = await _dapperWrapper.QueryFirstOrDefaultAsync<GardenPlot>(dbTransaction.Connection!, sqlQuery, new { Name = gardenPlot.Name, TotalAreaSqFt = gardenPlot.TotalAreaSqFt, NorthDegrees = gardenPlot.NorthDegrees, Latitude = gardenPlot.Latitude, Longitude = gardenPlot.Longitude, Notes = gardenPlot.Notes, Description = gardenPlot.Description });
+        var result = await _dapperWrapper.QueryFirstOrDefaultAsync<GardenPlot>(dbTransaction.Connection!, sqlQuery, new { Name = gardenPlot.Name, TotalAreaSqFt = gardenPlot.TotalAreaSqFt, TrueNorthDegrees = gardenPlot.TrueNorthDegrees, Latitude = gardenPlot.Latitude, Longitude = gardenPlot.Longitude, Notes = gardenPlot.Notes, Description = gardenPlot.Description });
         return result;
     }
 
@@ -140,11 +140,11 @@ public class GardenPlotDao : IGardenPlotDao
     {
         var sqlQuery = $@"
             UPDATE garden_plot 
-            SET name = @Name, total_area_sqft = @TotalAreaSqFt, true_north_degrees = @NorthDegrees,
+            SET name = @Name, total_area_sqft = @TotalAreaSqFt, true_north_degrees = @TrueNorthDegrees,
                 latitude = @Latitude, longitude = @Longitude, notes = @Notes, description = @Description, updated = NOW()
             WHERE id = @Id";
 
-        var result = await _dapperWrapper.ExecuteAwaitAsync(dbTransaction.Connection!, sqlQuery, new { Id = gardenPlot.Id, Name = gardenPlot.Name, TotalAreaSqFt = gardenPlot.TotalAreaSqFt, NorthDegrees = gardenPlot.NorthDegrees, Latitude = gardenPlot.Latitude, Longitude = gardenPlot.Longitude, Notes = gardenPlot.Notes, Description = gardenPlot.Description });
+        var result = await _dapperWrapper.ExecuteAwaitAsync(dbTransaction.Connection!, sqlQuery, new { Id = gardenPlot.Id, Name = gardenPlot.Name, TotalAreaSqFt = gardenPlot.TotalAreaSqFt, TrueNorthDegrees = gardenPlot.TrueNorthDegrees, Latitude = gardenPlot.Latitude, Longitude = gardenPlot.Longitude, Notes = gardenPlot.Notes, Description = gardenPlot.Description });
         return result > 0;
     }
 

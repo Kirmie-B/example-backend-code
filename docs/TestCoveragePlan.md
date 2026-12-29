@@ -92,7 +92,6 @@ The DAO tests compare the exact SQL text, so they currently pass on SQL that sho
 ### 14. Add: small gaps
 
 - Empty list tests for the five older DAOs and `PlantTypeService`.
-- A `Garden.Models.Tests` project covering the `GardenPlot` alias properties (`TotalAreaSqft` and `NorthDegrees`), unless the aliases are removed instead.
 
 ## Not planned
 

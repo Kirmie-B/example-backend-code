@@ -18,7 +18,7 @@ public static class GardenPlotDtoConverter
         return new GardenPlot
         {
             Name = requestDto.Name,
-            TotalAreaSqft = requestDto.TotalAreaSqft,
+            TotalAreaSqFt = requestDto.TotalAreaSqft,
             TrueNorthDegrees = requestDto.TrueNorthDegrees,
             Latitude = requestDto.Latitude,
             Longitude = requestDto.Longitude,
@@ -52,7 +52,7 @@ public static class GardenPlotDtoConverter
         {
             Id = gardenPlot.Id,
             Name = gardenPlot.Name,
-            TotalAreaSqft = gardenPlot.TotalAreaSqft,
+            TotalAreaSqft = gardenPlot.TotalAreaSqFt,
             TrueNorthDegrees = gardenPlot.TrueNorthDegrees,
             Latitude = gardenPlot.Latitude,
             Longitude = gardenPlot.Longitude,

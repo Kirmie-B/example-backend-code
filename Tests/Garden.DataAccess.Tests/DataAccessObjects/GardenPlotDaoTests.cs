@@ -17,7 +17,7 @@ public class GardenPlotDaoTests
                 id AS {nameof(GardenPlot.Id)},
                 name AS {nameof(GardenPlot.Name)},
                 total_area_sqft AS {nameof(GardenPlot.TotalAreaSqFt)},
-                true_north_degrees AS {nameof(GardenPlot.NorthDegrees)},
+                true_north_degrees AS {nameof(GardenPlot.TrueNorthDegrees)},
                 latitude AS {nameof(GardenPlot.Latitude)},
                 longitude AS {nameof(GardenPlot.Longitude)},
                 notes AS {nameof(GardenPlot.Notes)},
@@ -37,12 +37,12 @@ public class GardenPlotDaoTests
 
     private const string _insertQuery = $@"
             INSERT INTO garden_plot (name, total_area_sqft, true_north_degrees, latitude, longitude, notes, description) 
-            VALUES (@Name, @TotalAreaSqFt, @NorthDegrees, @Latitude, @Longitude, @Notes, @Description)
+            VALUES (@Name, @TotalAreaSqFt, @TrueNorthDegrees, @Latitude, @Longitude, @Notes, @Description)
             RETURNING
                 id AS {nameof(GardenPlot.Id)},
                 name AS {nameof(GardenPlot.Name)},
                 total_area_sqft AS {nameof(GardenPlot.TotalAreaSqFt)},
-                true_north_degrees AS {nameof(GardenPlot.NorthDegrees)},
+                true_north_degrees AS {nameof(GardenPlot.TrueNorthDegrees)},
                 latitude AS {nameof(GardenPlot.Latitude)},
                 longitude AS {nameof(GardenPlot.Longitude)},
                 notes AS {nameof(GardenPlot.Notes)},
@@ -52,7 +52,7 @@ public class GardenPlotDaoTests
 
     private const string _updateQuery = @"
             UPDATE garden_plot 
-            SET name = @Name, total_area_sqft = @TotalAreaSqFt, true_north_degrees = @NorthDegrees,
+            SET name = @Name, total_area_sqft = @TotalAreaSqFt, true_north_degrees = @TrueNorthDegrees,
                 latitude = @Latitude, longitude = @Longitude, notes = @Notes, description = @Description, updated = NOW()
             WHERE id = @Id";
 
@@ -130,7 +130,7 @@ public class GardenPlotDaoTests
                 Id = id1,
                 Name = name1,
                 TotalAreaSqFt = totalAreaSqFt1,
-                NorthDegrees = northDegrees1,
+                TrueNorthDegrees = northDegrees1,
                 Latitude = latitude1,
                 Longitude = longitude1,
                 Notes = notes1,
@@ -143,7 +143,7 @@ public class GardenPlotDaoTests
                 Id = id2,
                 Name = name2,
                 TotalAreaSqFt = totalAreaSqFt2,
-                NorthDegrees = northDegrees2,
+                TrueNorthDegrees = northDegrees2,
                 Latitude = latitude2,
                 Longitude = longitude2,
                 Notes = notes2,
@@ -170,7 +170,7 @@ public class GardenPlotDaoTests
         {
             Assert.That(gardenPlot1Result.Name, Is.EqualTo(name1));
             Assert.That(gardenPlot1Result.TotalAreaSqFt, Is.EqualTo(totalAreaSqFt1));
-            Assert.That(gardenPlot1Result.NorthDegrees, Is.EqualTo(northDegrees1));
+            Assert.That(gardenPlot1Result.TrueNorthDegrees, Is.EqualTo(northDegrees1));
             Assert.That(gardenPlot1Result.Latitude, Is.EqualTo(latitude1));
             Assert.That(gardenPlot1Result.Longitude, Is.EqualTo(longitude1));
             Assert.That(gardenPlot1Result.Notes, Is.EqualTo(notes1));
@@ -186,7 +186,7 @@ public class GardenPlotDaoTests
         {
             Assert.That(gardenPlot2Result.Name, Is.EqualTo(name2));
             Assert.That(gardenPlot2Result.TotalAreaSqFt, Is.EqualTo(totalAreaSqFt2));
-            Assert.That(gardenPlot2Result.NorthDegrees, Is.EqualTo(northDegrees2));
+            Assert.That(gardenPlot2Result.TrueNorthDegrees, Is.EqualTo(northDegrees2));
             Assert.That(gardenPlot2Result.Latitude, Is.EqualTo(latitude2));
             Assert.That(gardenPlot2Result.Longitude, Is.EqualTo(longitude2));
             Assert.That(gardenPlot2Result.Notes, Is.EqualTo(notes2));
@@ -243,7 +243,7 @@ public class GardenPlotDaoTests
             Id = id,
             Name = name,
             TotalAreaSqFt = totalAreaSqFt,
-            NorthDegrees = northDegrees,
+            TrueNorthDegrees = northDegrees,
             Latitude = latitude,
             Longitude = longitude,
             Notes = notes,
@@ -268,7 +268,7 @@ public class GardenPlotDaoTests
             Assert.That(result.Id, Is.EqualTo(id));
             Assert.That(result.Name, Is.EqualTo(name));
             Assert.That(result.TotalAreaSqFt, Is.EqualTo(totalAreaSqFt));
-            Assert.That(result.NorthDegrees, Is.EqualTo(northDegrees));
+            Assert.That(result.TrueNorthDegrees, Is.EqualTo(northDegrees));
             Assert.That(result.Latitude, Is.EqualTo(latitude));
             Assert.That(result.Longitude, Is.EqualTo(longitude));
             Assert.That(result.Notes, Is.EqualTo(notes));
@@ -332,7 +332,7 @@ public class GardenPlotDaoTests
             Id = id,
             Name = name,
             TotalAreaSqFt = totalAreaSqFt,
-            NorthDegrees = northDegrees,
+            TrueNorthDegrees = northDegrees,
             Latitude = latitude,
             Longitude = longitude,
             Notes = notes,
@@ -357,7 +357,7 @@ public class GardenPlotDaoTests
             Assert.That(result.Id, Is.EqualTo(id));
             Assert.That(result.Name, Is.EqualTo(name));
             Assert.That(result.TotalAreaSqFt, Is.EqualTo(totalAreaSqFt));
-            Assert.That(result.NorthDegrees, Is.EqualTo(northDegrees));
+            Assert.That(result.TrueNorthDegrees, Is.EqualTo(northDegrees));
             Assert.That(result.Latitude, Is.EqualTo(latitude));
             Assert.That(result.Longitude, Is.EqualTo(longitude));
             Assert.That(result.Notes, Is.EqualTo(notes));
@@ -417,7 +417,7 @@ public class GardenPlotDaoTests
             Id = Guid.NewGuid(),
             Name = name,
             TotalAreaSqFt = totalAreaSqFt,
-            NorthDegrees = northDegrees,
+            TrueNorthDegrees = northDegrees,
             Latitude = latitude,
             Longitude = longitude,
             Notes = notes,
@@ -429,7 +429,7 @@ public class GardenPlotDaoTests
                 {
                     Name = name,
                     TotalAreaSqFt = totalAreaSqFt,
-                    NorthDegrees = northDegrees,
+                    TrueNorthDegrees = northDegrees,
                     Latitude = latitude,
                     Longitude = longitude,
                     Notes = notes,
@@ -472,7 +472,7 @@ public class GardenPlotDaoTests
             Id = id,
             Name = name,
             TotalAreaSqFt = totalAreaSqFt,
-            NorthDegrees = northDegrees,
+            TrueNorthDegrees = northDegrees,
             Latitude = latitude,
             Longitude = longitude,
             Notes = notes,
@@ -485,7 +485,7 @@ public class GardenPlotDaoTests
                     Id = id,
                     Name = name,
                     TotalAreaSqFt = totalAreaSqFt,
-                    NorthDegrees = northDegrees,
+                    TrueNorthDegrees = northDegrees,
                     Latitude = latitude,
                     Longitude = longitude,
                     Notes = notes,
@@ -520,7 +520,7 @@ public class GardenPlotDaoTests
                     Id = id,
                     Name = name,
                     TotalAreaSqFt = (decimal?)null,
-                    NorthDegrees = (decimal?)null,
+                    TrueNorthDegrees = (decimal?)null,
                     Latitude = (decimal?)null,
                     Longitude = (decimal?)null,
                     Notes = (string?)null,
