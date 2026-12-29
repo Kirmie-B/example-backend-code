@@ -207,8 +207,9 @@ public class SubsectionDaoTests
     {
         #region Setup
 
+        var returnedSubsections = new List<Subsection>();
         _dapperWrapperMock.Setup(mock => mock.QueryAsync<Subsection>(_dbConnectionMock.Object, _selectQuery))
-            .ReturnsAsync(new List<Subsection>())
+            .ReturnsAsync(returnedSubsections)
             .Verifiable(Times.Once);
 
         #endregion Setup
@@ -255,8 +256,9 @@ public class SubsectionDaoTests
             Updated = updated,
         };
 
+        var expectedParameters = new { Id = id };
         _dapperWrapperMock.Setup(mock => mock.QueryFirstOrDefaultAsync<Subsection>(_dbConnectionMock.Object, _selectByIdQuery,
-                DapperParameters.Matching(new { Id = id })))
+                DapperParameters.Matching(expectedParameters)))
             .ReturnsAsync(subsection)
             .Verifiable(Times.Once);
 
@@ -291,8 +293,9 @@ public class SubsectionDaoTests
 
         var id = Guid.NewGuid();
 
+        var expectedParameters = new { Id = id };
         _dapperWrapperMock.Setup(mock => mock.QueryFirstOrDefaultAsync<Subsection>(_dbConnectionMock.Object, _selectByIdQuery,
-                DapperParameters.Matching(new { Id = id })))
+                DapperParameters.Matching(expectedParameters)))
             .ReturnsAsync((Subsection?)null)
             .Verifiable(Times.Once);
 
@@ -340,8 +343,9 @@ public class SubsectionDaoTests
             Updated = updated,
         };
 
+        var expectedParameters = new { GardenPlotId = gardenPlotId, SubsectionTypeId = subsectionTypeId };
         _dapperWrapperMock.Setup(mock => mock.QueryFirstOrDefaultAsync<Subsection>(_dbConnectionMock.Object, _selectByGardenPlotAndTypeQuery,
-                DapperParameters.Matching(new { GardenPlotId = gardenPlotId, SubsectionTypeId = subsectionTypeId })))
+                DapperParameters.Matching(expectedParameters)))
             .ReturnsAsync(subsection)
             .Verifiable(Times.Once);
 
@@ -377,8 +381,9 @@ public class SubsectionDaoTests
         var gardenPlotId = Guid.NewGuid();
         var subsectionTypeId = 3;
 
+        var expectedParameters = new { GardenPlotId = gardenPlotId, SubsectionTypeId = subsectionTypeId };
         _dapperWrapperMock.Setup(mock => mock.QueryFirstOrDefaultAsync<Subsection>(_dbConnectionMock.Object, _selectByGardenPlotAndTypeQuery,
-                DapperParameters.Matching(new { GardenPlotId = gardenPlotId, SubsectionTypeId = subsectionTypeId })))
+                DapperParameters.Matching(expectedParameters)))
             .ReturnsAsync((Subsection?)null)
             .Verifiable(Times.Once);
 
@@ -426,8 +431,9 @@ public class SubsectionDaoTests
             Updated = updated,
         };
 
+        var expectedParameters = new { Geometry = geometry };
         _dapperWrapperMock.Setup(mock => mock.QueryFirstOrDefaultAsync<Subsection>(_dbConnectionMock.Object, _selectByGeometryQuery,
-                DapperParameters.Matching(new { Geometry = geometry })))
+                DapperParameters.Matching(expectedParameters)))
             .ReturnsAsync(subsection)
             .Verifiable(Times.Once);
 
@@ -462,8 +468,9 @@ public class SubsectionDaoTests
 
         var geometry = "POLYGON((0 0, 10 0, 10 10, 0 10, 0 0))";
 
+        var expectedParameters = new { Geometry = geometry };
         _dapperWrapperMock.Setup(mock => mock.QueryFirstOrDefaultAsync<Subsection>(_dbConnectionMock.Object, _selectByGeometryQuery,
-                DapperParameters.Matching(new { Geometry = geometry })))
+                DapperParameters.Matching(expectedParameters)))
             .ReturnsAsync((Subsection?)null)
             .Verifiable(Times.Once);
 
@@ -489,8 +496,9 @@ public class SubsectionDaoTests
         var gardenPlotId = Guid.NewGuid();
         var count = 7;
 
+        var expectedParameters = new { GardenPlotId = gardenPlotId };
         _dapperWrapperMock.Setup(mock => mock.QueryFirstOrDefaultAsync<int>(_dbConnectionMock.Object, _countQuery,
-                DapperParameters.Matching(new { GardenPlotId = gardenPlotId })))
+                DapperParameters.Matching(expectedParameters)))
             .ReturnsAsync(count)
             .Verifiable(Times.Once);
 
@@ -535,18 +543,20 @@ public class SubsectionDaoTests
             Description = description,
         };
 
+        var expectedParameters = new
+        {
+            GardenPlotIdPreferred = gardenPlotId,
+            SubsectionTypeId = subsectionTypeId,
+            Name = name,
+            Geometry = geometry,
+            AreaSquareFoot = areaSquareFoot,
+            Notes = notes,
+            Description = description
+        };
+        var returnedSubsection = new Subsection { Id = generatedId, Name = name };
         _dapperWrapperMock.Setup(mock => mock.QueryFirstOrDefaultAsync<Subsection>(_dbConnectionMock.Object, _insertQuery,
-                DapperParameters.Matching(new
-                {
-                    GardenPlotIdPreferred = gardenPlotId,
-                    SubsectionTypeId = subsectionTypeId,
-                    Name = name,
-                    Geometry = geometry,
-                    AreaSquareFoot = areaSquareFoot,
-                    Notes = notes,
-                    Description = description
-                })))
-            .ReturnsAsync(new Subsection { Id = generatedId, Name = name })
+                DapperParameters.Matching(expectedParameters)))
+            .ReturnsAsync(returnedSubsection)
             .Verifiable(Times.Once);
 
         #endregion Setup
@@ -590,18 +600,19 @@ public class SubsectionDaoTests
             Description = description,
         };
 
+        var expectedParameters = new
+        {
+            Id = id,
+            GardenPlotIdPreferred = gardenPlotId,
+            SubsectionTypeId = subsectionTypeId,
+            Name = name,
+            Geometry = geometry,
+            AreaSquareFoot = areaSquareFoot,
+            Notes = notes,
+            Description = description
+        };
         _dapperWrapperMock.Setup(mock => mock.ExecuteAsync(_dbConnectionMock.Object, _updateQuery,
-                DapperParameters.Matching(new
-                {
-                    Id = id,
-                    GardenPlotIdPreferred = gardenPlotId,
-                    SubsectionTypeId = subsectionTypeId,
-                    Name = name,
-                    Geometry = geometry,
-                    AreaSquareFoot = areaSquareFoot,
-                    Notes = notes,
-                    Description = description
-                })))
+                DapperParameters.Matching(expectedParameters)))
             .ReturnsAsync(1)
             .Verifiable(Times.Once);
 
@@ -635,18 +646,19 @@ public class SubsectionDaoTests
             Geometry = geometry,
         };
 
+        var expectedParameters = new
+        {
+            Id = id,
+            GardenPlotIdPreferred = gardenPlotId,
+            SubsectionTypeId = subsectionTypeId,
+            Name = name,
+            Geometry = geometry,
+            AreaSquareFoot = (decimal?)null,
+            Notes = (string?)null,
+            Description = (string?)null
+        };
         _dapperWrapperMock.Setup(mock => mock.ExecuteAsync(_dbConnectionMock.Object, _updateQuery,
-                DapperParameters.Matching(new
-                {
-                    Id = id,
-                    GardenPlotIdPreferred = gardenPlotId,
-                    SubsectionTypeId = subsectionTypeId,
-                    Name = name,
-                    Geometry = geometry,
-                    AreaSquareFoot = (decimal?)null,
-                    Notes = (string?)null,
-                    Description = (string?)null
-                })))
+                DapperParameters.Matching(expectedParameters)))
             .ReturnsAsync(0)
             .Verifiable(Times.Once);
 
@@ -671,7 +683,8 @@ public class SubsectionDaoTests
 
         var id = Guid.NewGuid();
 
-        _dapperWrapperMock.Setup(mock => mock.ExecuteAsync(_dbConnectionMock.Object, _deleteQuery, DapperParameters.Matching(new { Id = id })))
+        var expectedParameters = new { Id = id };
+        _dapperWrapperMock.Setup(mock => mock.ExecuteAsync(_dbConnectionMock.Object, _deleteQuery, DapperParameters.Matching(expectedParameters)))
             .ReturnsAsync(1)
             .Verifiable(Times.Once);
 
@@ -692,7 +705,8 @@ public class SubsectionDaoTests
 
         var id = Guid.NewGuid();
 
-        _dapperWrapperMock.Setup(mock => mock.ExecuteAsync(_dbConnectionMock.Object, _deleteQuery, DapperParameters.Matching(new { Id = id })))
+        var expectedParameters = new { Id = id };
+        _dapperWrapperMock.Setup(mock => mock.ExecuteAsync(_dbConnectionMock.Object, _deleteQuery, DapperParameters.Matching(expectedParameters)))
             .ReturnsAsync(0)
             .Verifiable(Times.Once);
 

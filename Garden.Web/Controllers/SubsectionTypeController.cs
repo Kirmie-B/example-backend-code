@@ -30,7 +30,8 @@ public class SubsectionTypeController : ControllerBase
     public async Task<ActionResult<List<SubsectionTypeResponseDto>>> GetAllAsync()
     {
         var subsectionTypes = await _subsectionTypeService.GetAllAsync();
-        return Ok(SubsectionTypeDtoConverter.ConvertToDtoList(subsectionTypes));
+        var responseDtos = SubsectionTypeDtoConverter.ConvertToDtoList(subsectionTypes);
+        return Ok(responseDtos);
     }
 
     /// <summary>
@@ -48,7 +49,8 @@ public class SubsectionTypeController : ControllerBase
             return NotFound();
         }
 
-        return Ok(SubsectionTypeDtoConverter.ConvertToDto(subsectionType));
+        var responseDto = SubsectionTypeDtoConverter.ConvertToDto(subsectionType);
+        return Ok(responseDto);
     }
 
     /// <summary>
@@ -59,8 +61,11 @@ public class SubsectionTypeController : ControllerBase
     [HttpPost]
     public async Task<ActionResult<SubsectionTypeResponseDto>> CreateAsync(SubsectionTypeRequestDto requestDto)
     {
-        var createdSubsectionType = await _subsectionTypeService.CreateAsync(SubsectionTypeDtoConverter.ConvertToModel(requestDto));
-        return CreatedAtAction(nameof(GetByIdAsync), new { id = createdSubsectionType.Id }, SubsectionTypeDtoConverter.ConvertToDto(createdSubsectionType));
+        var subsectionType = SubsectionTypeDtoConverter.ConvertToModel(requestDto);
+        var createdSubsectionType = await _subsectionTypeService.CreateAsync(subsectionType);
+        var routeValues = new { id = createdSubsectionType.Id };
+        var responseDto = SubsectionTypeDtoConverter.ConvertToDto(createdSubsectionType);
+        return CreatedAtAction(nameof(GetByIdAsync), routeValues, responseDto);
     }
 
     /// <summary>
@@ -72,13 +77,15 @@ public class SubsectionTypeController : ControllerBase
     [HttpPut("{id}")]
     public async Task<ActionResult<SubsectionTypeResponseDto>> UpdateAsync(int id, SubsectionTypeRequestDto requestDto)
     {
-        var updatedSubsectionType = await _subsectionTypeService.UpdateAsync(SubsectionTypeDtoConverter.ConvertToModel(requestDto, id));
+        var subsectionType = SubsectionTypeDtoConverter.ConvertToModel(requestDto, id);
+        var updatedSubsectionType = await _subsectionTypeService.UpdateAsync(subsectionType);
         if (updatedSubsectionType == null)
         {
             return NotFound();
         }
 
-        return Ok(SubsectionTypeDtoConverter.ConvertToDto(updatedSubsectionType));
+        var responseDto = SubsectionTypeDtoConverter.ConvertToDto(updatedSubsectionType);
+        return Ok(responseDto);
     }
 
     /// <summary>

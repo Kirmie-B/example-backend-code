@@ -95,8 +95,9 @@ public class SubsectionTypeControllerTests
     {
         #region Setup
 
+        var returnedSubsectionTypes = new List<SubsectionType>();
         _subsectionTypeServiceMock.Setup(mock => mock.GetAllAsync())
-            .ReturnsAsync(new List<SubsectionType>())
+            .ReturnsAsync(returnedSubsectionTypes)
             .Verifiable(Times.Once);
 
         #endregion Setup
@@ -124,8 +125,9 @@ public class SubsectionTypeControllerTests
         var name = "Walkway";
         var description = "Walkway areas";
 
+        var returnedSubsectionType = new SubsectionType { Id = id, Name = name, Description = description };
         _subsectionTypeServiceMock.Setup(mock => mock.GetByIdAsync(id))
-            .ReturnsAsync(new SubsectionType { Id = id, Name = name, Description = description })
+            .ReturnsAsync(returnedSubsectionType)
             .Verifiable(Times.Once);
 
         #endregion Setup
@@ -183,9 +185,10 @@ public class SubsectionTypeControllerTests
         var description = "Walkway areas";
         var requestDto = new SubsectionTypeRequestDto { Name = name, Description = description };
 
+        var returnedSubsectionType = new SubsectionType { Id = id, Name = name, Description = description };
         _subsectionTypeServiceMock.Setup(mock => mock.CreateAsync(It.Is<SubsectionType>(subsectionType =>
                 subsectionType.Id == 0 && subsectionType.Name == name && subsectionType.Description == description)))
-            .ReturnsAsync(new SubsectionType { Id = id, Name = name, Description = description })
+            .ReturnsAsync(returnedSubsectionType)
             .Verifiable(Times.Once);
 
         #endregion Setup
@@ -231,9 +234,10 @@ public class SubsectionTypeControllerTests
         var description = "Walkway areas";
         var requestDto = new SubsectionTypeRequestDto { Name = name, Description = description };
 
+        var returnedSubsectionType = new SubsectionType { Id = id, Name = name, Description = description };
         _subsectionTypeServiceMock.Setup(mock => mock.UpdateAsync(It.Is<SubsectionType>(subsectionType =>
                 subsectionType.Id == id && subsectionType.Name == name && subsectionType.Description == description)))
-            .ReturnsAsync(new SubsectionType { Id = id, Name = name, Description = description })
+            .ReturnsAsync(returnedSubsectionType)
             .Verifiable(Times.Once);
 
         #endregion Setup

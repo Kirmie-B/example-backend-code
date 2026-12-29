@@ -30,7 +30,8 @@ public class SubsectionController : ControllerBase
     public async Task<ActionResult<List<SubsectionResponseDto>>> GetAllAsync()
     {
         var subsections = await _subsectionService.GetAllAsync();
-        return Ok(SubsectionDtoConverter.ConvertToDtoList(subsections));
+        var responseDtos = SubsectionDtoConverter.ConvertToDtoList(subsections);
+        return Ok(responseDtos);
     }
 
     /// <summary>
@@ -48,7 +49,8 @@ public class SubsectionController : ControllerBase
             return NotFound();
         }
 
-        return Ok(SubsectionDtoConverter.ConvertToDto(subsection));
+        var responseDto = SubsectionDtoConverter.ConvertToDto(subsection);
+        return Ok(responseDto);
     }
 
     /// <summary>
@@ -62,8 +64,11 @@ public class SubsectionController : ControllerBase
         if (!Guid.TryParse(requestDto.GardenPlotIdPreferred, out var gardenPlotId))
             return BadRequest("The garden plot ID must be a valid GUID.");
 
-        var createdSubsection = await _subsectionService.CreateAsync(SubsectionDtoConverter.ConvertToModel(requestDto, gardenPlotId));
-        return CreatedAtAction(nameof(GetByIdAsync), new { id = createdSubsection.Id }, SubsectionDtoConverter.ConvertToDto(createdSubsection));
+        var subsection = SubsectionDtoConverter.ConvertToModel(requestDto, gardenPlotId);
+        var createdSubsection = await _subsectionService.CreateAsync(subsection);
+        var routeValues = new { id = createdSubsection.Id };
+        var responseDto = SubsectionDtoConverter.ConvertToDto(createdSubsection);
+        return CreatedAtAction(nameof(GetByIdAsync), routeValues, responseDto);
     }
 
     /// <summary>
@@ -78,13 +83,15 @@ public class SubsectionController : ControllerBase
         if (!Guid.TryParse(requestDto.GardenPlotIdPreferred, out var gardenPlotId))
             return BadRequest("The garden plot ID must be a valid GUID.");
 
-        var updatedSubsection = await _subsectionService.UpdateAsync(SubsectionDtoConverter.ConvertToModel(requestDto, gardenPlotId, existingId: id));
+        var subsection = SubsectionDtoConverter.ConvertToModel(requestDto, gardenPlotId, existingId: id);
+        var updatedSubsection = await _subsectionService.UpdateAsync(subsection);
         if (updatedSubsection == null)
         {
             return NotFound();
         }
 
-        return Ok(SubsectionDtoConverter.ConvertToDto(updatedSubsection));
+        var responseDto = SubsectionDtoConverter.ConvertToDto(updatedSubsection);
+        return Ok(responseDto);
     }
 
     /// <summary>

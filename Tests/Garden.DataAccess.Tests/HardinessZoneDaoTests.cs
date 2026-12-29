@@ -133,8 +133,9 @@ public class HardinessZoneDaoTests
                 description AS {nameof(HardinessZone.Description)}
             FROM hardiness_zone";
 
+        var returnedHardinessZones = new List<HardinessZone>();
         _dapperWrapperMock.Setup(mock => mock.QueryAsync<HardinessZone>(_dbConnectionMock.Object, sqlQuery))
-            .ReturnsAsync(new List<HardinessZone>())
+            .ReturnsAsync(returnedHardinessZones)
             .Verifiable(Times.Once);
 
         #endregion Setup

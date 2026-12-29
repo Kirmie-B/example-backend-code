@@ -170,7 +170,8 @@ public class PlantTypeV1ControllerTests
     {
         #region Setup
 
-        _plantTypeServiceMock.Setup(mock => mock.GetAllPlantTypes()).ReturnsAsync(new List<PlantType>()).Verifiable(Times.Once);
+        var returnedPlantTypes = new List<PlantType>();
+        _plantTypeServiceMock.Setup(mock => mock.GetAllPlantTypes()).ReturnsAsync(returnedPlantTypes).Verifiable(Times.Once);
 
         #endregion Setup
 

@@ -204,8 +204,9 @@ public class GardenPlotDaoTests
     {
         #region Setup
 
+        var returnedGardenPlots = new List<GardenPlot>();
         _dapperWrapperMock.Setup(mock => mock.QueryAsync<GardenPlot>(_dbConnectionMock.Object, _selectQuery))
-            .ReturnsAsync(new List<GardenPlot>())
+            .ReturnsAsync(returnedGardenPlots)
             .Verifiable(Times.Once);
 
         #endregion Setup
@@ -252,8 +253,9 @@ public class GardenPlotDaoTests
             Updated = updated,
         };
 
+        var expectedParameters = new { Id = id };
         _dapperWrapperMock.Setup(mock => mock.QueryFirstOrDefaultAsync<GardenPlot>(_dbConnectionMock.Object, _selectByIdQuery,
-                DapperParameters.Matching(new { Id = id })))
+                DapperParameters.Matching(expectedParameters)))
             .ReturnsAsync(gardenPlot)
             .Verifiable(Times.Once);
 
@@ -288,8 +290,9 @@ public class GardenPlotDaoTests
 
         var id = Guid.NewGuid();
 
+        var expectedParameters = new { Id = id };
         _dapperWrapperMock.Setup(mock => mock.QueryFirstOrDefaultAsync<GardenPlot>(_dbConnectionMock.Object, _selectByIdQuery,
-                DapperParameters.Matching(new { Id = id })))
+                DapperParameters.Matching(expectedParameters)))
             .ReturnsAsync((GardenPlot?)null)
             .Verifiable(Times.Once);
 
@@ -341,8 +344,9 @@ public class GardenPlotDaoTests
             Updated = updated,
         };
 
+        var expectedParameters = new { Latitude = targetLatitude, Longitude = targetLongitude };
         _dapperWrapperMock.Setup(mock => mock.QueryFirstOrDefaultAsync<GardenPlot>(_dbConnectionMock.Object, _selectByLatLonQuery,
-                DapperParameters.Matching(new { Latitude = targetLatitude, Longitude = targetLongitude })))
+                DapperParameters.Matching(expectedParameters)))
             .ReturnsAsync(gardenPlot)
             .Verifiable(Times.Once);
 
@@ -378,8 +382,9 @@ public class GardenPlotDaoTests
         var latitude = 40.7128m;
         var longitude = -74.0060m;
 
+        var expectedParameters = new { Latitude = latitude, Longitude = longitude };
         _dapperWrapperMock.Setup(mock => mock.QueryFirstOrDefaultAsync<GardenPlot>(_dbConnectionMock.Object, _selectByLatLonQuery,
-                DapperParameters.Matching(new { Latitude = latitude, Longitude = longitude })))
+                DapperParameters.Matching(expectedParameters)))
             .ReturnsAsync((GardenPlot?)null)
             .Verifiable(Times.Once);
 
@@ -424,18 +429,20 @@ public class GardenPlotDaoTests
             Description = description,
         };
 
+        var expectedParameters = new
+        {
+            Name = name,
+            TotalAreaSquareFoot = totalAreaSquareFoot,
+            TrueNorthDegrees = northDegrees,
+            Latitude = latitude,
+            Longitude = longitude,
+            Notes = notes,
+            Description = description
+        };
+        var returnedGardenPlot = new GardenPlot { Id = generatedId, Name = name };
         _dapperWrapperMock.Setup(mock => mock.QueryFirstOrDefaultAsync<GardenPlot>(_dbConnectionMock.Object, _insertQuery,
-                DapperParameters.Matching(new
-                {
-                    Name = name,
-                    TotalAreaSquareFoot = totalAreaSquareFoot,
-                    TrueNorthDegrees = northDegrees,
-                    Latitude = latitude,
-                    Longitude = longitude,
-                    Notes = notes,
-                    Description = description
-                })))
-            .ReturnsAsync(new GardenPlot { Id = generatedId, Name = name })
+                DapperParameters.Matching(expectedParameters)))
+            .ReturnsAsync(returnedGardenPlot)
             .Verifiable(Times.Once);
 
         #endregion Setup
@@ -479,18 +486,19 @@ public class GardenPlotDaoTests
             Description = description,
         };
 
+        var expectedParameters = new
+        {
+            Id = id,
+            Name = name,
+            TotalAreaSquareFoot = totalAreaSquareFoot,
+            TrueNorthDegrees = northDegrees,
+            Latitude = latitude,
+            Longitude = longitude,
+            Notes = notes,
+            Description = description
+        };
         _dapperWrapperMock.Setup(mock => mock.ExecuteAsync(_dbConnectionMock.Object, _updateQuery,
-                DapperParameters.Matching(new
-                {
-                    Id = id,
-                    Name = name,
-                    TotalAreaSquareFoot = totalAreaSquareFoot,
-                    TrueNorthDegrees = northDegrees,
-                    Latitude = latitude,
-                    Longitude = longitude,
-                    Notes = notes,
-                    Description = description
-                })))
+                DapperParameters.Matching(expectedParameters)))
             .ReturnsAsync(1)
             .Verifiable(Times.Once);
 
@@ -514,18 +522,19 @@ public class GardenPlotDaoTests
 
         var gardenPlot = new GardenPlot { Id = id, Name = name };
 
+        var expectedParameters = new
+        {
+            Id = id,
+            Name = name,
+            TotalAreaSquareFoot = (decimal?)null,
+            TrueNorthDegrees = (decimal?)null,
+            Latitude = (decimal?)null,
+            Longitude = (decimal?)null,
+            Notes = (string?)null,
+            Description = (string?)null
+        };
         _dapperWrapperMock.Setup(mock => mock.ExecuteAsync(_dbConnectionMock.Object, _updateQuery,
-                DapperParameters.Matching(new
-                {
-                    Id = id,
-                    Name = name,
-                    TotalAreaSquareFoot = (decimal?)null,
-                    TrueNorthDegrees = (decimal?)null,
-                    Latitude = (decimal?)null,
-                    Longitude = (decimal?)null,
-                    Notes = (string?)null,
-                    Description = (string?)null
-                })))
+                DapperParameters.Matching(expectedParameters)))
             .ReturnsAsync(0)
             .Verifiable(Times.Once);
 
@@ -550,7 +559,8 @@ public class GardenPlotDaoTests
 
         var id = Guid.NewGuid();
 
-        _dapperWrapperMock.Setup(mock => mock.ExecuteAsync(_dbConnectionMock.Object, _deleteQuery, DapperParameters.Matching(new { Id = id })))
+        var expectedParameters = new { Id = id };
+        _dapperWrapperMock.Setup(mock => mock.ExecuteAsync(_dbConnectionMock.Object, _deleteQuery, DapperParameters.Matching(expectedParameters)))
             .ReturnsAsync(1)
             .Verifiable(Times.Once);
 
@@ -571,7 +581,8 @@ public class GardenPlotDaoTests
 
         var id = Guid.NewGuid();
 
-        _dapperWrapperMock.Setup(mock => mock.ExecuteAsync(_dbConnectionMock.Object, _deleteQuery, DapperParameters.Matching(new { Id = id })))
+        var expectedParameters = new { Id = id };
+        _dapperWrapperMock.Setup(mock => mock.ExecuteAsync(_dbConnectionMock.Object, _deleteQuery, DapperParameters.Matching(expectedParameters)))
             .ReturnsAsync(0)
             .Verifiable(Times.Once);
 

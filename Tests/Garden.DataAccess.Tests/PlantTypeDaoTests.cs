@@ -203,8 +203,9 @@ public class PlantTypeDaoTests
                 hardiness_zone_id_max AS {nameof(PlantType.HardinessZoneIdMax)}
             FROM plant_type";
 
+        var returnedPlantTypes = new List<PlantType>();
         _dapperWrapperMock.Setup(mock => mock.QueryAsync<PlantType>(_dbConnectionMock.Object, sqlQuery))
-            .ReturnsAsync(new List<PlantType>())
+            .ReturnsAsync(returnedPlantTypes)
             .Verifiable(Times.Once);
 
         #endregion Setup

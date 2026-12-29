@@ -178,8 +178,9 @@ public class PlantTypeServiceTests
     {
         #region Setup
 
+        var returnedPlantTypes = new List<PlantType>();
         _plantTypeDaoMock.Setup(mock => mock.GetAllPlantTypes(_dbTransactionMock.Object))
-            .ReturnsAsync(new List<PlantType>())
+            .ReturnsAsync(returnedPlantTypes)
             .Verifiable(Times.Once);
 
         #endregion Setup

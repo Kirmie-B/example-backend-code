@@ -83,8 +83,9 @@ public class SubsectionTypeServiceTests
     {
         #region Setup
 
+        var returnedSubsectionTypes = new List<SubsectionType>();
         _subsectionTypeRepositoryMock.Setup(mock => mock.GetAllAsync(_dbTransactionMock.Object))
-            .ReturnsAsync(new List<SubsectionType>())
+            .ReturnsAsync(returnedSubsectionTypes)
             .Verifiable(Times.Once);
 
         #endregion Setup

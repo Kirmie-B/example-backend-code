@@ -133,8 +133,9 @@ public class WaterNeedDaoTests
                 description AS {nameof(WaterNeed.Description)}
             FROM water_need";
 
+        var returnedWaterNeeds = new List<WaterNeed>();
         _dapperWrapperMock.Setup(mock => mock.QueryAsync<WaterNeed>(_dbConnectionMock.Object, sqlQuery))
-            .ReturnsAsync(new List<WaterNeed>())
+            .ReturnsAsync(returnedWaterNeeds)
             .Verifiable(Times.Once);
 
         #endregion Setup

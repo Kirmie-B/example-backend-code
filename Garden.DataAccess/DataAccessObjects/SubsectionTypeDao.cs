@@ -58,7 +58,8 @@ public class SubsectionTypeDao : ISubsectionTypeDao
             FROM subsection_type
             WHERE id = @Id";
 
-        var subsectionType = await _dapperWrapper.QueryFirstOrDefaultAsync<SubsectionType>(dbTransaction.Connection!, sqlQuery, new { Id = id });
+        var parameters = new { Id = id };
+        var subsectionType = await _dapperWrapper.QueryFirstOrDefaultAsync<SubsectionType>(dbTransaction.Connection!, sqlQuery, parameters);
         return subsectionType;
     }
 
@@ -80,7 +81,8 @@ public class SubsectionTypeDao : ISubsectionTypeDao
                 created AS {nameof(SubsectionType.Created)},
                 updated AS {nameof(SubsectionType.Updated)}";
 
-        var createdSubsectionType = await _dapperWrapper.QueryFirstOrDefaultAsync<SubsectionType>(dbTransaction.Connection!, sqlQuery, new { Name = subsectionType.Name, Description = subsectionType.Description });
+        var parameters = new { Name = subsectionType.Name, Description = subsectionType.Description };
+        var createdSubsectionType = await _dapperWrapper.QueryFirstOrDefaultAsync<SubsectionType>(dbTransaction.Connection!, sqlQuery, parameters);
         return createdSubsectionType;
     }
 
@@ -97,7 +99,13 @@ public class SubsectionTypeDao : ISubsectionTypeDao
             SET name = @Name, description = @Description, updated = NOW()
             WHERE id = @Id";
 
-        var affectedRowCount = await _dapperWrapper.ExecuteAsync(dbTransaction.Connection!, sqlQuery, new { Id = subsectionType.Id, Name = subsectionType.Name, Description = subsectionType.Description });
+        var parameters = new
+        {
+            Id = subsectionType.Id,
+            Name = subsectionType.Name,
+            Description = subsectionType.Description
+        };
+        var affectedRowCount = await _dapperWrapper.ExecuteAsync(dbTransaction.Connection!, sqlQuery, parameters);
         return affectedRowCount > 0;
     }
 
@@ -113,7 +121,8 @@ public class SubsectionTypeDao : ISubsectionTypeDao
             DELETE FROM subsection_type 
             WHERE id = @Id";
 
-        var affectedRowCount = await _dapperWrapper.ExecuteAsync(dbTransaction.Connection!, sqlQuery, new { Id = id });
+        var parameters = new { Id = id };
+        var affectedRowCount = await _dapperWrapper.ExecuteAsync(dbTransaction.Connection!, sqlQuery, parameters);
         return affectedRowCount > 0;
     }
 }

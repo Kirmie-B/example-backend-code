@@ -95,8 +95,9 @@ public class SubsectionControllerTests
     {
         #region Setup
 
+        var returnedSubsections = new List<Subsection>();
         _subsectionServiceMock.Setup(mock => mock.GetAllAsync())
-            .ReturnsAsync(new List<Subsection>())
+            .ReturnsAsync(returnedSubsections)
             .Verifiable(Times.Once);
 
         #endregion Setup
@@ -124,8 +125,9 @@ public class SubsectionControllerTests
         var gardenPlotId = Guid.NewGuid();
         var name = "Raised Bed A";
 
+        var returnedSubsection = new Subsection { Id = id, GardenPlotIdPreferred = gardenPlotId, Name = name };
         _subsectionServiceMock.Setup(mock => mock.GetByIdAsync(id))
-            .ReturnsAsync(new Subsection { Id = id, GardenPlotIdPreferred = gardenPlotId, Name = name })
+            .ReturnsAsync(returnedSubsection)
             .Verifiable(Times.Once);
 
         #endregion Setup
@@ -197,11 +199,12 @@ public class SubsectionControllerTests
             Description = description,
         };
 
+        var returnedSubsection = new Subsection { Id = id, GardenPlotIdPreferred = gardenPlotId, Name = name };
         _subsectionServiceMock.Setup(mock => mock.CreateAsync(It.Is<Subsection>(subsection =>
                 subsection.Id == Guid.Empty && subsection.GardenPlotIdPreferred == gardenPlotId && subsection.SubsectionTypeId == subsectionTypeId
                 && subsection.Name == name && subsection.Geometry == geometry && subsection.AreaSquareFoot == areaSquareFoot
                 && subsection.Notes == notes && subsection.Description == description)))
-            .ReturnsAsync(new Subsection { Id = id, GardenPlotIdPreferred = gardenPlotId, Name = name })
+            .ReturnsAsync(returnedSubsection)
             .Verifiable(Times.Once);
 
         #endregion Setup
@@ -294,11 +297,12 @@ public class SubsectionControllerTests
             Description = description,
         };
 
+        var returnedSubsection = new Subsection { Id = id, GardenPlotIdPreferred = gardenPlotId, Name = name };
         _subsectionServiceMock.Setup(mock => mock.UpdateAsync(It.Is<Subsection>(subsection =>
                 subsection.Id == id && subsection.GardenPlotIdPreferred == gardenPlotId && subsection.SubsectionTypeId == subsectionTypeId
                 && subsection.Name == name && subsection.Geometry == geometry && subsection.AreaSquareFoot == areaSquareFoot
                 && subsection.Notes == notes && subsection.Description == description)))
-            .ReturnsAsync(new Subsection { Id = id, GardenPlotIdPreferred = gardenPlotId, Name = name })
+            .ReturnsAsync(returnedSubsection)
             .Verifiable(Times.Once);
 
         #endregion Setup

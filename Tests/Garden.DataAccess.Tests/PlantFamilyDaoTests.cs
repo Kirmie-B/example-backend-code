@@ -133,8 +133,9 @@ public class PlantFamilyDaoTests
                 description AS {nameof(PlantFamily.Description)}
             FROM plant_family";
 
+        var returnedPlantFamilies = new List<PlantFamily>();
         _dapperWrapperMock.Setup(mock => mock.QueryAsync<PlantFamily>(_dbConnectionMock.Object, sqlQuery))
-            .ReturnsAsync(new List<PlantFamily>())
+            .ReturnsAsync(returnedPlantFamilies)
             .Verifiable(Times.Once);
 
         #endregion Setup

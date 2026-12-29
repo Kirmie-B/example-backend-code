@@ -84,8 +84,9 @@ public class GardenPlotServiceTests
     {
         #region Setup
 
+        var returnedGardenPlots = new List<GardenPlot>();
         _gardenPlotRepositoryMock.Setup(mock => mock.GetAllAsync(_dbTransactionMock.Object))
-            .ReturnsAsync(new List<GardenPlot>())
+            .ReturnsAsync(returnedGardenPlots)
             .Verifiable(Times.Once);
 
         #endregion Setup

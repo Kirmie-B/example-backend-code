@@ -30,7 +30,8 @@ public class GardenPlotController : ControllerBase
     public async Task<ActionResult<List<GardenPlotResponseDto>>> GetAllAsync()
     {
         var gardenPlots = await _gardenPlotService.GetAllAsync();
-        return Ok(GardenPlotDtoConverter.ConvertToDtoList(gardenPlots));
+        var responseDtos = GardenPlotDtoConverter.ConvertToDtoList(gardenPlots);
+        return Ok(responseDtos);
     }
 
     /// <summary>
@@ -48,7 +49,8 @@ public class GardenPlotController : ControllerBase
             return NotFound();
         }
 
-        return Ok(GardenPlotDtoConverter.ConvertToDto(gardenPlot));
+        var responseDto = GardenPlotDtoConverter.ConvertToDto(gardenPlot);
+        return Ok(responseDto);
     }
 
     /// <summary>
@@ -59,8 +61,11 @@ public class GardenPlotController : ControllerBase
     [HttpPost]
     public async Task<ActionResult<GardenPlotResponseDto>> CreateAsync(GardenPlotRequestDto requestDto)
     {
-        var createdGardenPlot = await _gardenPlotService.CreateAsync(GardenPlotDtoConverter.ConvertToModel(requestDto));
-        return CreatedAtAction(nameof(GetByIdAsync), new { id = createdGardenPlot.Id }, GardenPlotDtoConverter.ConvertToDto(createdGardenPlot));
+        var gardenPlot = GardenPlotDtoConverter.ConvertToModel(requestDto);
+        var createdGardenPlot = await _gardenPlotService.CreateAsync(gardenPlot);
+        var routeValues = new { id = createdGardenPlot.Id };
+        var responseDto = GardenPlotDtoConverter.ConvertToDto(createdGardenPlot);
+        return CreatedAtAction(nameof(GetByIdAsync), routeValues, responseDto);
     }
 
     /// <summary>
@@ -72,13 +77,15 @@ public class GardenPlotController : ControllerBase
     [HttpPut("{id}")]
     public async Task<ActionResult<GardenPlotResponseDto>> UpdateAsync(Guid id, GardenPlotRequestDto requestDto)
     {
-        var updatedGardenPlot = await _gardenPlotService.UpdateAsync(GardenPlotDtoConverter.ConvertToModel(requestDto, id));
+        var gardenPlot = GardenPlotDtoConverter.ConvertToModel(requestDto, id);
+        var updatedGardenPlot = await _gardenPlotService.UpdateAsync(gardenPlot);
         if (updatedGardenPlot == null)
         {
             return NotFound();
         }
 
-        return Ok(GardenPlotDtoConverter.ConvertToDto(updatedGardenPlot));
+        var responseDto = GardenPlotDtoConverter.ConvertToDto(updatedGardenPlot);
+        return Ok(responseDto);
     }
 
     /// <summary>

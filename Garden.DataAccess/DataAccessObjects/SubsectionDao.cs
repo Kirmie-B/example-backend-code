@@ -68,7 +68,8 @@ public class SubsectionDao : ISubsectionDao
             FROM subsection
             WHERE id = @Id";
 
-        var subsection = await _dapperWrapper.QueryFirstOrDefaultAsync<Subsection>(dbTransaction.Connection!, sqlQuery, new { Id = id });
+        var parameters = new { Id = id };
+        var subsection = await _dapperWrapper.QueryFirstOrDefaultAsync<Subsection>(dbTransaction.Connection!, sqlQuery, parameters);
         return subsection;
     }
 
@@ -96,7 +97,8 @@ public class SubsectionDao : ISubsectionDao
             FROM subsection
             WHERE garden_plot_id_preferred = @GardenPlotId AND subsection_type_id = @SubsectionTypeId";
 
-        var subsection = await _dapperWrapper.QueryFirstOrDefaultAsync<Subsection>(dbTransaction.Connection!, sqlQuery, new { GardenPlotId = gardenPlotId, SubsectionTypeId = subsectionTypeId });
+        var parameters = new { GardenPlotId = gardenPlotId, SubsectionTypeId = subsectionTypeId };
+        var subsection = await _dapperWrapper.QueryFirstOrDefaultAsync<Subsection>(dbTransaction.Connection!, sqlQuery, parameters);
         return subsection;
     }
 
@@ -123,7 +125,8 @@ public class SubsectionDao : ISubsectionDao
             FROM subsection
             WHERE geometry = @Geometry";
 
-        var subsection = await _dapperWrapper.QueryFirstOrDefaultAsync<Subsection>(dbTransaction.Connection!, sqlQuery, new { Geometry = geometry });
+        var parameters = new { Geometry = geometry };
+        var subsection = await _dapperWrapper.QueryFirstOrDefaultAsync<Subsection>(dbTransaction.Connection!, sqlQuery, parameters);
         return subsection;
     }
 
@@ -138,7 +141,8 @@ public class SubsectionDao : ISubsectionDao
         var sqlQuery = $@"
             SELECT COUNT(*) AS Count FROM subsection WHERE garden_plot_id_preferred = @GardenPlotId";
 
-        int count = await _dapperWrapper.QueryFirstOrDefaultAsync<int>(dbTransaction.Connection!, sqlQuery, new { GardenPlotId = gardenPlotId });
+        var parameters = new { GardenPlotId = gardenPlotId };
+        int count = await _dapperWrapper.QueryFirstOrDefaultAsync<int>(dbTransaction.Connection!, sqlQuery, parameters);
         return count;
     }
 
@@ -165,7 +169,17 @@ public class SubsectionDao : ISubsectionDao
                 created AS {nameof(Subsection.Created)},
                 updated AS {nameof(Subsection.Updated)}";
 
-        var createdSubsection = await _dapperWrapper.QueryFirstOrDefaultAsync<Subsection>(dbTransaction.Connection!, sqlQuery, new { GardenPlotIdPreferred = subsection.GardenPlotIdPreferred, SubsectionTypeId = subsection.SubsectionTypeId, Name = subsection.Name, Geometry = subsection.Geometry, AreaSquareFoot = subsection.AreaSquareFoot, Notes = subsection.Notes, Description = subsection.Description });
+        var parameters = new
+        {
+            GardenPlotIdPreferred = subsection.GardenPlotIdPreferred,
+            SubsectionTypeId = subsection.SubsectionTypeId,
+            Name = subsection.Name,
+            Geometry = subsection.Geometry,
+            AreaSquareFoot = subsection.AreaSquareFoot,
+            Notes = subsection.Notes,
+            Description = subsection.Description
+        };
+        var createdSubsection = await _dapperWrapper.QueryFirstOrDefaultAsync<Subsection>(dbTransaction.Connection!, sqlQuery, parameters);
         return createdSubsection;
     }
 
@@ -183,7 +197,18 @@ public class SubsectionDao : ISubsectionDao
                 name = @Name, geometry = @Geometry, area_square_foot = @AreaSquareFoot, notes = @Notes, description = @Description, updated = NOW()
             WHERE id = @Id";
 
-        var affectedRowCount = await _dapperWrapper.ExecuteAsync(dbTransaction.Connection!, sqlQuery, new { Id = subsection.Id, GardenPlotIdPreferred = subsection.GardenPlotIdPreferred, SubsectionTypeId = subsection.SubsectionTypeId, Name = subsection.Name, Geometry = subsection.Geometry, AreaSquareFoot = subsection.AreaSquareFoot, Notes = subsection.Notes, Description = subsection.Description });
+        var parameters = new
+        {
+            Id = subsection.Id,
+            GardenPlotIdPreferred = subsection.GardenPlotIdPreferred,
+            SubsectionTypeId = subsection.SubsectionTypeId,
+            Name = subsection.Name,
+            Geometry = subsection.Geometry,
+            AreaSquareFoot = subsection.AreaSquareFoot,
+            Notes = subsection.Notes,
+            Description = subsection.Description
+        };
+        var affectedRowCount = await _dapperWrapper.ExecuteAsync(dbTransaction.Connection!, sqlQuery, parameters);
         return affectedRowCount > 0;
     }
 
@@ -199,7 +224,8 @@ public class SubsectionDao : ISubsectionDao
             DELETE FROM subsection 
             WHERE id = @Id";
 
-        var affectedRowCount = await _dapperWrapper.ExecuteAsync(dbTransaction.Connection!, sqlQuery, new { Id = id });
+        var parameters = new { Id = id };
+        var affectedRowCount = await _dapperWrapper.ExecuteAsync(dbTransaction.Connection!, sqlQuery, parameters);
         return affectedRowCount > 0;
     }
 }

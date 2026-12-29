@@ -91,8 +91,9 @@ public class GardenPlotControllerTests
     {
         #region Setup
 
+        var returnedGardenPlots = new List<GardenPlot>();
         _gardenPlotServiceMock.Setup(mock => mock.GetAllAsync())
-            .ReturnsAsync(new List<GardenPlot>())
+            .ReturnsAsync(returnedGardenPlots)
             .Verifiable(Times.Once);
 
         #endregion Setup
@@ -118,8 +119,9 @@ public class GardenPlotControllerTests
         var id = Guid.NewGuid();
         var name = "Backyard";
 
+        var returnedGardenPlot = new GardenPlot { Id = id, Name = name };
         _gardenPlotServiceMock.Setup(mock => mock.GetByIdAsync(id))
-            .ReturnsAsync(new GardenPlot { Id = id, Name = name })
+            .ReturnsAsync(returnedGardenPlot)
             .Verifiable(Times.Once);
 
         #endregion Setup
@@ -176,9 +178,10 @@ public class GardenPlotControllerTests
         var notes = "Test notes";
         var requestDto = new GardenPlotRequestDto { Name = name, Notes = notes };
 
+        var returnedGardenPlot = new GardenPlot { Id = id, Name = name, Notes = notes };
         _gardenPlotServiceMock.Setup(mock => mock.CreateAsync(It.Is<GardenPlot>(gardenPlot =>
                 gardenPlot.Id == Guid.Empty && gardenPlot.Name == name && gardenPlot.Notes == notes)))
-            .ReturnsAsync(new GardenPlot { Id = id, Name = name, Notes = notes })
+            .ReturnsAsync(returnedGardenPlot)
             .Verifiable(Times.Once);
 
         #endregion Setup
@@ -222,8 +225,9 @@ public class GardenPlotControllerTests
         var name = "Updated Backyard";
         var requestDto = new GardenPlotRequestDto { Name = name };
 
+        var returnedGardenPlot = new GardenPlot { Id = id, Name = name };
         _gardenPlotServiceMock.Setup(mock => mock.UpdateAsync(It.Is<GardenPlot>(gardenPlot => gardenPlot.Id == id && gardenPlot.Name == name)))
-            .ReturnsAsync(new GardenPlot { Id = id, Name = name })
+            .ReturnsAsync(returnedGardenPlot)
             .Verifiable(Times.Once);
 
         #endregion Setup

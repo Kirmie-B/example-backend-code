@@ -68,7 +68,8 @@ public class GardenPlotDao : IGardenPlotDao
             FROM garden_plot
             WHERE id = @Id";
 
-        var gardenPlot = await _dapperWrapper.QueryFirstOrDefaultAsync<GardenPlot>(dbTransaction.Connection!, sqlQuery, new { Id = id });
+        var parameters = new { Id = id };
+        var gardenPlot = await _dapperWrapper.QueryFirstOrDefaultAsync<GardenPlot>(dbTransaction.Connection!, sqlQuery, parameters);
         return gardenPlot;
     }
 
@@ -99,7 +100,8 @@ public class GardenPlotDao : IGardenPlotDao
             AND abs(latitude - @Latitude) < 0.1 
             AND abs(longitude - @Longitude) < 0.1";
 
-        var gardenPlot = await _dapperWrapper.QueryFirstOrDefaultAsync<GardenPlot>(dbTransaction.Connection!, sqlQuery, new { Latitude = latitude, Longitude = longitude });
+        var parameters = new { Latitude = latitude, Longitude = longitude };
+        var gardenPlot = await _dapperWrapper.QueryFirstOrDefaultAsync<GardenPlot>(dbTransaction.Connection!, sqlQuery, parameters);
         return gardenPlot;
     }
 
@@ -126,7 +128,17 @@ public class GardenPlotDao : IGardenPlotDao
                 created AS {nameof(GardenPlot.Created)},
                 updated AS {nameof(GardenPlot.Updated)}";
 
-        var createdGardenPlot = await _dapperWrapper.QueryFirstOrDefaultAsync<GardenPlot>(dbTransaction.Connection!, sqlQuery, new { Name = gardenPlot.Name, TotalAreaSquareFoot = gardenPlot.TotalAreaSquareFoot, TrueNorthDegrees = gardenPlot.TrueNorthDegrees, Latitude = gardenPlot.Latitude, Longitude = gardenPlot.Longitude, Notes = gardenPlot.Notes, Description = gardenPlot.Description });
+        var parameters = new
+        {
+            Name = gardenPlot.Name,
+            TotalAreaSquareFoot = gardenPlot.TotalAreaSquareFoot,
+            TrueNorthDegrees = gardenPlot.TrueNorthDegrees,
+            Latitude = gardenPlot.Latitude,
+            Longitude = gardenPlot.Longitude,
+            Notes = gardenPlot.Notes,
+            Description = gardenPlot.Description
+        };
+        var createdGardenPlot = await _dapperWrapper.QueryFirstOrDefaultAsync<GardenPlot>(dbTransaction.Connection!, sqlQuery, parameters);
         return createdGardenPlot;
     }
 
@@ -144,7 +156,18 @@ public class GardenPlotDao : IGardenPlotDao
                 latitude = @Latitude, longitude = @Longitude, notes = @Notes, description = @Description, updated = NOW()
             WHERE id = @Id";
 
-        var affectedRowCount = await _dapperWrapper.ExecuteAsync(dbTransaction.Connection!, sqlQuery, new { Id = gardenPlot.Id, Name = gardenPlot.Name, TotalAreaSquareFoot = gardenPlot.TotalAreaSquareFoot, TrueNorthDegrees = gardenPlot.TrueNorthDegrees, Latitude = gardenPlot.Latitude, Longitude = gardenPlot.Longitude, Notes = gardenPlot.Notes, Description = gardenPlot.Description });
+        var parameters = new
+        {
+            Id = gardenPlot.Id,
+            Name = gardenPlot.Name,
+            TotalAreaSquareFoot = gardenPlot.TotalAreaSquareFoot,
+            TrueNorthDegrees = gardenPlot.TrueNorthDegrees,
+            Latitude = gardenPlot.Latitude,
+            Longitude = gardenPlot.Longitude,
+            Notes = gardenPlot.Notes,
+            Description = gardenPlot.Description
+        };
+        var affectedRowCount = await _dapperWrapper.ExecuteAsync(dbTransaction.Connection!, sqlQuery, parameters);
         return affectedRowCount > 0;
     }
 
@@ -160,7 +183,8 @@ public class GardenPlotDao : IGardenPlotDao
             DELETE FROM garden_plot 
             WHERE id = @Id";
 
-        var affectedRowCount = await _dapperWrapper.ExecuteAsync(dbTransaction.Connection!, sqlQuery, new { Id = id });
+        var parameters = new { Id = id };
+        var affectedRowCount = await _dapperWrapper.ExecuteAsync(dbTransaction.Connection!, sqlQuery, parameters);
         return affectedRowCount > 0;
     }
 }

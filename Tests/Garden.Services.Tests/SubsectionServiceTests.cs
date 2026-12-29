@@ -83,8 +83,9 @@ public class SubsectionServiceTests
     {
         #region Setup
 
+        var returnedSubsections = new List<Subsection>();
         _subsectionRepositoryMock.Setup(mock => mock.GetAllAsync(_dbTransactionMock.Object))
-            .ReturnsAsync(new List<Subsection>())
+            .ReturnsAsync(returnedSubsections)
             .Verifiable(Times.Once);
 
         #endregion Setup
@@ -179,8 +180,9 @@ public class SubsectionServiceTests
         var gardenPlotId = Guid.NewGuid();
         var subsectionTypeId = 4;
 
+        var returnedSubsections = new List<Subsection>();
         _subsectionRepositoryMock.Setup(mock => mock.GetByGardenPlotIdAndSubsectionTypeIdAsync(gardenPlotId, subsectionTypeId, _dbTransactionMock.Object))
-            .ReturnsAsync(new List<Subsection>())
+            .ReturnsAsync(returnedSubsections)
             .Verifiable(Times.Once);
 
         #endregion Setup

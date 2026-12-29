@@ -131,8 +131,9 @@ public class GardenPlotRepositoryTests
     {
         #region Setup
 
+        var returnedGardenPlots = new List<GardenPlot>();
         _gardenPlotDaoMock.Setup(mock => mock.GetAllAsync(_dbTransactionMock.Object))
-            .ReturnsAsync(new List<GardenPlot>())
+            .ReturnsAsync(returnedGardenPlots)
             .Verifiable(Times.Once);
 
         #endregion Setup

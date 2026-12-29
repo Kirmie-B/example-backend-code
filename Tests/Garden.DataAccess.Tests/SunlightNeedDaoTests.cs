@@ -133,8 +133,9 @@ public class SunlightNeedDaoTests
                 description AS {nameof(SunlightNeed.Description)}
             FROM sunlight_need";
 
+        var returnedSunlightNeeds = new List<SunlightNeed>();
         _dapperWrapperMock.Setup(mock => mock.QueryAsync<SunlightNeed>(_dbConnectionMock.Object, sqlQuery))
-            .ReturnsAsync(new List<SunlightNeed>())
+            .ReturnsAsync(returnedSunlightNeeds)
             .Verifiable(Times.Once);
 
         #endregion Setup
