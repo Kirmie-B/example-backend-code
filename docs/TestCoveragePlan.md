@@ -76,7 +76,7 @@ The DAO tests compare the exact SQL text, so they currently pass on SQL that sho
 - The created response points at the correct action and ID.
 - Add the missing class XML comment to `PlantTypeV1ControllerTests`.
 
-### 11. Add: `SubsectionControllerTests`
+### 11. Add: `SubsectionControllerTests` (done)
 
 - The same cases as piece 10.
 - 400 when the garden plot ID is not a GUID (create and update).
