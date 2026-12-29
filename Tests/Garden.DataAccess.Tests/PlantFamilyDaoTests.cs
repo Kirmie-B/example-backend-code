@@ -118,5 +118,31 @@ public class PlantFamilyDaoTests
         });
     }
 
+    /// <summary>
+    /// Tests that <see cref="PlantFamilyDao.GetAllPlantFamilies"/> returns an empty list when there are no plant families.
+    /// </summary>
+    [Test]
+    public async Task GetAllPlantFamilies_ReturnsEmptyListWhenNoData_SuccessTest()
+    {
+        #region Setup
+
+        var sqlQuery = $@"
+            SELECT 
+                id AS {nameof(PlantFamily.Id)},
+                name AS {nameof(PlantFamily.Name)},
+                description AS {nameof(PlantFamily.Description)}
+            FROM plant_family";
+
+        _dapperWrapperMock.Setup(mock => mock.QueryAsync<PlantFamily>(_dbConnectionMock.Object, sqlQuery))
+            .ReturnsAsync(new List<PlantFamily>())
+            .Verifiable(Times.Once);
+
+        #endregion Setup
+
+        var result = await _plantFamilyDao.GetAllPlantFamilies(_dbTransactionMock.Object);
+
+        Assert.That(result, Is.Empty);
+    }
+
     #endregion GetAllPlantFamilies Tests
 }

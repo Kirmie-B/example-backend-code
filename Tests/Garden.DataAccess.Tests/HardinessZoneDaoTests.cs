@@ -118,5 +118,31 @@ public class HardinessZoneDaoTests
         });
     }
 
+    /// <summary>
+    /// Tests that <see cref="HardinessZoneDao.GetAllHardinessZones"/> returns an empty list when there are no hardiness zones.
+    /// </summary>
+    [Test]
+    public async Task GetAllHardinessZones_ReturnsEmptyListWhenNoData_SuccessTest()
+    {
+        #region Setup
+
+        var sqlQuery = $@"
+            SELECT 
+                id AS {nameof(HardinessZone.Id)},
+                name AS {nameof(HardinessZone.Name)},
+                description AS {nameof(HardinessZone.Description)}
+            FROM hardiness_zone";
+
+        _dapperWrapperMock.Setup(mock => mock.QueryAsync<HardinessZone>(_dbConnectionMock.Object, sqlQuery))
+            .ReturnsAsync(new List<HardinessZone>())
+            .Verifiable(Times.Once);
+
+        #endregion Setup
+
+        var result = await _hardinessZoneDao.GetAllHardinessZones(_dbTransactionMock.Object);
+
+        Assert.That(result, Is.Empty);
+    }
+
     #endregion GetAllHardinessZones Tests
 }

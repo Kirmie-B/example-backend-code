@@ -118,5 +118,31 @@ public class SunlightNeedDaoTests
         });
     }
 
+    /// <summary>
+    /// Tests that <see cref="SunlightNeedDao.GetAllSunlightNeeds"/> returns an empty list when there are no sunlight needs.
+    /// </summary>
+    [Test]
+    public async Task GetAllSunlightNeeds_ReturnsEmptyListWhenNoData_SuccessTest()
+    {
+        #region Setup
+
+        var sqlQuery = $@"
+            SELECT 
+                id AS {nameof(SunlightNeed.Id)},
+                name AS {nameof(SunlightNeed.Name)},
+                description AS {nameof(SunlightNeed.Description)}
+            FROM sunlight_need";
+
+        _dapperWrapperMock.Setup(mock => mock.QueryAsync<SunlightNeed>(_dbConnectionMock.Object, sqlQuery))
+            .ReturnsAsync(new List<SunlightNeed>())
+            .Verifiable(Times.Once);
+
+        #endregion Setup
+
+        var result = await _SunlightNeedDao.GetAllSunlightNeeds(_dbTransactionMock.Object);
+
+        Assert.That(result, Is.Empty);
+    }
+
     #endregion GetAllSunlightNeeds Tests
 }

@@ -179,5 +179,40 @@ public class PlantTypeDaoTests
         });
     }
 
+    /// <summary>
+    /// Tests that <see cref="PlantTypeDao.GetAllPlantTypes"/> returns an empty list when there are no plant types.
+    /// </summary>
+    [Test]
+    public async Task GetAllPlantTypes_ReturnsEmptyListWhenNoData_SuccessTest()
+    {
+        #region Setup
+
+        var sqlQuery = $@"
+            SELECT 
+                id AS {nameof(PlantType.Id)},
+                name AS {nameof(PlantType.Name)},
+                description AS {nameof(PlantType.Description)},
+                sunlight_need_id_preferred AS {nameof(PlantType.SunlightNeedIdPreferred)},
+                sunlight_need_id_tolerated AS {nameof(PlantType.SunlightNeedIdTolerated)},
+                water_need_id AS {nameof(PlantType.WaterNeedId)},
+                soil_ph_min AS {nameof(PlantType.SoilPhMin)},
+                soil_ph_max AS {nameof(PlantType.SoilPhMax)},
+                plant_family_id AS {nameof(PlantType.PlantFamilyId)},
+                is_perennial AS {nameof(PlantType.IsPerennial)},
+                hardiness_zone_id_min AS {nameof(PlantType.HardinessZoneIdMin)},
+                hardiness_zone_id_max AS {nameof(PlantType.HardinessZoneIdMax)}
+            FROM plant_type";
+
+        _dapperWrapperMock.Setup(mock => mock.QueryAsync<PlantType>(_dbConnectionMock.Object, sqlQuery))
+            .ReturnsAsync(new List<PlantType>())
+            .Verifiable(Times.Once);
+
+        #endregion Setup
+
+        var result = await _plantTypeDao.GetAllPlantTypes(_dbTransactionMock.Object);
+
+        Assert.That(result, Is.Empty);
+    }
+
     #endregion GetAllPlantTypes Tests
 }

@@ -10,6 +10,7 @@ namespace Garden.Services.Tests;
 /// Class containing unit tests for the <see cref="PlantTypeService"/> class. 
 /// </summary>
 [TestFixture]
+[FixtureLifeCycle(LifeCycle.InstancePerTestCase)]
 public class PlantTypeServiceTests
 {
     private readonly PlantTypeService _plantTypeService;
@@ -167,6 +168,25 @@ public class PlantTypeServiceTests
         
         _plantTypeDaoMock.VerifyAll();
         _dbConnectionMock.Verify(mock => mock.BeginTransaction(), Times.Once);
+    }
+
+    /// <summary>
+    /// Tests that <see cref="PlantTypeService.GetAllPlantTypes"/> returns an empty list when there are no plant types.
+    /// </summary>
+    [Test]
+    public async Task GetAllPlantTypes_ReturnsEmptyListWhenNoData_SuccessTest()
+    {
+        #region Setup
+
+        _plantTypeDaoMock.Setup(mock => mock.GetAllPlantTypes(_dbTransactionMock.Object))
+            .ReturnsAsync(new List<PlantType>())
+            .Verifiable(Times.Once);
+
+        #endregion Setup
+
+        var result = await _plantTypeService.GetAllPlantTypes();
+
+        Assert.That(result, Is.Empty);
     }
 
     #endregion GetAllPlantTypes Tests

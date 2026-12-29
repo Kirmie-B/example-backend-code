@@ -89,7 +89,7 @@ The DAO tests compare the exact SQL text, so they currently pass on SQL that sho
 
 - `AddDataAccessObjects` and `AddServices` register every service, repository and DAO that is needed. A missing `IPlantTypeService` registration has already slipped through once.
 
-### 14. Add: small gaps
+### 14. Add: small gaps (done)
 
 - Empty list tests for the five older DAOs and `PlantTypeService`.
 

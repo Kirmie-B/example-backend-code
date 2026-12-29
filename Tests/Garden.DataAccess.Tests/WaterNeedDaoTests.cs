@@ -118,5 +118,31 @@ public class WaterNeedDaoTests
         });
     }
 
+    /// <summary>
+    /// Tests that <see cref="WaterNeedDao.GetAllWaterNeeds"/> returns an empty list when there are no water needs.
+    /// </summary>
+    [Test]
+    public async Task GetAllWaterNeeds_ReturnsEmptyListWhenNoData_SuccessTest()
+    {
+        #region Setup
+
+        var sqlQuery = $@"
+            SELECT 
+                id AS {nameof(WaterNeed.Id)},
+                name AS {nameof(WaterNeed.Name)},
+                description AS {nameof(WaterNeed.Description)}
+            FROM water_need";
+
+        _dapperWrapperMock.Setup(mock => mock.QueryAsync<WaterNeed>(_dbConnectionMock.Object, sqlQuery))
+            .ReturnsAsync(new List<WaterNeed>())
+            .Verifiable(Times.Once);
+
+        #endregion Setup
+
+        var result = await _waterNeedDao.GetAllWaterNeeds(_dbTransactionMock.Object);
+
+        Assert.That(result, Is.Empty);
+    }
+
     #endregion GetAllWaterNeeds Tests
 }
